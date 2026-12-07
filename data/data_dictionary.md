@@ -100,7 +100,7 @@ Les fichiers propres à une instance sont dans `data/<size>/` et sont produits p
 ### markets.csv — marchés, ensemble K de M6
 | colonne | type | unité | R/S | description |
 |---|---|---|---|---|
-| market_k | str | – | R | IT, ES, US, CA, CN, LOCAL |
+| market_k | str | – | R | IT, ES, US, CA, CN, LOCAL, NEG (négociant vrac, synthétique) |
 | name | str | – | R | nom |
 | is_eu | 0/1 | – | R | soumis au contingent UE |
 | is_export | 0/1 | – | R | 0 = marché local (sans conteneur) |
@@ -112,7 +112,7 @@ Les fichiers propres à une instance sont dans `data/<size>/` et sont produits p
 | market_k | str | – | ∈ markets | – | marché |
 | month_t | int | mois | 1 (novembre) – 12 (octobre) | – | mois de campagne |
 | price_tnd_t | float | TND/t | ≥ 0 | S | prix initial du grade × facteur marché × saison (+1,2 %/mois) ± 4 % |
-| demand_t | float | t | ≥ 0 | S | demande maximale ; nulle pour la lampante hors UE et local |
+| demand_t | float | t/mois | ≥ 0 | S | demande maximale mensuelle = 0,8 × huile attendue × part du grade × part du marché ± 30 % ; nulle pour la lampante aux US, CA et CN ; NEG = huile attendue (débouché quasi illimité) |
 
 ### ports.csv — ports, ensemble P de M6
 | colonne | type | unité | R/S | description |
@@ -156,19 +156,32 @@ Les fichiers propres à une instance sont dans `data/<size>/` et sont produits p
 | harvest_penalty_early/late_tnd_t_day | TND/(t·jour) | 15 / 25 | p_vt hors fenêtre de maturité |
 | p_short_tnd_t | TND/t | 3 000 | P_short : récolte non réalisée |
 | one_harvest_per_orchard_day | bool | false | option (M2.6) |
+| m2_window_slack_days | jours | 5 | récolte autorisée seulement dans [a_v − 5, b_v + 5] (taille du modèle) |
+| trips_per_day | – | 2 | tournées par camion et par jour (M3) ; capacité de collecte (M2.7) |
 | mill_open_h, mill_close_h, noon_h | h | 6 / 20 / 12 | ouverture, fermeture H, bascule matin/après-midi |
 | m3_max_nodes | – | 25 | taille max d'une instance de VRP |
 | delta_acid_per_day | %/jour | 0,2 | δ |
 | late_acid_bonus | % | 0,3 | surcroît d'acidité des olives « late » |
 | perox_per_day | meq/jour | 2,0 | hausse des peroxydes avec l'âge |
 | poly_loss_per_day | mg/kg/jour | 20 | perte de polyphénols avec l'âge |
+| late_poly_loss | mg/kg | 50 | perte de polyphénols des olives « late » |
 | alpha_margines_m3_t | m³/t | 1,0 | α (réel : 0,8–1,2) |
 | olive_storage_tnd_t_halfday | TND/t | 5 | h : stockage des olives |
 | age_penalty_tnd_t | TND/t | [0, 10, 25, 50] | pen_a par âge en demi-journées |
 | max_age_halfdays | demi-journées | 4 | âge interdit (48 h) |
+| p_lost_tnd_t | TND/t | 2 000 | pénalité des olives écartées (trop vieilles) |
+| m4_extra_halfdays | demi-journées | 3 | demi-journées de trituration après la dernière récolte |
 | blend_cost_tnd_t | TND/t | 50 | coût d'assemblage |
 | p_dem_tnd_t | TND/t | 20 000 | P_dem : demande minimale non servie |
 | storage_cost_tnd_t_month | TND/(t·mois) | 40 | stockage de l'huile en cuves |
 | container_u_t | t | 20 | U : flexitank (réel : 20–24 t) |
 | n_max_containers | – | 10 | N_max par port, marché et mois |
 | loop_tol, loop_max_iter | –, – | 0,02 / 3 | arrêt de la boucle M5⇄M6 |
+
+## Conventions des tables de sortie
+- `sales_plan` contient trois types de lignes :
+  - **ventes** : `grade_g` = grade ; `port_p` = port, ou `-` pour les marchés locaux ;
+  - **expéditions** : `grade_g = "*"`, avec `containers` et `shipped = 1` ;
+  - **stocks** : `market_k = "*"`, avec `stock_t`.
+- `routes` : une ligne par arrêt. `seq = 0` est le départ de l'huilerie, la dernière ligne le retour. `truck_id = K1-T2` désigne la 2ᵉ tournée du camion K1. Un `node_id` de la forme `V003#2` est la 2ᵉ partie d'un verger scindé, dont la récolte dépassait la capacité C du camion.
+- `oil_lots.lot_id = <huilerie>-<ligne>-<produit>-t<demi-journée>-a<âge en demi-journées>`.

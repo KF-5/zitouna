@@ -42,7 +42,8 @@ PICK_ORDER = [0, 8, 13, 16, 11, 3, 2, 9, 14, 19, 12, 4, 6, 10, 15, 17, 1, 5, 7, 
 PORTS = [("SFX", "Sfax", 34.725, 10.770), ("SOU", "Sousse", 35.828, 10.643),
          ("RDS", "Radès", 36.770, 10.280)]
 MARKETS = [("IT", "Italie", 1, 1), ("ES", "Espagne", 1, 1), ("US", "États-Unis", 0, 1),
-           ("CA", "Canada", 0, 1), ("CN", "Chine", 0, 1), ("LOCAL", "Marché local", 0, 0)]
+           ("CA", "Canada", 0, 1), ("CN", "Chine", 0, 1), ("LOCAL", "Marché local", 0, 0),
+           ("NEG", "Négociant (vrac)", 0, 0)]
 
 SIZES = {
     "small":  dict(zones=6,  mills=4, levels=3, orchards=12, teams=3, trucks=2, days=10),
@@ -195,7 +196,7 @@ def generate(size: str, seed: int = 42) -> dict:
     bio_share = float(orchards.loc[orchards.is_bio == 1, "q_t"].sum() / orchards.q_t.sum())
     gshare = {"EVOO": 0.55 * (1 - bio_share), "VO": 0.25, "EVOO_BIO": max(0.05, bio_share),
               "LAMPANTE": 0.15}
-    mfactor = {"IT": 1.00, "ES": 0.97, "US": 1.12, "CA": 1.10, "CN": 1.18, "LOCAL": 0.80}
+    mfactor = {"IT": 1.00, "ES": 0.97, "US": 1.12, "CA": 1.10, "CN": 1.18, "LOCAL": 0.80, "NEG": 0.70}
     mshare = {"IT": 0.30, "ES": 0.20, "US": 0.20, "CA": 0.08, "CN": 0.07, "LOCAL": 0.15}
     no_lamp = {"US", "CA", "CN"}  # la lampante part au raffinage (UE) ou en local
     mp = []
@@ -204,8 +205,13 @@ def generate(size: str, seed: int = 42) -> dict:
             for t in range(1, 13):
                 season = 1 + 0.012 * (t - 1)  # légère hausse en cours de campagne
                 price = g["price_init"] * mfactor[k] * season * rng.uniform(0.96, 1.04)
-                dem = 0.0 if (g["grade_g"] == "LAMPANTE" and k in no_lamp) else \
-                    1.6 * oil * gshare[g["grade_g"]] * mshare[k] / 12 * rng.uniform(0.7, 1.3)
+                noise = rng.uniform(0.7, 1.3)
+                if k == "NEG":  # négociant : débouché vrac quasi illimité, prix décoté
+                    dem = oil
+                elif g["grade_g"] == "LAMPANTE" and k in no_lamp:
+                    dem = 0.0
+                else:
+                    dem = 0.8 * oil * gshare[g["grade_g"]] * mshare[k] * noise
                 mp.append({"grade_g": g["grade_g"], "market_k": k, "month_t": t,
                            "price_tnd_t": round(price, 0), "demand_t": round(dem, 2)})
     market_prices = pd.DataFrame(mp)
