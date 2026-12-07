@@ -75,9 +75,9 @@ def solve(model: gp.Model, gurobi: dict | None = None) -> SolveResult:
     apply_params(model, gurobi)
     with tempfile.TemporaryDirectory() as tmp:
         log = Path(tmp) / "gurobi.log"
+        model.setParam("LogToConsole", 0)
         model.setParam("LogFile", str(log))
         model.setParam("OutputFlag", 1)
-        model.setParam("LogToConsole", 0)
         try:
             model.optimize()
         except gp.GurobiError as exc:

@@ -1,0 +1,101 @@
+"""Scénarios : données de base + deltas JSON → tables d'entrée ``in_*`` de la base.
+
+Format d'un fichier ``scenarios/<id>.json`` :
+    {"id", "name", "description",
+     "deltas": [{"table", "column", "op": "mul|add|set", "value", "filter": {col: val|[vals]}}]}
+``table`` est une table d'entrée (zones, mills, …) ou ``params`` (``column`` = clé ;
+pour une clé de type dictionnaire, ``filter`` = {"key": sous-clé}).
+Les deltas s'appliquent à une copie des données ; les fichiers ne sont jamais modifiés.
+"""
+from __future__ import annotations
+
+import copy
+import json
+from datetime import datetime
+from pathlib import Path
+
+import pandas as pd
+
+from core import io
+from core.db import DB
+
+ROOT = Path(__file__).resolve().parents[1]
+SCENARIO_DIR = ROOT / "scenarios"
+OPS = {"mul": lambda a, v: a * v, "add": lambda a, v: a + v, "set": lambda a, v: v}
+
+
+def load_scenario(scenario_id: str) -> dict:
+    p = SCENARIO_DIR / f"{scenario_id}.json"
+    if not p.exists():
+        if scenario_id == "S0":
+            return {"id": "S0", "name": "Référence", "description": "", "deltas": []}
+        raise FileNotFoundError(f"Scénario introuvable : {p}")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def apply_deltas(tables: dict[str, pd.DataFrame], params: dict, deltas: list[dict]):
+    """Applique les deltas à des copies ; renvoie (tables, params)."""
+    tables = {k: v.copy() for k, v in tables.items()}
+    params = copy.deepcopy(params)
+    for d in deltas:
+        op = OPS.get(d.get("op", "set"))
+        if op is None:
+            raise ValueError(f"opération inconnue : {d.get('op')}")
+        tab, col, val, flt = d["table"], d["column"], d["value"], d.get("filter") or {}
+        if tab == "params":
+            if col not in params:
+                raise ValueError(f"paramètre inconnu : {col}")
+            if isinstance(params[col], dict):
+                keys = flt.get("key", list(params[col]))
+                for k in ([keys] if isinstance(keys, str) else keys):
+                    params[col][k] = op(params[col][k], val)
+            elif isinstance(params[col], list):
+                params[col] = [op(x, val) for x in params[col]]
+            else:
+                params[col] = op(params[col], val)
+            continue
+        if tab not in tables:
+            raise ValueError(f"table inconnue dans un delta : {tab}")
+        df = tables[tab]
+        if col not in df.columns:
+            raise ValueError(f"colonne inconnue : {tab}.{col}")
+        mask = pd.Series(True, index=df.index)
+        for fc, fv in flt.items():
+            mask &= df[fc].isin(fv if isinstance(fv, list) else [fv])
+        df.loc[mask, col] = op(df.loc[mask, col], val)
+        tables[tab] = df
+    return tables, params
+
+
+def prepare_scenario(db: DB, scenario_id: str, size: str = "small",
+                     extra_deltas: list[dict] | None = None) -> dict:
+    """Charge l'instance, applique le scénario et écrit les tables ``in_*``.
+
+    Réinitialise aussi ``grade_prices`` à l'itération 0 (prix initiaux).
+    Renvoie les paramètres effectifs.
+    """
+    tables, params = io.load_instance(size)
+    sc = load_scenario(scenario_id)
+    deltas = list(sc.get("deltas", [])) + list(extra_deltas or [])
+    tables, params = apply_deltas(tables, params, deltas)
+    # revalidation après deltas (types, bornes)
+    tables = {k: io.validate(v, k) for k, v in tables.items()}
+    for name, df in tables.items():
+        db.write_df(f"in_{name}", df, scenario_id)
+    db.write_df("in_params", pd.DataFrame(
+        [{"key": k, "value_json": json.dumps(v, ensure_ascii=False)} for k, v in params.items()]),
+        scenario_id)
+    g = tables["grades"]
+    db.write_df("grade_prices", pd.DataFrame({
+        "iteration": 0, "grade_g": g.grade_g, "price_tnd_t": g.price_init, "source": "init"}),
+        scenario_id)
+    db.write_df("scenarios", pd.DataFrame([{
+        "name": sc.get("name", scenario_id), "description": sc.get("description", ""),
+        "deltas_json": json.dumps(deltas, ensure_ascii=False),
+        "created_at": datetime.now().isoformat(timespec="seconds")}]), scenario_id)
+    return params
+
+
+def read_params(db: DB, scenario_id: str) -> dict:
+    df = db.read_df("in_params", scenario_id)
+    return {r.key: json.loads(r.value_json) for r in df.itertuples()}

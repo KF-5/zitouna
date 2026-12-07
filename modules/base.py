@@ -28,12 +28,15 @@ class OptimModule(ABC):
                  gurobi: dict | None = None):
         self.db = db
         self.scenario_id = scenario_id
-        self.params = params or {}
+        from core.scenario import read_params
+        # paramètres lus dans la base (in_params), surchargés par ceux de l'appelant (UI)
+        self.params = {**read_params(db, scenario_id), **(params or {})}
         self.gurobi = gurobi or {}
         self.data: dict = {}
         self.model: gp.Model | None = None
         self.result: SolveResult | None = None
         self.run_id: int | None = None
+        self.model_sizes: list[dict] = []   # un élément par modèle résolu (licence)
 
     # -- helpers ---------------------------------------------------------- #
     def read(self, table: str, required: bool = True, **where):
@@ -65,7 +68,37 @@ class OptimModule(ABC):
 
     def solve(self) -> SolveResult:
         self.result = solver.solve(self.model, self.gurobi)
+        self.model_sizes.append({"model": self.model.ModelName, "n_vars": self.result.n_vars,
+                                 "n_constrs": self.result.n_constrs})
         return self.result
+
+    def solve_many(self, models: list[gp.Model]) -> SolveResult:
+        """Résout plusieurs modèles indépendants (M3, M4) et agrège les résultats.
+
+        Statut : le pire des statuts ; obj : somme ; gap : max ; temps : somme ;
+        var/contr : max par modèle (c'est la grandeur limitée par la licence).
+        """
+        agg = SolveResult("OPTIMAL", obj=0.0, gap=0.0)
+        self.sub_results = []
+        for m in models:
+            r = solver.solve(m, self.gurobi)
+            self.sub_results.append((m.ModelName, r))
+            self.model_sizes.append({"model": m.ModelName, "n_vars": r.n_vars,
+                                     "n_constrs": r.n_constrs})
+            agg.runtime += r.runtime
+            agg.n_vars = max(agg.n_vars, r.n_vars)
+            agg.n_constrs = max(agg.n_constrs, r.n_constrs)
+            if not r.ok:
+                agg.status, agg.iis = r.status, r.iis
+                agg.message = f"{m.ModelName} : {r.message}"
+                agg.obj = agg.gap = None
+                break
+            if r.status == "TIME_LIMIT":
+                agg.status = "TIME_LIMIT"
+            agg.obj += r.obj
+            agg.gap = max(agg.gap, r.gap or 0.0)
+        self.result = agg
+        return agg
 
     @abstractmethod
     def save(self) -> None: ...
@@ -118,13 +151,20 @@ class OptimModule(ABC):
         ap.add_argument("--mip-gap", type=float, default=1e-4)
         ap.add_argument("--threads", type=int, default=0)
         ap.add_argument("--seed", type=int, default=42)
+        ap.add_argument("--prepare", action="store_true",
+                        help="recharger les données du scénario (toujours fait pour M1)")
         a = ap.parse_args()
         db = DB(size=a.size)
-        params = prepare_scenario(db, a.scenario, a.size)
+        if a.prepare or cls.name == "M1" or db.read_df("in_params", a.scenario).empty:
+            prepare_scenario(db, a.scenario, a.size)
         gurobi = {"TimeLimit": a.time_limit, "MIPGap": a.mip_gap,
                   "Threads": a.threads, "Seed": a.seed}
-        res = cls(db, a.scenario, params, gurobi).run()
+        mod = cls(db, a.scenario, None, gurobi)
+        res = mod.run()
         print(f"{cls.name} [{cls.problem_class}] statut={res.status} obj={res.obj} "
               f"gap={res.gap} temps={res.runtime:.2f}s var={res.n_vars} contr={res.n_constrs}")
         if res.message:
             print(res.message)
+        if res.ok:
+            for k, (v, u) in mod.kpis().items():
+                print(f"  {k:28s} {v:14,.2f} {u}")
