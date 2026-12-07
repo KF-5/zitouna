@@ -136,7 +136,7 @@ La liste complète (quoi, pourquoi, impact) se trouve dans [docs/simplifications
 
   L'aire de stockage des olives (M2.4, β = 0,5) crée l'arbitrage entre maturité et fraîcheur.
 - **Coûts.** La marge totale compte les coûts réels (fixes, équipes, collecte, trituration, assemblage, logistique d'export). Les pénalités de pilotage n'y entrent pas.
-- **Instance `medium`.** Elle demande la licence académique. Elle n'a pas pu être résolue sur la machine de développement, qui n'avait que la licence restreinte. Les temps de résolution sur `medium` restent donc à mesurer, et `docs/simplifications.md` est à compléter si un modèle dépasse 60 s.
+- **Instance `medium`.** Elle demande la licence académique. Essai avec la licence restreinte (S0) : M1 est résolu (120 variables, 0,14 s), puis M2 s'arrête proprement avec le message de dépassement (8 780 variables et 2 185 contraintes, contre une limite de 2 000). M3 à M6 n'ont donc pas tourné. Les temps de résolution sur `medium` restent à mesurer avec la licence académique, et `docs/simplifications.md` est à compléter si un modèle dépasse 60 s.
 - **Reproductibilité.** Les résultats sont identiques avec la même graine et les mêmes paramètres Gurobi. Changer `Threads` peut faire tomber sur un autre optimum de même valeur.
 
 ## Licence
