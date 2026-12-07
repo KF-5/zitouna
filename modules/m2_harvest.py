@@ -9,6 +9,7 @@ import gurobipy as gp
 import pandas as pd
 from gurobipy import GRB
 
+from core.scenario import resolve_outages
 from modules.base import ModuleError, OptimModule
 
 
@@ -28,9 +29,9 @@ class M2Harvest(OptimModule):
         V = self.read("in_orchards")
         E = self.read("in_teams")
         W = self.read("in_weather")
-        out = self.read("in_outages", required=False)
         trucks = self.read("in_trucks")
         mills = self.read("open_mills")
+        out = resolve_outages(self.read("in_outages", required=False), mills)
         asg = self.read("zone_assignment")
         V = V.merge(asg[["zone_id", "mill_id"]], on="zone_id", how="left")
         if V.mill_id.isna().any():

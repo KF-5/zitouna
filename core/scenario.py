@@ -2,9 +2,17 @@
 
 Format d'un fichier ``scenarios/<id>.json`` :
     {"id", "name", "description",
-     "deltas": [{"table", "column", "op": "mul|add|set", "value", "filter": {col: val|[vals]}}]}
+     "deltas": [{"table", "column", "op": "mul|add|set", "value", "filter": {col: val|[vals]}},
+                {"table", "op": "append", "rows": [{...}, ...]},
+                {"table", "op": "drop", "filter": {...}}]}
 ``table`` est une table d'entrée (zones, mills, …) ou ``params`` (``column`` = clé ;
 pour une clé de type dictionnaire, ``filter`` = {"key": sous-clé}).
+
+Références dynamiques (résolues sur les données, pas codées en dur) :
+- ``"@peak:n"`` dans un filtre : n jours consécutifs centrés sur le pic de maturité
+  (jour où le tonnage des vergers dans leur fenêtre optimale est maximal) ;
+- ``"@largest"`` comme ``mill_id`` d'une panne : la plus grande huilerie ouverte par M1
+  (résolue par les modules M2 et M4 via ``resolve_outages``).
 Les deltas s'appliquent à une copie des données ; les fichiers ne sont jamais modifiés.
 """
 from __future__ import annotations
@@ -36,15 +44,57 @@ def load_scenario(scenario_id: str) -> dict:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def peak_days(orchards: pd.DataFrame, T: int, n: int) -> list[int]:
+    """n jours consécutifs centrés sur le pic de maturité."""
+    load = {t: float(orchards.loc[(orchards.mat_start <= t) & (orchards.mat_end >= t), "q_t"].sum())
+            for t in range(1, T + 1)}
+    peak = max(load, key=lambda t: (load[t], -t))
+    first = min(max(1, peak - (n - 1) // 2), max(1, T - n + 1))
+    return list(range(first, first + n))
+
+
+def _resolve(v, tables: dict, params: dict):
+    """``@peak:n`` → liste de jours ; ``@peak_start:n`` / ``@peak_end:n`` → premier / dernier."""
+    if isinstance(v, str) and v.split(":")[0] in ("@peak", "@peak_start", "@peak_end"):
+        tag, n = v.split(":")
+        days = peak_days(tables["orchards"], int(params["horizon_days"]), int(n))
+        return {"@peak": days, "@peak_start": days[0], "@peak_end": days[-1]}[tag]
+    return v
+
+
+def resolve_outages(out: pd.DataFrame, open_mills: pd.DataFrame) -> pd.DataFrame:
+    """Remplace ``@largest`` par la plus grande huilerie ouverte (capacité, puis identifiant)."""
+    if out.empty or not (out.mill_id == "@largest").any():
+        return out
+    big = open_mills.sort_values(["cap_t_day", "mill_id"], ascending=[False, True]).mill_id.iloc[0]
+    return out.assign(mill_id=out.mill_id.replace("@largest", big))
+
+
 def apply_deltas(tables: dict[str, pd.DataFrame], params: dict, deltas: list[dict]):
     """Applique les deltas à des copies ; renvoie (tables, params)."""
     tables = {k: v.copy() for k, v in tables.items()}
     params = copy.deepcopy(params)
     for d in deltas:
-        op = OPS.get(d.get("op", "set"))
+        kind = d.get("op", "set")
+        tab = d["table"]
+        flt = {k: _resolve(v, tables, params) for k, v in (d.get("filter") or {}).items()}
+        if kind in ("append", "drop"):
+            if tab not in tables:
+                raise ValueError(f"table inconnue dans un delta : {tab}")
+            df = tables[tab]
+            if kind == "append":
+                rows = [{k: _resolve(v, tables, params) for k, v in r.items()} for r in d["rows"]]
+                tables[tab] = pd.concat([df, pd.DataFrame(rows)], ignore_index=True)
+            else:
+                mask = pd.Series(True, index=df.index)
+                for fc, fv in flt.items():
+                    mask &= df[fc].isin(fv if isinstance(fv, list) else [fv])
+                tables[tab] = df[~mask].reset_index(drop=True)
+            continue
+        op = OPS.get(kind)
         if op is None:
-            raise ValueError(f"opération inconnue : {d.get('op')}")
-        tab, col, val, flt = d["table"], d["column"], d["value"], d.get("filter") or {}
+            raise ValueError(f"opération inconnue : {kind}")
+        col, val = d["column"], d["value"]
         if tab == "params":
             if col not in params:
                 raise ValueError(f"paramètre inconnu : {col}")

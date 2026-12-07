@@ -9,6 +9,7 @@ import gurobipy as gp
 import pandas as pd
 from gurobipy import GRB
 
+from core.scenario import resolve_outages
 from modules.base import ModuleError, OptimModule
 
 
@@ -24,7 +25,7 @@ class M4Milling(OptimModule):
         om = self.read("open_mills")
         mills = self.read("in_mills").set_index("mill_id")
         P = self.read("in_products").set_index("product_p")
-        out = self.read("in_outages", required=False)
+        out = resolve_outages(self.read("in_outages", required=False), om)
         T = int(self.param("horizon_days"))
         self.data = {"A": A, "om": om, "mills": mills, "P": P, "out": out, "T": T,
                      "Th": 2 * T + int(self.param("m4_extra_halfdays"))}

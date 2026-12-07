@@ -266,7 +266,8 @@ def check_references(t: dict[str, pd.DataFrame]) -> None:
 
     def fk(child, col, parent, pcol):
         if child in t and parent in t:
-            bad = set(t[child][col]) - set(t[parent][pcol])
+            bad = {v for v in set(t[child][col]) - set(t[parent][pcol])
+                   if not str(v).startswith("@")}  # références dynamiques (@largest)
             if bad:
                 pb.append(f"{child}.{col} inconnus dans {parent} : {sorted(bad)[:5]}")
 

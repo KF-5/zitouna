@@ -174,7 +174,8 @@ class DB:
                 clause += f' AND "{k}" = ?'
                 params.append(v)
             df = pd.read_sql_query(f'SELECT * FROM "{table}" WHERE {clause}', con, params=params)
-        return df.drop(columns=["scenario_id", "run_id"], errors="ignore")
+        drop = ["scenario_id"] if table == "runs" else ["scenario_id", "run_id"]
+        return df.drop(columns=drop, errors="ignore")
 
     def delete_scenario(self, table: str, scenario_id: str) -> None:
         with self.connect() as con:
