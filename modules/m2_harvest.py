@@ -90,14 +90,22 @@ class M2Harvest(OptimModule):
             # (M2.3) pas de récolte les jours de pluie
             if t in R:
                 m.addConstr(z[e, v, t] == 0, name=f"M2.3[{e},{v},{t}]")
+        beta = self.param("m2_yard_buffer")
+        cap = self.data["cap"]
         for mm in self.data["mills"]:
             for t in Tl:
                 vs = [v for v in Vl if mv[v] == mm and (v, t) in h]
                 if not vs:
                     continue
-                # (M2.4) flux journalier ≤ capacité de l'huilerie (M1, pannes)
-                m.addConstr(gp.quicksum(h[v, t] for v in vs) <= self.data["cap"][mm, t],
+                # (M2.4) flux journalier ≤ capacité de l'huilerie (M1, pannes) × (1 + β) :
+                # l'aire de stockage absorbe un surplus, trituré le lendemain (olives qui vieillissent)
+                m.addConstr(gp.quicksum(h[v, t] for v in vs) <= (1 + beta) * cap[mm, t],
                             name=f"M2.4[{mm},{t}]")
+                if t < T:
+                    # (M2.4b) sur deux jours consécutifs, pas plus que deux jours de trituration
+                    m.addConstr(gp.quicksum(h[v, tt] for v in Vl for tt in (t, t + 1)
+                                            if mv[v] == mm and (v, tt) in h)
+                                <= cap[mm, t] + cap[mm, t + 1], name=f"M2.4b[{mm},{t}]")
                 # (M2.7) flux journalier ≤ capacité de collecte de la flotte (M3)
                 m.addConstr(gp.quicksum(h[v, t] for v in vs) <= self.data["fleet"],
                             name=f"M2.7[{mm},{t}]")
@@ -153,7 +161,8 @@ class M2Harvest(OptimModule):
 \text{(M2.1b)}\; h_{vt} \le \sum_e prod_e\, z_{evt}\\
 \text{(M2.2)}\; \sum_v z_{evt} \le 1 \;\;\forall e,t \qquad
 \text{(M2.3)}\; z_{evt} = 0 \;\; \forall t\in R\\
-\text{(M2.4)}\; \sum_{v:m(v)=m} h_{vt} \le CapMill_{mt} \qquad
+\text{(M2.4)}\; \sum_{v:m(v)=m} h_{vt} \le (1+\beta)\,CapMill_{mt} \qquad
+\text{(M2.4b)}\; \sum_{v:m(v)=m} (h_{vt}+h_{v,t+1}) \le CapMill_{mt}+CapMill_{m,t+1}\\
 \text{(M2.5)}\; \sum_{v,t} z_{evt} \le MaxDays_e\\
 \text{(M2.6)}\; \sum_e z_{evt} \le 1 \;\text{(option)} \qquad
 \text{(M2.7)}\; \sum_{v:m(v)=m} h_{vt} \le Fleet

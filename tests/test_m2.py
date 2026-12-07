@@ -1,7 +1,12 @@
 """test_m2_harvest — invariants métier sur small / S0."""
 import pandas as pd  # noqa: F401
 
+from core.scenario import read_params
 from tests.conftest import read  # noqa: F401
+
+
+def read_param(chain, key):
+    return read_params(chain[0], "S0")[key]
 
 TOL = 1e-5
 
@@ -19,9 +24,12 @@ def test_m2_harvest(chain):
     q = orch.set_index("orchard_id").q_t
     assert (got <= q.reindex(got.index) + 1e-3).all()               # pas de sur-récolte
     om = read(chain, "open_mills").set_index("mill_id")
+    beta = read_param(chain, "m2_yard_buffer")
     daily = hp.groupby(["mill_id", "day"]).tons.sum()
-    for (m, _), t in daily.items():
-        assert t <= om.at[m, "cap_t_day"] + 1e-4                    # (M2.4)
+    for (m, d), t in daily.items():
+        cap = om.at[m, "cap_t_day"]
+        assert t <= (1 + beta) * cap + 1e-4                         # (M2.4) aire de stockage
+        assert t + daily.get((m, d + 1), 0.0) <= 2 * cap + 1e-4     # (M2.4b) deux jours
     o = orch.set_index("orchard_id")
     for r in hp.itertuples():
         a, b = o.at[r.orchard_id, "mat_start"], o.at[r.orchard_id, "mat_end"]

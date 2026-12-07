@@ -11,6 +11,7 @@
   "p_short_tnd_t": 3000.0,
   "one_harvest_per_orchard_day": false,
   "m2_window_slack_days": 5,
+  "m2_yard_buffer": 0.5,
   "trips_per_day": 2,
   "mill_open_h": 6.0,
   "mill_close_h": 20.0,
@@ -21,6 +22,8 @@
   "perox_per_day": 2.0,
   "poly_loss_per_day": 20.0,
   "late_poly_loss": 50.0,
+  "defect_grace_days": 0.5,
+  "defect_per_day": 2.0,
   "alpha_margines_m3_t": 1.0,
   "olive_storage_tnd_t_halfday": 5.0,
   "age_penalty_tnd_t": [
