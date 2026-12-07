@@ -7,7 +7,7 @@ from core.orchestrator import list_scenarios, run_pipeline
 from core.scenario import apply_deltas, load_scenario, peak_days
 
 GUROBI = {"TimeLimit": 30, "Seed": 42, "Threads": 1}
-RUN = ["S0", "S1", "S2", "S3", "S6"]
+RUN = ["S0", "S1", "S2", "S3", "S5", "S6"]
 
 
 @pytest.fixture(scope="module")
@@ -86,3 +86,15 @@ def test_quality_propagates_rain_and_outage(runs):
         assert kpi.read_global(db, s)["tonnes_declassees"] > kpi.read_global(db, "S0")["tonnes_declassees"]
         d = db.read_df("blend_duals", s)
         assert (d.dual_pi.abs() > 1e-6).any()
+
+
+def test_s5_export_price_drop_keeps_some_exports(runs):
+    """S5 : le négociant suit les prix d'export, l'export reste rentable sur une partie."""
+    db, _ = runs
+    sp = db.read_df("sales_plan", "S5")
+    sp = sp[sp.iteration == sp.iteration.max()]
+    mk = db.read_df("in_markets", "S5")
+    exp = sp[sp.market_k.isin(mk.loc[mk.is_export == 1, "market_k"])].sold_t.sum()
+    assert exp > 0
+    m0, m5 = (kpi.read_global(db, s)["marge_totale"] for s in ("S0", "S5"))
+    assert m5 < m0

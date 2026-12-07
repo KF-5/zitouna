@@ -76,7 +76,7 @@ Un scénario est une liste de deltas (`mul`, `add`, `set`, `append`, `drop`) app
 | S2 | Pluie au pic de récolte | pluie sur les 3 jours de pic de maturité |
 | S3 | Panne de la plus grande huilerie | 5 jours d'arrêt au pic |
 | S4 | Gasoil +30 % | coûts kilométriques × 1,3 |
-| S5 | Chute des prix à l'export | prix × 0,75 sur l'Italie, l'Espagne, les États-Unis, le Canada et la Chine |
+| S5 | Chute des prix à l'export | prix × 0,75 sur l'Italie, l'Espagne, les États-Unis, le Canada et la Chine (le négociant, indexé sur l'export, suit) |
 | S6 | Norme stricte sur les margines | capacité des bassins × 0,6 |
 | S7 | Boom de la demande bio | demande en EVOO bio × 1,5 |
 | S8 | Budget réalloué | 2 équipes de moins, 2 camions de plus |

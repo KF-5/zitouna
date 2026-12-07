@@ -178,6 +178,7 @@ Les fichiers propres à une instance sont dans `data/<size>/` et sont produits p
 | blend_cost_tnd_t | TND/t | 50 | coût d'assemblage |
 | p_dem_tnd_t | TND/t | 20 000 | P_dem : demande minimale non servie |
 | storage_cost_tnd_t_month | TND/(t·mois) | 40 | stockage de l'huile en cuves |
+| indexed_markets | – | {"NEG": 0,65} | marchés dont le prix = φ × moyenne des prix d'export du grade et du mois (M6) ; leur prix dans market_prices est ignoré |
 | container_u_t | t | 20 | U : flexitank (réel : 20–24 t) |
 | n_max_containers | – | 10 | N_max par port, marché et mois |
 | loop_tol, loop_max_iter | –, – | 0,02 / 3 | arrêt de la boucle M5⇄M6 |

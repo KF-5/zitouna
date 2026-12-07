@@ -38,6 +38,9 @@
   "blend_cost_tnd_t": 50.0,
   "p_dem_tnd_t": 20000.0,
   "storage_cost_tnd_t_month": 40.0,
+  "indexed_markets": {
+    "NEG": 0.65
+  },
   "container_u_t": 20.0,
   "n_max_containers": 10,
   "loop_tol": 0.02,

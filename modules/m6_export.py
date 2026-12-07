@@ -21,6 +21,20 @@ def halfday_to_month(t: int, start: date) -> int:
     return (d.month - 11) % 12 + 1
 
 
+def indexed_prices(MP: pd.DataFrame, export: set, factors: dict) -> dict:
+    """Prix des marchés indexés (négociant) : p_gkt = φ_k × moyenne des prix d'export du
+    grade g au mois t (marchés d'export avec une demande > 0).  Un choc sur les prix
+    d'export se transmet donc au négociant, qui revend lui-même à l'export."""
+    ex = MP[MP.market_k.isin(export) & (MP.demand_t > 0)]
+    ref = ex.groupby(["grade_g", "month_t"]).price_tnd_t.mean()
+    out = {}
+    for r in MP[MP.market_k.isin(factors)].itertuples():
+        if (r.grade_g, r.month_t) in ref.index:
+            out[r.grade_g, r.market_k, r.month_t] = round(
+                factors[r.market_k] * ref[r.grade_g, r.month_t], 0)
+    return out
+
+
 class M6Export(OptimModule):
     name = "M6"
     title = "Stockage et export"
@@ -54,6 +68,7 @@ class M6Export(OptimModule):
         eu = set(K.loc[K.is_eu == 1, "market_k"])
         price = {(r.grade_g, r.market_k, r.month_t): r.price_tnd_t for r in MP.itertuples()}
         dem = {(r.grade_g, r.market_k, r.month_t): r.demand_t for r in MP.itertuples()}
+        price.update(indexed_prices(MP, export, self.param("indexed_markets")))
         PK = [(r.port_p, r.market_k) for r in SH.itertuples() if r.market_k in export]
         F = {(r.port_p, r.market_k): r.fixed_cost for r in SH.itertuples()}
         cc = {(r.port_p, r.market_k): r.container_cost for r in SH.itertuples()}
@@ -180,6 +195,7 @@ class M6Export(OptimModule):
 \text{(M6.4)}\; \sum_g I_{gt} \le Cap_{cuves}\\
 \text{(M6.5)}\; \sum_{g,t,k\in UE} v_{gkt} \le Q_{UE} \qquad
 \text{(M6.6)}\; v_{gkt} \le dem_{gkt}\\
+\text{Négociant indexé : } p_{g,NEG,t} = \varphi \cdot \overline{p}^{\,export}_{gt}\
 \text{Rétroaction : } prix_g^{(it+1)} = \frac{\sum_{k,t} p_{gkt} v_{gkt}}{\sum_{k,t} v_{gkt}} \to \text{M5}
 """
 

@@ -1,7 +1,7 @@
 {
   "id": "S5",
   "name": "Chute des prix à l'export",
-  "description": "Prix des marchés d'export × 0,75 (marché local et négociant inchangés). Stocker pour vendre plus tard, ou vendre localement ?",
+  "description": "Prix des marchés d'export × 0,75 ; le marché local est inchangé, le négociant suit (prix indexé sur l'export). Stocker pour vendre plus tard, ou vendre localement ?",
   "deltas": [
     {
       "table": "market_prices",
