@@ -110,6 +110,7 @@ class M5Blending(OptimModule):
             "tonnes_declassees": (down, "t"),
             "valeur_perdue_declassement": (lost, "TND"),
             "valeur_assemblage": (self.result.obj, "TND"),
+            "cout_assemblage": (self.param("blend_cost_tnd_t") * tot, "TND"),
             "demande_non_servie": (sum(x.X for x in self.v["e"].values()), "t"),
         })
         return out

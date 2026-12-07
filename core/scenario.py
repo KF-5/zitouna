@@ -17,7 +17,10 @@ from pathlib import Path
 import pandas as pd
 
 from core import io
-from core.db import DB
+from core.db import DB, OUTPUT_SCHEMA
+
+# Tables de résultats effacées quand on (re)charge un scénario
+RESULT_TABLES = [t for t in OUTPUT_SCHEMA if t not in ("runs", "scenarios")]
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENARIO_DIR = ROOT / "scenarios"
@@ -80,6 +83,8 @@ def prepare_scenario(db: DB, scenario_id: str, size: str = "small",
     tables, params = apply_deltas(tables, params, deltas)
     # revalidation après deltas (types, bornes)
     tables = {k: io.validate(v, k) for k, v in tables.items()}
+    for t in RESULT_TABLES:  # les anciens résultats ne correspondent plus aux données
+        db.delete_scenario(t, scenario_id)
     for name, df in tables.items():
         db.write_df(f"in_{name}", df, scenario_id)
     db.write_df("in_params", pd.DataFrame(

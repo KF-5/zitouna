@@ -150,6 +150,9 @@ class M6Export(OptimModule):
         exp = sum(V["v"][x].X for x in V["GKT"] if x[1] in V["export"])
         eu = sum(V["v"][x].X for x in V["GKT"] if x[1] in V["eu"])
         cont = sum(V["n"][x].X for x in V["PKT"])
+        logi = (sum(V["cc"][p, k] * V["n"][p, k, t].X for (p, k, t) in V["PKT"])
+                + sum(V["F"][p, k] * V["b"][p, k, t].X for (p, k, t) in V["PKT"])
+                + self.param("storage_cost_tnd_t_month") * sum(x.X for x in V["I"].values()))
         stock = max(sum(V["I"][g, t].X for g in self.data["G"]) for t in V["Tl"])
         return {
             "chiffre_affaires": (rev, "TND"),
@@ -157,6 +160,7 @@ class M6Export(OptimModule):
             "volume_vendu": (sold, "t"),
             "part_export": (100 * exp / sold if sold else 0, "%"),
             "conteneurs": (cont, "conteneurs"),
+            "cout_logistique_export": (logi, "TND"),
             "stock_max": (stock, "t"),
             "usage_contingent_ue": (100 * eu / self.param("eu_quota_t"), "%"),
             "prix_moyen_realise": (rev / sold if sold else 0, "TND/t"),

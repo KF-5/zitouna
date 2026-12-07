@@ -112,6 +112,7 @@ class M4Milling(OptimModule):
                 # (M4.7) capacité des bassins
                 m.addConstr(S[t] <= smax, name=f"M4.7[{t}]")
             self.instances.append({"mill": mid, "model": m, "q": q, "w": w, "st": st, "S": S,
+                                   "I": I, "pc": pc, "Pm": Pm, "Lm": Lm, "Tl": Tl,
                                    "lost": lost, "LPTA": LPTA, "smax": smax, "arr": arr})
         if not self.instances:
             raise ModuleError("M4 : aucune arrivée d'olives (table arrivals vide)")
@@ -130,6 +131,7 @@ class M4Milling(OptimModule):
         lots, ponds = [], []
         self.setups = 0
         self.lost_t = 0.0
+        self.op_cost = 0.0   # coût réel : lancements + trituration + stockage (hors pénalités)
         for ins in self.instances:
             mid = ins["mill"]
             for (l, p, t, a) in ins["LPTA"]:
@@ -151,6 +153,11 @@ class M4Milling(OptimModule):
                               "smax_m3": ins["smax"]})
             self.setups += sum(1 for v in ins["st"].values() if v.X > 0.5)
             self.lost_t += sum(v.X for v in ins["lost"].values())
+            self.op_cost += sum(P.at[p, "setup_cost"] * ins["st"][l, p, t].X
+                                for l in ins["Lm"] for p in ins["Pm"] for t in ins["Tl"])
+            self.op_cost += ins["pc"] * sum(v.X for v in ins["q"].values())
+            self.op_cost += self.param("olive_storage_tnd_t_halfday") * sum(
+                v.X for v in ins["I"].values())
         self.lots = pd.DataFrame(lots)
         self.ponds = pd.DataFrame(ponds)
         self.db.write_df("oil_lots", self.lots, self.scenario_id, self.run_id)
@@ -169,6 +176,7 @@ class M4Milling(OptimModule):
             "olives_ecartees": (self.lost_t, "t"),
             "remplissage_max_bassins": (100 * (S.level_m3 / S.smax_m3).max(), "%"),
             "cout_trituration": (self.result.obj, "TND"),
+            "cout_operationnel": (self.op_cost, "TND"),
         }
 
     @staticmethod
