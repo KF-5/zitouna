@@ -53,7 +53,8 @@ OUTPUT_SCHEMA: dict[str, dict[str, str]] = {
     "oil_lots": {
         "lot_id": "TEXT", "mill_id": "TEXT", "line_id": "TEXT", "product_p": "TEXT",
         "halfday_t": "INTEGER", "age_days": "REAL", "olive_t": "REAL", "oil_t": "REAL",
-        "acidity": "REAL", "peroxide": "REAL", "polyphenols": "REAL", "is_bio": "INTEGER",
+        "acidity": "REAL", "peroxide": "REAL", "polyphenols": "REAL", "defect": "REAL",
+        "is_bio": "INTEGER",
     },
     "pond_levels": {
         "mill_id": "TEXT", "halfday_t": "INTEGER", "level_m3": "REAL", "smax_m3": "REAL",
@@ -122,6 +123,11 @@ class DB:
                 allc = {**COMMON_COLS, **cols}
                 ddl = ", ".join(f'"{c}" {t}' for c, t in allc.items())
                 con.execute(f'CREATE TABLE IF NOT EXISTS "{table}" ({ddl})')
+                # migration : une base créée par une version antérieure reçoit les colonnes ajoutées
+                have = {r[1] for r in con.execute(f'PRAGMA table_info("{table}")')}
+                for c, t in allc.items():
+                    if c not in have:
+                        con.execute(f'ALTER TABLE "{table}" ADD COLUMN "{c}" {t}')
                 con.execute(
                     f'CREATE INDEX IF NOT EXISTS "ix_{table}_sc" ON "{table}"(scenario_id)'
                 )

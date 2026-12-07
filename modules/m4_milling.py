@@ -129,6 +129,7 @@ class M4Milling(OptimModule):
         d, pr, pl = (self.param(k) for k in ("delta_acid_per_day", "perox_per_day",
                                              "poly_loss_per_day"))
         lb, lpl = self.param("late_acid_bonus"), self.param("late_poly_loss")
+        grace, dpd = self.param("defect_grace_days"), self.param("defect_per_day")
         lots, ponds = [], []
         self.setups = 0
         self.lost_t = 0.0
@@ -148,6 +149,8 @@ class M4Milling(OptimModule):
                     "acidity": round(P.at[p, "acid_base"] + d * age + lb * ls, 4),
                     "peroxide": round(P.at[p, "perox_base"] + pr * age, 3),
                     "polyphenols": round(P.at[p, "poly_base"] - pl * age - lpl * ls, 2),
+                    # défaut sensoriel « chômé » : nul si l'olive a attendu ≤ 12 h
+                    "defect": round(dpd * max(0.0, age - grace), 3),
                     "is_bio": int(P.at[p, "is_bio"])})
             for t, var in ins["S"].items():
                 ponds.append({"mill_id": mid, "halfday_t": t, "level_m3": round(var.X, 3),
@@ -196,7 +199,7 @@ class M4Milling(OptimModule):
 \text{(M4.7)}\; S_t \le S_{max} \qquad
 \text{(M4.8)}\; \sum_a I_{p,|T|,a} = 0\\
 \text{(M4.9)}\; st_{lpt} \ge w_{lpt} - w_{lp,t-1}\\
-\text{Lot } \ell=(l,p,t,a):\; V_\ell = r_p\, q_{lpta},\; acidit\acute{e}_\ell = base_p + \delta\,\tfrac{a}{2} + bonus\cdot part^{late}
+\text{Lot } \ell=(l,p,t,a):\; V_\ell = r_p\, q_{lpta},\; acidit\acute{e}_\ell = base_p + \delta\,\tfrac{a}{2} + bonus\cdot part^{late},\; d\acute{e}faut_\ell = k_d \max(0, \tfrac{a}{2} - 0{,}5)
 """
 
 

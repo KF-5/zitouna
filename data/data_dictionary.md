@@ -141,6 +141,7 @@ Les fichiers propres à une instance sont dans `data/<size>/` et sont produits p
 | acid_max | float | % | R (COI) | amax_g |
 | perox_max | float | meq O₂/kg | R (COI) | πmax_g |
 | poly_min | float | mg/kg | S | φmin_g (critère commercial) |
+| defect_max | float | médiane panel | R (COI) | dmax_g : EVOO = 0, VO ≤ 3,5 |
 | is_bio | 0/1 | – | – | grade réservé aux lots bio |
 | price_init | float | TND/t | S | prix de l'itération 0 de la boucle M5⇄M6 |
 
@@ -157,6 +158,7 @@ Les fichiers propres à une instance sont dans `data/<size>/` et sont produits p
 | p_short_tnd_t | TND/t | 3 000 | P_short : récolte non réalisée |
 | one_harvest_per_orchard_day | bool | false | option (M2.6) |
 | m2_window_slack_days | jours | 5 | récolte autorisée seulement dans [a_v − 5, b_v + 5] (taille du modèle) |
+| m2_yard_buffer | – | 0,5 | β : l'aire de stockage accepte jusqu'à (1 + β) × capacité journalière (M2.4) |
 | trips_per_day | – | 2 | tournées par camion et par jour (M3) ; capacité de collecte (M2.7) |
 | mill_open_h, mill_close_h, noon_h | h | 6 / 20 / 12 | ouverture, fermeture H, bascule matin/après-midi |
 | m3_max_nodes | – | 25 | taille max d'une instance de VRP |
@@ -165,6 +167,8 @@ Les fichiers propres à une instance sont dans `data/<size>/` et sont produits p
 | perox_per_day | meq/jour | 2,0 | hausse des peroxydes avec l'âge |
 | poly_loss_per_day | mg/kg/jour | 20 | perte de polyphénols avec l'âge |
 | late_poly_loss | mg/kg | 50 | perte de polyphénols des olives « late » |
+| defect_grace_days | jours | 0,5 | attente sans défaut sensoriel (12 h) |
+| defect_per_day | médiane/jour | 2 | croissance du défaut « chômé » au-delà de l'attente tolérée |
 | alpha_margines_m3_t | m³/t | 1,0 | α (réel : 0,8–1,2) |
 | olive_storage_tnd_t_halfday | TND/t | 5 | h : stockage des olives |
 | age_penalty_tnd_t | TND/t | [0, 10, 25, 50] | pen_a par âge en demi-journées |

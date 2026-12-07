@@ -23,6 +23,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def build(db: DB, ref: str = "S0") -> tuple[pd.DataFrame, pd.DataFrame]:
     """(KPI par scénario, écarts % vs ref) pour les scénarios calculés."""
     ids = [s for s in list_scenarios() if kpi.read_global(db, s)["marge_totale"] is not None]
+    if ref not in ids:
+        raise SystemExit(f"Scénario de référence {ref} non calculé : lancer d'abord "
+                         "python -m core.orchestrator --all-scenarios")
     df = kpi.comparison_table(db, ids)
     delta = 100 * (df - df.loc[ref]) / df.loc[ref].abs().replace(0, float("nan"))
     return df, delta

@@ -23,7 +23,9 @@ def results(ctx):
                      "acidité": (x.acidity * w).sum() / w.sum(), "seuil acidité": G.at[g, "acid_max"],
                      "peroxydes": (x.peroxide * w).sum() / w.sum(),
                      "polyphénols": (x.polyphenols * w).sum() / w.sum(),
-                     "seuil polyphénols": G.at[g, "poly_min"]})
+                     "seuil polyphénols": G.at[g, "poly_min"],
+                     "défaut (médiane)": (x.defect * w).sum() / w.sum(),
+                     "seuil défaut": G.at[g, "defect_max"]})
     st.markdown(f"**Grades obtenus** (itération {it} de la boucle M5 ⇄ M6)")
     st.dataframe(pd.DataFrame(rows).round(3), hide_index=True, width="stretch")
     du = db.read_df("blend_duals", sc)
@@ -31,8 +33,9 @@ def results(ctx):
     st.markdown("**Valeurs duales des contraintes de qualité**")
     st.caption("π de (M5.2) pour un grade = gain de marge (TND) si la contrainte d'acidité "
                "pondérée de ce grade est relâchée d'une unité (% × t) : c'est la « valeur d'un "
-               "point d'acidité en moins » sur une tonne. π = 0 : la contrainte n'est pas "
-               "saturée.")
+               "point d'acidité en moins » sur une tonne. π de (M5.7) = valeur d'une unité de "
+               "défaut sensoriel en moins (olives chômées > 12 h). π = 0 : la contrainte n'est "
+               "pas saturée.")
     st.dataframe(du.pivot(index="constraint", columns="grade_g", values="dual_pi").round(2),
                  width="stretch")
 

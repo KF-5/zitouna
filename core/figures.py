@@ -370,7 +370,7 @@ def m4_quality(db: DB, sc: str):
         return None
     fig = px.scatter(L, x=L.age_days * 24, y="acidity", size="oil_t", color="product_p",
                      color_discrete_map=PRODUCT_COLORS, size_max=22,
-                     hover_data=["lot_id", "peroxide", "polyphenols"],
+                     hover_data=["lot_id", "peroxide", "polyphenols", "defect"],
                      labels={"x": "âge des olives à la trituration (h)", "acidity": "acidité (%)"})
     fig.add_hline(y=0.8, line_dash="dash", line_color="#555",
                   annotation_text="seuil EVOO 0,8 %", annotation_position="top left")
@@ -405,15 +405,16 @@ def m5_duals(db: DB, sc: str):
     if d.empty:
         return None
     piv = d.pivot(index="constraint", columns="grade_g", values="dual_pi") \
-           .reindex(index=["acidity", "peroxide", "polyphenols"])
+           .reindex(index=["acidity", "peroxide", "polyphenols", "defect"])            .rename(index={"acidity": "acidité (M5.2)", "peroxide": "peroxydes (M5.3)",
+                          "polyphenols": "polyphénols (M5.4)", "defect": "défaut (M5.7)"})
     piv = piv[[g for g in GRADE_ORDER if g in piv.columns]]
     vmax = float(np.nanmax(np.abs(piv.values)))
     binding = vmax > 1e-6
     vmax = vmax if binding else 1.0
     fig = px.imshow(piv, color_continuous_scale=DIVERGING, zmin=-vmax, zmax=vmax,
                     text_auto=".1f", aspect="auto",
-                    labels=dict(color="π (TND par %·t)", x="grade", y="contrainte"))
-    title = "M5 — valeurs duales des contraintes de qualité (M5.2–M5.4)"
+                    labels=dict(color="π (TND par unité·t)", x="grade", y="contrainte"))
+    title = "M5 — valeurs duales des contraintes de qualité (M5.2–M5.4, M5.7)"
     if not binding:
         title += "<br><sup>Toutes nulles : aucune contrainte de qualité n'est saturée "                 "(les grades sont limités par les volumes, pas par la qualité)</sup>"
         fig.update_coloraxes(showscale=False)

@@ -19,8 +19,9 @@ def test_m5_blending(chain):
         assert wa("acidity") <= grades.at[g, "acid_max"] + 1e-6      # (M5.2)
         assert wa("peroxide") <= grades.at[g, "perox_max"] + 1e-6    # (M5.3)
         assert wa("polyphenols") >= grades.at[g, "poly_min"] - 1e-6  # (M5.4)
+        assert wa("defect") <= grades.at[g, "defect_max"] + 1e-6     # (M5.7)
         if grades.at[g, "is_bio"]:
             assert (d.is_bio == 1).all()                              # (M5.5)
     duals = read(chain, "blend_duals")
-    assert len(duals) == 3 * len(grades)
+    assert len(duals) == 4 * len(grades)
     assert abs(gv.volume_t.sum() - lots.oil_t.sum()) < 1e-3          # toute l'huile valorisée

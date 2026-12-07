@@ -75,3 +75,14 @@ def test_s6_ponds_capped_by_reduced_smax(runs):
         assert (g.level_m3 <= g.smax_m3 + 1e-4).all()
     assert kpi.read_global(db, "S6")["remplissage_max_bassins"] <= 100 + 1e-6
     assert kpi.read_global(db, "S6")["marge_totale"] < kpi.read_global(db, "S0")["marge_totale"]
+
+
+def test_quality_propagates_rain_and_outage(runs):
+    """S2/S3 : la congestion fait attendre les olives → défauts → moins d'EVOO, dual non nul."""
+    db, _ = runs
+    evoo0 = kpi.read_global(db, "S0")["part_vierge_extra"]
+    for s in ("S2", "S3"):
+        assert kpi.read_global(db, s)["part_vierge_extra"] < evoo0
+        assert kpi.read_global(db, s)["tonnes_declassees"] > kpi.read_global(db, "S0")["tonnes_declassees"]
+        d = db.read_df("blend_duals", s)
+        assert (d.dual_pi.abs() > 1e-6).any()

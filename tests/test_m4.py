@@ -21,3 +21,6 @@ def test_m4_milling(chain):
         assert g.product_p.nunique() == 1                           # (M4.4)
     p = read(chain, "in_products").set_index("product_p")
     assert ((lots.oil_t - lots.olive_t * lots.product_p.map(p.yield_r)).abs() < 1e-3).all()
+    # défaut « chômé » : nul jusqu'à 12 h d'attente, croissant ensuite
+    assert (lots.loc[lots.age_days <= 0.5, "defect"] == 0).all()
+    assert (lots.loc[lots.age_days > 0.5, "defect"] > 0).all()

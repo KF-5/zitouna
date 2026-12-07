@@ -94,8 +94,8 @@ INPUT_SCHEMAS: dict[str, dict[str, tuple]] = {
     "grades": {
         "grade_g": ("str", None, None), "label": ("str", None, None),
         "acid_max": ("float", 0, None), "perox_max": ("float", 0, None),
-        "poly_min": ("float", 0, None), "is_bio": ("bool", None, None),
-        "price_init": ("float", 0, None),
+        "poly_min": ("float", 0, None), "defect_max": ("float", 0, None),
+        "is_bio": ("bool", None, None), "price_init": ("float", 0, None),
     },
 }
 

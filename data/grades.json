@@ -1,9 +1,45 @@
 {
-  "_doc": "Seuils de grade. Acidité (% acide oléique) et peroxydes (meq O2/kg) : norme COI (EVOO <= 0,8 ; VO <= 2,0 ; peroxydes <= 20). Polyphénols minimaux (mg/kg) : critère commercial synthétique. LAMPANTE : pas de seuil (destinée au raffinage). price_init : prix initiaux (TND/t) de l'itération 0, synthétiques calés sur l'ordre de grandeur 2025-2026.",
+  "_doc": "Seuils de grade. Acidité (% acide oléique) et peroxydes (meq O2/kg) : norme COI (EVOO <= 0,8 ; VO <= 2,0 ; peroxydes <= 20). Polyphénols minimaux (mg/kg) : critère commercial synthétique. LAMPANTE : pas de seuil (destinée au raffinage). price_init : prix initiaux (TND/t) de l'itération 0, synthétiques calés sur l'ordre de grandeur 2025-2026. defect_max : médiane maximale des défauts organoleptiques (COI : EVOO = 0 ; VO <= 3,5 ; lampante > 3,5), appliquée en moyenne pondérée comme l'acidité.",
   "records": [
-    {"grade_g": "EVOO",     "label": "Vierge extra",      "acid_max": 0.8,  "perox_max": 20.0,  "poly_min": 100.0, "is_bio": 0, "price_init": 13000.0},
-    {"grade_g": "VO",       "label": "Vierge",            "acid_max": 2.0,  "perox_max": 20.0,  "poly_min": 0.0,   "is_bio": 0, "price_init": 9500.0},
-    {"grade_g": "EVOO_BIO", "label": "Vierge extra bio",  "acid_max": 0.8,  "perox_max": 20.0,  "poly_min": 150.0, "is_bio": 1, "price_init": 16000.0},
-    {"grade_g": "LAMPANTE", "label": "Lampante (raffinage)", "acid_max": 99.0, "perox_max": 999.0, "poly_min": 0.0, "is_bio": 0, "price_init": 6000.0}
+    {
+      "grade_g": "EVOO",
+      "label": "Vierge extra",
+      "acid_max": 0.8,
+      "perox_max": 20.0,
+      "poly_min": 100.0,
+      "is_bio": 0,
+      "price_init": 13000.0,
+      "defect_max": 0.0
+    },
+    {
+      "grade_g": "VO",
+      "label": "Vierge",
+      "acid_max": 2.0,
+      "perox_max": 20.0,
+      "poly_min": 0.0,
+      "is_bio": 0,
+      "price_init": 9500.0,
+      "defect_max": 3.5
+    },
+    {
+      "grade_g": "EVOO_BIO",
+      "label": "Vierge extra bio",
+      "acid_max": 0.8,
+      "perox_max": 20.0,
+      "poly_min": 150.0,
+      "is_bio": 1,
+      "price_init": 16000.0,
+      "defect_max": 0.0
+    },
+    {
+      "grade_g": "LAMPANTE",
+      "label": "Lampante (raffinage)",
+      "acid_max": 99.0,
+      "perox_max": 999.0,
+      "poly_min": 0.0,
+      "is_bio": 0,
+      "price_init": 6000.0,
+      "defect_max": 99.0
+    }
   ]
 }

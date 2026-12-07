@@ -11,7 +11,7 @@ from gurobipy import GRB
 
 from modules.base import ModuleError, OptimModule
 
-QUALITY = {"acidity": "M5.2", "peroxide": "M5.3", "polyphenols": "M5.4"}
+QUALITY = {"acidity": "M5.2", "peroxide": "M5.3", "polyphenols": "M5.4", "defect": "M5.7"}
 
 
 class M5Blending(OptimModule):
@@ -43,6 +43,7 @@ class M5Blending(OptimModule):
         perox = dict(zip(L.lot_id, L.peroxide))
         poly = dict(zip(L.lot_id, L.polyphenols))
         bio = dict(zip(L.lot_id, L.is_bio))
+        defect = dict(zip(L.lot_id, L.defect))
         g = G.set_index("grade_g")
         D = self.param("grade_demand_min_t")
 
@@ -68,6 +69,10 @@ class M5Blending(OptimModule):
             self.qc["polyphenols", gg] = m.addConstr(
                 gp.quicksum((poly[l] - g.at[gg, "poly_min"]) * y[l, gg] for l in lots) >= 0,
                 name=f"M5.4[{gg}]")
+            # (M5.7) défauts organoleptiques (médiane panel COI) ≤ dmax_g : EVOO = 0
+            self.qc["defect", gg] = m.addConstr(
+                gp.quicksum((defect[l] - g.at[gg, "defect_max"]) * y[l, gg] for l in lots) <= 0,
+                name=f"M5.7[{gg}]")
             if g.at[gg, "is_bio"]:
                 for l in lots:
                     if not bio[l]:
@@ -127,7 +132,8 @@ class M5Blending(OptimModule):
 \text{(M5.3)}\; \sum_\ell (\pi_\ell - \pi max_g)\, y_{\ell g} \le 0\\
 \text{(M5.4)}\; \sum_\ell (\varphi_\ell - \varphi min_g)\, y_{\ell g} \ge 0 \qquad
 \text{(M5.5)}\; y_{\ell g} = 0 \text{ si } bio_\ell = 0,\, g \text{ bio} \qquad
-\text{(M5.6)}\; \sum_\ell y_{\ell g} + e_g \ge D_g\\
+\text{(M5.6)}\; \sum_\ell y_{\ell g} + e_g \ge D_g \qquad
+\text{(M5.7)}\; \sum_\ell (d_\ell - dmax_g)\, y_{\ell g} \le 0 \;\; (dmax_{EVOO}=0)\\
 \text{Duaux } \pi_g^{acid} \text{ de (M5.2) : gain marginal d'un point d'acidité en moins sur le grade } g
 """
 
