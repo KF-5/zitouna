@@ -4,3 +4,6 @@ backgroundColor = "#FAFAF5"
 secondaryBackgroundColor = "#EEF0E2"
 textColor = "#1F2A16"
 font = "sans serif"
+
+[browser]
+gatherUsageStats = false
