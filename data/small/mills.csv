@@ -1,0 +1,5 @@
+mill_id,name,zone_id,lat,lon,is_bio,n_lines,prod_cost_t,smax_m3,evap_m3_halfday
+H01,Huilerie Jebeniana,Z06,35.05815,10.92673,1,2,32.2,94.0,2.0
+H02,Huilerie Msaken,Z02,35.72696,10.56633,0,2,26.0,94.0,2.0
+H03,Huilerie Jemmal,Z05,35.64416,10.75735,1,2,27.0,94.0,2.0
+H04,Huilerie Kairouan Sud,Z04,35.63836,10.08475,0,2,26.8,94.0,2.0

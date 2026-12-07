@@ -1,0 +1,52 @@
+{
+ "records": [
+  {
+   "team_id": "E01",
+   "prod_t_day": 10.8,
+   "cost_day": 810.0,
+   "max_days": 24
+  },
+  {
+   "team_id": "E02",
+   "prod_t_day": 9.1,
+   "cost_day": 694.0,
+   "max_days": 24
+  },
+  {
+   "team_id": "E03",
+   "prod_t_day": 8.8,
+   "cost_day": 850.0,
+   "max_days": 24
+  },
+  {
+   "team_id": "E04",
+   "prod_t_day": 10.9,
+   "cost_day": 841.0,
+   "max_days": 24
+  },
+  {
+   "team_id": "E05",
+   "prod_t_day": 9.4,
+   "cost_day": 716.0,
+   "max_days": 24
+  },
+  {
+   "team_id": "E06",
+   "prod_t_day": 12.0,
+   "cost_day": 686.0,
+   "max_days": 24
+  },
+  {
+   "team_id": "E07",
+   "prod_t_day": 10.6,
+   "cost_day": 805.0,
+   "max_days": 24
+  },
+  {
+   "team_id": "E08",
+   "prod_t_day": 13.0,
+   "cost_day": 642.0,
+   "max_days": 24
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+mill_id,name,zone_id,lat,lon,is_bio,n_lines,prod_cost_t,smax_m3,evap_m3_halfday
+H01,Huilerie El Hencha,Z12,35.11812,10.76511,1,3,26.1,682.0,4.9
+H02,Huilerie Jemmal,Z05,35.64982,10.78275,0,3,27.8,682.0,4.9
+H03,Huilerie El Jem,Z03,35.32021,10.68639,0,3,31.7,682.0,4.9
+H04,Huilerie Nasrallah,Z10,35.35901,9.80543,0,3,34.0,682.0,4.9
+H05,Huilerie Chebba,Z09,35.21174,11.09445,0,2,32.8,682.0,4.9
+H06,Huilerie Sfax Sud,Z01,34.68189,10.72464,1,2,31.6,682.0,4.9
+H07,Huilerie Kalâa Kebira,Z08,35.84217,10.50033,1,2,31.1,682.0,4.9
+H08,Huilerie Ksar Hellal,Z11,35.66809,10.87431,1,2,33.5,682.0,4.9

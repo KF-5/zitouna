@@ -1,0 +1,7 @@
+zone_id,name,governorate,lat,lon,is_bio,peak_t_day
+Z01,Sfax Sud,Sfax,34.7,10.7,1,8.3
+Z02,Msaken,Sousse,35.73,10.58,0,7.9
+Z03,El Jem,Mahdia,35.3,10.71,0,10.0
+Z04,Kairouan Sud,Kairouan,35.65,10.08,0,6.4
+Z05,Jemmal,Monastir,35.62,10.76,1,6.7
+Z06,Jebeniana,Sfax,35.03,10.91,0,6.4

@@ -1,0 +1,18 @@
+{
+  "_doc": "Paramètres propres à l'instance medium (graine 42).",
+  "size": "medium",
+  "seed": 42,
+  "horizon_days": 30,
+  "n_months": 12,
+  "budget_tnd": 113000.0,
+  "d_max_km": 61.0,
+  "m1_days_equiv": 30,
+  "tank_capacity_t": 182.7,
+  "eu_quota_t": 152.3,
+  "grade_demand_min_t": {
+    "EVOO": 45.7,
+    "VO": 15.2,
+    "EVOO_BIO": 6.1,
+    "LAMPANTE": 0.0
+  }
+}

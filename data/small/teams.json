@@ -1,0 +1,22 @@
+{
+ "records": [
+  {
+   "team_id": "E01",
+   "prod_t_day": 11.9,
+   "cost_day": 668.0,
+   "max_days": 8
+  },
+  {
+   "team_id": "E02",
+   "prod_t_day": 12.9,
+   "cost_day": 766.0,
+   "max_days": 8
+  },
+  {
+   "team_id": "E03",
+   "prod_t_day": 10.7,
+   "cost_day": 619.0,
+   "max_days": 8
+  }
+ ]
+}

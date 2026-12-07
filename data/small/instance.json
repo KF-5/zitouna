@@ -1,0 +1,18 @@
+{
+  "_doc": "Paramètres propres à l'instance small (graine 42).",
+  "size": "small",
+  "seed": 42,
+  "horizon_days": 10,
+  "n_months": 12,
+  "budget_tnd": 30000.0,
+  "d_max_km": 67.1,
+  "m1_days_equiv": 10,
+  "tank_capacity_t": 25.6,
+  "eu_quota_t": 21.3,
+  "grade_demand_min_t": {
+    "EVOO": 6.4,
+    "VO": 2.1,
+    "EVOO_BIO": 0.9,
+    "LAMPANTE": 0.0
+  }
+}

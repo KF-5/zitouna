@@ -1,0 +1,7 @@
+market_k,name,is_eu,is_export
+IT,Italie,1,1
+ES,Espagne,1,1
+US,États-Unis,0,1
+CA,Canada,0,1
+CN,Chine,0,1
+LOCAL,Marché local,0,0
