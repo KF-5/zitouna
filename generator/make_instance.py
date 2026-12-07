@@ -247,6 +247,27 @@ def generate(size: str, seed: int = 42) -> dict:
 FILE_FORMAT = {"market_prices": "xlsx", "teams": "json", "weather": "json"}
 
 
+def _write_xlsx(df: pd.DataFrame, p: Path) -> None:
+    """XLSX reproductible à l'octet près : dates de métadonnées et horodatage zip fixés."""
+    import io
+    import zipfile
+    from datetime import datetime
+    buf = io.BytesIO()
+    with pd.ExcelWriter(buf, engine="openpyxl") as w:
+        df.to_excel(w, index=False)
+        w.book.properties.created = w.book.properties.modified = datetime(2026, 1, 1)
+    src = zipfile.ZipFile(io.BytesIO(buf.getvalue()))
+    with zipfile.ZipFile(p, "w", zipfile.ZIP_DEFLATED) as dst:
+        for info in src.infolist():
+            data = src.read(info.filename)
+            if info.filename == "docProps/core.xml":   # openpyxl réécrit « modified » à l'enregistrement
+                import re
+                data = re.sub(rb"(<dcterms:modified[^>]*>)[^<]*", rb"\g<1>2026-01-01T00:00:00Z", data)
+            zi = zipfile.ZipInfo(info.filename, date_time=(2026, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            dst.writestr(zi, data)
+
+
 def write(data: dict, out: Path) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("*"):
@@ -263,7 +284,7 @@ def write(data: dict, out: Path) -> list[Path]:
             if fmt == "csv":
                 df.to_csv(p, index=False, encoding="utf-8")
             elif fmt == "xlsx":
-                df.to_excel(p, index=False, engine="openpyxl")
+                _write_xlsx(df, p)
             else:
                 p.write_text(json.dumps({"records": df.to_dict("records")},
                                         ensure_ascii=False, indent=1), encoding="utf-8")
