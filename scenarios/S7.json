@@ -1,0 +1,25 @@
+{
+  "id": "S7",
+  "name": "Boom de la demande bio",
+  "description": "Demande du grade EVOO_BIO × 1,5 sur tous les marchés, et demande contractuelle minimale bio × 1,5. Valeur d'une huilerie bio supplémentaire.",
+  "deltas": [
+    {
+      "table": "market_prices",
+      "column": "demand_t",
+      "op": "mul",
+      "value": 1.5,
+      "filter": {
+        "grade_g": "EVOO_BIO"
+      }
+    },
+    {
+      "table": "params",
+      "column": "grade_demand_min_t",
+      "op": "mul",
+      "value": 1.5,
+      "filter": {
+        "key": "EVOO_BIO"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "S2",
+  "name": "Pluie au pic de récolte",
+  "description": "3 jours de pluie consécutifs centrés sur le pic de maturité (ajoutés à R). Embouteillage des arrivées, hausse de l'acidité, moins de vierge extra.",
+  "deltas": [
+    {
+      "table": "weather",
+      "column": "rain",
+      "op": "set",
+      "value": 1,
+      "filter": {
+        "day": "@peak:3"
+      }
+    }
+  ]
+}

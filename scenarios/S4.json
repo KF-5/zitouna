@@ -1,0 +1,19 @@
+{
+  "id": "S4",
+  "name": "Gasoil +30 %",
+  "description": "Coût de transport t·km (M1) et coût kilométrique des camions (M3) × 1,3. Réseau plus dense ? Tournées plus courtes ?",
+  "deltas": [
+    {
+      "table": "params",
+      "column": "cost_tkm",
+      "op": "mul",
+      "value": 1.3
+    },
+    {
+      "table": "trucks",
+      "column": "cost_km",
+      "op": "mul",
+      "value": 1.3
+    }
+  ]
+}

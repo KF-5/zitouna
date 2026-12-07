@@ -1,0 +1,18 @@
+{
+  "id": "S3",
+  "name": "Panne de la plus grande huilerie",
+  "description": "Capacité nulle pendant 5 jours au pic de maturité pour la plus grande huilerie ouverte par M1 (M2 à M4). Réaffectation, détours, coût de la panne.",
+  "deltas": [
+    {
+      "table": "outages",
+      "op": "append",
+      "rows": [
+        {
+          "mill_id": "@largest",
+          "day_start": "@peak_start:5",
+          "day_end": "@peak_end:5"
+        }
+      ]
+    }
+  ]
+}

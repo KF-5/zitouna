@@ -1,0 +1,13 @@
+{
+  "id": "S6",
+  "name": "Norme stricte sur les margines",
+  "description": "Capacité des bassins S_max × 0,6 (−40 %). La capacité environnementale devient le goulot.",
+  "deltas": [
+    {
+      "table": "mills",
+      "column": "smax_m3",
+      "op": "mul",
+      "value": 0.6
+    }
+  ]
+}

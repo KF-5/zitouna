@@ -1,0 +1,19 @@
+{
+  "id": "S1",
+  "name": "Sécheresse",
+  "description": "Rendement des vergers −35 % (Q_v × 0,65) ; le pic journalier des zones d_i baisse d'autant (M1). Faut-il fermer une huilerie ? Baisse des exportations.",
+  "deltas": [
+    {
+      "table": "orchards",
+      "column": "q_t",
+      "op": "mul",
+      "value": 0.65
+    },
+    {
+      "table": "zones",
+      "column": "peak_t_day",
+      "op": "mul",
+      "value": 0.65
+    }
+  ]
+}

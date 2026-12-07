@@ -1,0 +1,35 @@
+{
+  "id": "S8",
+  "name": "Budget réalloué : moins d'équipes, plus de camions",
+  "description": "−2 équipes de cueillette (E02, E03) et +2 camions par huilerie (mêmes caractéristiques que la flotte). Quel levier rapporte le plus ?",
+  "deltas": [
+    {
+      "table": "teams",
+      "op": "drop",
+      "filter": {
+        "team_id": [
+          "E02",
+          "E03"
+        ]
+      }
+    },
+    {
+      "table": "trucks",
+      "op": "append",
+      "rows": [
+        {
+          "truck_id": "K+1",
+          "capacity_t": 20.0,
+          "fixed_cost": 150.0,
+          "cost_km": 1.2
+        },
+        {
+          "truck_id": "K+2",
+          "capacity_t": 20.0,
+          "fixed_cost": 150.0,
+          "cost_km": 1.2
+        }
+      ]
+    }
+  ]
+}
