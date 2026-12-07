@@ -374,6 +374,10 @@ def m4_quality(db: DB, sc: str):
                      labels={"x": "âge des olives à la trituration (h)", "acidity": "acidité (%)"})
     fig.add_hline(y=0.8, line_dash="dash", line_color="#555",
                   annotation_text="seuil EVOO 0,8 %", annotation_position="top left")
+    if (L.age_days > 0.5).any():   # au-delà de 12 h : défaut « chômé », lot exclu de l'EVOO (M5.7)
+        fig.add_vrect(x0=12.5, x1=float(L.age_days.max() * 24) + 1.5, fillcolor="#999",
+                      opacity=0.15, line_width=0, annotation_position="bottom left",
+                      annotation_text="> 12 h : défaut sensoriel, exclu de l'EVOO (M5.7)")
     fig.update_traces(marker=dict(line=dict(color="white", width=2)))
     return style(fig, "M4 — acidité des lots selon l'âge des olives (taille = huile produite)")
 
