@@ -66,6 +66,30 @@ def compute_global(db: DB, scenario_id: str, runtime_s: float | None = None,
     return out
 
 
+# Un KPI représentatif par module, pour suivre la propagation d'un choc M1 → M6
+PER_MODULE = {"M1": ("M1.cout_fixe", "coût fixe"), "M2": ("M2.recolte_totale", "récolte"),
+              "M3": ("M3.km_total", "km collecte"), "M4": ("M4.huile_produite", "huile"),
+              "M5": ("M5.part_vierge_extra", "% EVOO"), "M6": ("M6.chiffre_affaires", "CA")}
+# KPI du radar : (libellé, plus haut = mieux)
+RADAR = {"marge_totale": ("Marge", True), "part_vierge_extra": ("% vierge extra", True),
+         "cout_logistique_par_tonne": ("Coût logistique/t", False), "co2": ("CO₂", False),
+         "olives_ecartees": ("Olives écartées", False),
+         "remplissage_max_bassins": ("Remplissage bassins", False)}
+
+
+def comparison_table(db: DB, ids: list[str]) -> pd.DataFrame:
+    """Une ligne par scénario : KPI globaux + KPI représentatif de chaque module."""
+    rows = {}
+    for s in ids:
+        k = module_kpis(db, s)
+        row = read_global(db, s)
+        for key, _ in PER_MODULE.values():
+            m, n = key.split(".")
+            row[key] = _get(k, m, n)
+        rows[s] = row
+    return pd.DataFrame(rows).T.astype(float)
+
+
 def read_global(db: DB, scenario_id: str) -> dict[str, float | None]:
     """KPI globaux enregistrés (None = non calculé)."""
     k = module_kpis(db, scenario_id)

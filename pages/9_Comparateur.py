@@ -12,28 +12,7 @@ ui.header("Comparateur de scénarios", "Seuls les scénarios dont la chaîne a �
           "(KPI globaux en base) sont comparables.")
 db = ctx["db"]
 
-# Un KPI représentatif par module, pour suivre la propagation d'un choc
-PER_MODULE = {"M1": ("M1.cout_fixe", "coût fixe"), "M2": ("M2.recolte_totale", "récolte"),
-              "M3": ("M3.km_total", "km collecte"), "M4": ("M4.huile_produite", "huile"),
-              "M5": ("M5.part_vierge_extra", "% EVOO"), "M6": ("M6.chiffre_affaires", "CA")}
-RADAR = {"marge_totale": ("Marge", True), "part_vierge_extra": ("% vierge extra", True),
-         "cout_logistique_par_tonne": ("Coût logistique/t", False), "co2": ("CO₂", False),
-         "tonnes_declassees": ("Déclassement", False),
-         "remplissage_max_bassins": ("Remplissage bassins", False)}
-
-
-def table_for(ids):
-    rows = {}
-    for s in ids:
-        g = kpi.read_global(db, s)
-        k = db.read_df("kpis", s)
-        row = dict(g)
-        for _, (key, _) in PER_MODULE.items():
-            m, n = key.split(".")
-            r = k[(k.module == m) & (k.kpi_name == n)]
-            row[key] = float(r.value.iloc[0]) if len(r) else None
-        rows[s] = row
-    return pd.DataFrame(rows).T
+PER_MODULE, RADAR = kpi.PER_MODULE, kpi.RADAR
 
 
 done = [s for s in list_scenarios() if kpi.read_global(db, s)["marge_totale"] is not None]
@@ -47,7 +26,7 @@ if len(sel) < 2:
     st.warning("Choisissez au moins deux scénarios.")
     st.stop()
 ref = st.selectbox("Référence pour les écarts", sel, index=sel.index("S0") if "S0" in sel else 0)
-df = table_for(sel)
+df = kpi.comparison_table(db, sel)
 
 st.markdown("### KPI globaux")
 show = pd.DataFrame({kpi.LABELS[k][0] + f" ({kpi.LABELS[k][1]})": df[k] for k in kpi.LABELS}).T
@@ -58,7 +37,7 @@ with st.expander(f"Écarts en % par rapport à {ref}"):
 
 c1, c2 = st.columns(2)
 fig_r = F.radar(df[list(RADAR)].astype(float), RADAR)
-fig_p = F.propagation(df.astype(float), PER_MODULE, ref)
+fig_p = F.propagation(df, PER_MODULE, ref)
 with c1:
     ui.show_fig(fig_r, key="radar")
 with c2:

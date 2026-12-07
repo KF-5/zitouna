@@ -524,7 +524,7 @@ def propagation(df: pd.DataFrame, per_module: dict[str, tuple[str, str]], ref: s
         return None
     d = pd.DataFrame(rows)
     fig = px.bar(d, x="module", y="écart %", color="scénario", barmode="group",
-                 color_discrete_map=cat_colors(df.index))
+                 color_discrete_map=cat_colors([s for s in df.index if s != ref]))
     fig.add_hline(y=0, line_color="#555")
     fig.update_traces(marker_line_color="white", marker_line_width=1)
     return style(fig, f"Propagation du choc : écart en % par rapport à {ref}, module par module",
