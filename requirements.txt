@@ -1,0 +1,11 @@
+gurobipy>=12.0
+pandas>=2.2
+numpy>=1.26
+networkx>=3.2
+streamlit>=1.40
+plotly>=5.24
+folium>=0.17
+streamlit-folium>=0.22
+openpyxl>=3.1
+kaleido==0.2.1
+pytest>=8.0
