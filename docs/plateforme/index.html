@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZITOUNA de A à Z</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a study handbook, calm and dense, working parts clear
+   IDEA the cooperative's campaign handbook: one chapter per station of the olive chain, from orchard to container
+   PICTURE the chain itself, drawn large: six stations over the shared SQLite base, each a door into its chapter
+   COLOUR olive #4E7A2E dominant band, oil gold #B8860B accent for what matters, white ground, deep olive ink; night #11160d
+   TYPE Archivo 700/800 display + Source Sans 3 text + JetBrains Mono for code
+   LAYOUT olive band with title and progress; chapter nav left (sticky >900px), reading column right; phone: nav row above */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11160d);--ink:light-dark(#1d2414,#e8eddc);--mute:light-dark(#5b6450,#a9b39b);
+--olive:light-dark(#4E7A2E,#8fbf5f);--band:light-dark(#3d6123,#1c2a12);--bandink:#f4f7ec;
+--gold:light-dark(#9a6f05,#e0b04a);--goldbg:light-dark(#fbf3dc,#2a2410);
+--panel:light-dark(#f3f6ee,#182013);--line:light-dark(#d9e0cf,#2c3823);--code:light-dark(#f6f8f2,#0c1009);
+--blue:light-dark(#2E7DB5,#6fb0e0);--red:light-dark(#A23B2A,#e07a68)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--olive)}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);margin:0 0 .4em}
+h3{font-size:21px;margin:1.6em 0 .5em}
+p,li{max-width:70ch}
+code{font:14px "JetBrains Mono",monospace;font-variant-ligatures:none;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{position:relative;background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;font:13.5px/1.55 "JetBrains Mono",monospace;margin:12px 0}
+pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal}
+.cp{position:absolute;top:6px;right:6px;font:600 13px "Source Sans 3",sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;min-height:32px}
+.cp:hover{border-color:var(--olive)}
+.top{background:var(--band);color:var(--bandink);padding:22px max(4vw,16px) 18px}
+.top h1{font-size:clamp(30px,4.2vw,48px);margin:0;font-weight:800}
+.top p{margin:.3em 0 0;opacity:.92;max-width:80ch}
+.top *{min-width:0}
+.prog{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:10px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden;max-width:520px}
+.bar i{display:block;height:100%;width:0;background:#e9c25a;transition:width .4s}
+.prog span{font-weight:600;white-space:nowrap}
+.wrap{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav.side{border-right:1px solid var(--line);padding:18px 14px 40px}
+.search{width:100%;font:16px "Source Sans 3",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.search:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.grp{font:700 13px Archivo,sans-serif;color:var(--mute);margin:16px 6px 4px}
+nav.side a{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;text-decoration:none;color:var(--ink);min-height:38px}
+nav.side a:hover{background:var(--panel)}
+nav.side a.on{background:var(--olive);color:#fff}
+nav.side a .ck{margin-left:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+nav.side a.done .ck{background:var(--gold);border-color:var(--gold)}
+nav.side a.hide{display:none}
+.hits{font-size:14px;color:var(--mute);margin:6px 4px 0}
+main{padding:28px max(3.5vw,16px) 80px}
+section.ch{display:none;max-width:900px}
+section.ch.on{display:block}
+.lead{font-size:18.5px;color:var(--ink);max-width:72ch}
+.fig{position:relative;min-height:400px;margin:18px 0 6px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+figcaption{font-size:14.5px;color:var(--mute);margin-bottom:18px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:10px;margin:18px 0}
+.nums div{background:var(--panel);border-radius:10px;padding:12px 14px}
+.nums b{display:block;font:800 clamp(22px,2.6vw,30px) Archivo,sans-serif;white-space:nowrap}
+.nums span{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Archivo,sans-serif;font-size:14px;color:var(--mute);font-weight:700}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td code{white-space:nowrap}
+.why{border-left:4px solid var(--gold);background:var(--goldbg);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+.why b:first-child{display:block;font-family:Archivo,sans-serif;margin-bottom:2px}
+.note{background:var(--panel);border-radius:8px;padding:12px 16px;margin:14px 0}
+.layers{display:grid;gap:8px;margin:16px 0}
+.layer{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center;padding:12px 14px;border-radius:10px;border:1px solid var(--line)}
+.layer b{font-family:Archivo,sans-serif}
+.layer.k{background:var(--olive);color:#fff;border-color:var(--olive)}
+.layer.k code{background:rgba(255,255,255,.16);color:#fff}
+.arr{text-align:center;color:var(--mute);font-size:14px;line-height:1}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;background:var(--olive);color:#fff;font:700 15px/32px Archivo,sans-serif;text-align:center}
+details.q{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--bg)}
+details.q summary{cursor:pointer;padding:11px 14px;font-weight:600;min-height:44px;list-style-position:inside}
+details.q[open] summary{border-bottom:1px solid var(--line)}
+details.q div{padding:10px 14px 12px}
+.quiz h3{margin-top:2em}
+.done-btn{margin-top:26px;font:700 16px Archivo,sans-serif;background:var(--olive);color:#fff;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;min-height:44px}
+.done-btn.is{background:var(--gold)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
+.pn a{font-weight:700;text-decoration:none;padding:10px 0;min-height:44px}
+.tag{display:inline-block;font:700 13px Archivo,sans-serif;padding:2px 9px;border-radius:20px;background:var(--panel);color:var(--olive);border:1px solid var(--line);white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px;margin:14px 0}
+.cols>div{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.cols h4{margin:0 0 4px;font:700 16px Archivo,sans-serif}
+.cols p{margin:0;font-size:15.5px}
+.svgt{font:600 13px "Source Sans 3",sans-serif}
+
+:root{--c1:light-dark(#4E7A2E,#76a845);--c2:light-dark(#2E7DB5,#4a95d8);--c3:light-dark(#B8860B,#c4922a);--c4:light-dark(#A23B2A,#e66a80)}
+.dg{overflow-x:auto;margin:16px 0 4px}
+.dg svg{display:block;width:100%;min-width:640px;max-width:900px;height:auto}
+.dg text,.chart text{font:600 13px "Source Sans 3",system-ui,sans-serif;fill:var(--ink)}
+.dg .m{fill:var(--mute);font-weight:400}
+.dg .sm{font-size:12px}
+.dg .h{font:800 15px Archivo,sans-serif;fill:var(--olive)}
+.dg .w{fill:#fff}
+.dg .mono{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-variant-ligatures:none}
+.dg .c{text-anchor:middle}.dg .e{text-anchor:end}
+.dg .gt{fill:var(--gold)}.dg .rt{fill:var(--red)}
+.dg .lbl,.chart .lbl{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.dg .b{fill:var(--panel);stroke:var(--olive);stroke-width:2}
+.dg .bm{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.dg .pn{fill:var(--panel)}
+.dg .k{fill:var(--olive)}
+.dg .g{fill:var(--goldbg);stroke:var(--gold);stroke-width:2}
+.dg .rb{fill:var(--bg);stroke:var(--red);stroke-width:2}
+.dg .l{stroke:var(--mute);stroke-width:2;fill:none}
+.dg .lo{stroke:var(--olive);stroke-width:2;fill:none}
+.dg .lg{stroke:var(--gold);stroke-width:2.5;fill:none}
+.dg .r{stroke:var(--red);stroke-width:2;fill:none}
+.dg .d{stroke-dasharray:5 4}
+.dg .faint{opacity:.35}
+.dg .sep{stroke:var(--line);stroke-width:1.5}
+.dg .nd{fill:var(--bg);stroke:var(--olive);stroke-width:2}
+.dg .ndg{stroke:var(--gold);stroke-width:3}
+.dg .nk{fill:var(--mute)}
+.dg .win{fill:var(--olive);fill-opacity:.14}
+.dg .kbar{fill:var(--olive)}
+.dg .dotg{fill:var(--gold);stroke:var(--bg);stroke-width:2}
+.dg .rib{fill-opacity:.38}
+.mk-m{fill:var(--mute)}.mk-o{fill:var(--olive)}.mk-g{fill:var(--gold)}.mk-r{fill:var(--red)}
+.hatch{stroke:var(--mute);stroke-width:1.5;stroke-opacity:.6}
+.f1{fill:var(--c1)}.f2{fill:var(--c2)}.f3{fill:var(--c3)}.f4{fill:var(--c4)}
+.s1{stroke:var(--c1)}.s2{stroke:var(--c2)}.s3{stroke:var(--c3)}.s4{stroke:var(--c4)}
+.bg1{background:var(--c1)}.bg2{background:var(--c2)}.bg3{background:var(--c3)}.bg4{background:var(--c4)}
+.chart{position:relative;margin:16px 0 4px;overflow-x:auto}
+.chart svg{display:block}
+.chart .ax{fill:var(--mute);font-weight:400;font-size:12.5px}
+.chart .lbl2{fill:var(--ink);font-weight:600}
+.chart .c{text-anchor:middle}.chart .e{text-anchor:end}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .base{stroke:var(--mute);stroke-width:1.5}
+.chart .ref{stroke:var(--red);stroke-width:1.5;stroke-dasharray:6 4}
+.chart .refT{fill:var(--red);font-weight:600}
+.chart .ln{fill:none;stroke-width:2}
+.chart .dotr{stroke:var(--bg);stroke-width:2}
+.chart .hit{fill:transparent}
+.chart .hit:hover{fill:var(--ink);fill-opacity:.06}
+.chart .track{fill:var(--panel);stroke:var(--line)}
+.chart .conn{stroke:var(--mute);stroke-dasharray:2 3}
+.chart .cellt{pointer-events:none;font-weight:600;fill:var(--ink)}
+.chart .band{fill:var(--panel)}
+.chart .asg{stroke:var(--mute);stroke-width:2}
+.chart .closed{fill:var(--bg);stroke:var(--mute);stroke-width:2;stroke-dasharray:3 2}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14.5px;margin:10px 0 2px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.hollow{border:2px dashed var(--mute);background:none}
+.tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--bg);font:14px/1.4 "Source Sans 3",sans-serif;padding:7px 10px;border-radius:7px;z-index:20;opacity:0;transition:opacity .08s;max-width:280px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:4px 24px;align-items:start}
+.files h4{font:700 16px "JetBrains Mono",monospace;margin:22px 0 4px;font-variant-ligatures:none}
+.files p{margin:.2em 0 .5em}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}nav.side{border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}
+#navlist{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}#navlist .grp{display:none}nav.side a{flex:none;white-space:nowrap}}
+@media(max-width:600px){.layer{grid-template-columns:minmax(0,1fr)}table{font-size:13.5px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0;text-align:left}.stack td::before{content:attr(data-l);font-weight:700;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mk-m"/></marker><marker id="mko" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mk-o"/></marker><marker id="mkg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mk-g"/></marker><marker id="mkr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mk-r"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hatch"/></pattern></defs></svg>
+<header class="top">
+<h1>ZITOUNA de A à Z</h1>
+<p>Le manuel du projet : ce que fait chaque modèle, comment le code est organisé, pourquoi chaque choix a été fait, et comment déployer l'application. Coche chaque chapitre une fois compris.</p>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 chapitre compris</span></div>
+</header>
+<div class="wrap">
+<nav class="side" aria-label="Chapitres">
+<input class="search" id="q" type="search" placeholder="Rechercher (ex. MTZ, dual, deltas)" aria-label="Rechercher dans les chapitres">
+<div class="hits" id="hits"></div>
+<div id="navlist"></div>
+</nav>
+<main id="main">
+
+<!-- ================= ACCUEIL ================= -->
+<section class="ch" id="c-accueil" data-k="accueil" data-g="Commencer" data-t="Vue d'ensemble">
+<h2>Six modèles, une chaîne, une base de données</h2>
+<p class="lead">ZITOUNA aide un groupement oléicole tunisien (Sfax, Sahel, Kairouan) à décider, pour une campagne, quelles huileries ouvrir, quand récolter, comment collecter, triturer, assembler et vendre l'huile. Chaque décision est un modèle Gurobi ; les modèles ne se parlent qu'à travers une base SQLite.</p>
+<div class="fig" id="chain" role="img" aria-label="Les six modules M1 à M6 enchaînés du verger au conteneur, chacun lisant et écrivant dans la base SQLite commune, avec une boucle de prix entre M6 et M5."><svg></svg></div>
+<figcaption>Clique sur une station pour ouvrir son chapitre. Flèche vers la base : le module écrit ses résultats ; flèche vers le module : il lit ses entrées. La boucle entre M6 et M5 renvoie les prix réellement obtenus.</figcaption>
+<h3>Le résultat de référence (S0, instance small)</h3>
+<div class="nums">
+<div><b>509 910</b><span>TND de marge totale</span></div>
+<div><b>92,0 %</b><span>d'huile vierge extra</span></div>
+<div><b>1 071 km</b><span>de collecte</span></div>
+<div><b>5 s</b><span>pour toute la chaîne</span></div>
+</div>
+<p>Ces chiffres sortent d'une vraie résolution enregistrée dans les tables <code>runs</code> et <code>kpis</code> ; aucun n'est écrit à la main.</p>
+<h3>Le voyage d'un lot réel</h3>
+<p>Pour voir la chaîne fonctionner, suivons un lot réel de S0. Chaque chiffre vient des tables de la base.</p>
+<div class="dg" role="img" aria-label="Un lot réel de S0 suivi de M1 à M6 : zone Z06, verger V010, collecte, trituration à H01, classement en EVOO, export par Radès."><svg viewBox="0 0 760 192" preserveAspectRatio="xMidYMid meet"><rect x="4" y="8" width="114" height="150" rx="10" class="b"/><text x="61.0" y="32.0" class="c h">M1</text><text x="61.0" y="50.0" class="c">Huileries</text><line x1="16" y1="60" x2="106" y2="60" class="sep"/><text x="61.0" y="82.0" class="c m">Zone Z06</text><text x="61.0" y="102.0" class="c m">→ huilerie H01</text><text x="61.0" y="122.0" class="c m">à 4,5 km</text><text x="61.0" y="142.0" class="c m">niveau 3 : 27 t/j</text><text x="61.0" y="182.0" class="c m">décision de campagne</text><path d="M119.0,83.0 L129.0,83.0" class="lo" marker-end="url(#mko)"/><rect x="130" y="8" width="114" height="150" rx="10" class="b"/><text x="187.0" y="32.0" class="c h">M2</text><text x="187.0" y="50.0" class="c">Récolte</text><line x1="142" y1="60" x2="232" y2="60" class="sep"/><text x="187.0" y="82.0" class="c m">Verger V010</text><text x="187.0" y="102.0" class="c m">jour 1, E01 + E02</text><text x="187.0" y="122.0" class="c m">14,2 t récoltées</text><text x="187.0" y="142.0" class="c m">maturité optimale</text><text x="187.0" y="182.0" class="c m">jour 1 (10 nov.)</text><path d="M245.0,83.0 L255.0,83.0" class="lo" marker-end="url(#mko)"/><rect x="256" y="8" width="114" height="150" rx="10" class="b"/><text x="313.0" y="32.0" class="c h">M3</text><text x="313.0" y="50.0" class="c">Collecte</text><line x1="268" y1="60" x2="358" y2="60" class="sep"/><text x="313.0" y="82.0" class="c m">Une tournée</text><text x="313.0" y="102.0" class="c m">5,1 km parcourus</text><text x="313.0" y="122.0" class="c m">14,2 t livrées</text><text x="313.0" y="142.0" class="c m">à H01</text><text x="313.0" y="182.0" class="c m">jour 1, après-midi</text><path d="M371.0,83.0 L381.0,83.0" class="lo" marker-end="url(#mko)"/><rect x="382" y="8" width="114" height="150" rx="10" class="b"/><text x="439.0" y="32.0" class="c h">M4</text><text x="439.0" y="50.0" class="c">Trituration</text><line x1="394" y1="60" x2="484" y2="60" class="sep"/><text x="439.0" y="82.0" class="c m">Lignes L1 et L2</text><text x="439.0" y="102.0" class="c m">13,5 t à l&#x27;arrivée</text><text x="439.0" y="122.0" class="c m">0,7 t après 12 h</text><text x="439.0" y="142.0" class="c m">2,98 t d&#x27;huile</text><text x="439.0" y="182.0" class="c m">½ journées 2 et 3</text><path d="M497.0,83.0 L507.0,83.0" class="lo" marker-end="url(#mko)"/><rect x="508" y="8" width="114" height="150" rx="10" class="b"/><text x="565.0" y="32.0" class="c h">M5</text><text x="565.0" y="50.0" class="c">Assemblage</text><line x1="520" y1="60" x2="610" y2="60" class="sep"/><text x="565.0" y="82.0" class="c m">3 lots → EVOO</text><text x="565.0" y="102.0" class="c m">acidité 0,3–0,4 %</text><text x="565.0" y="122.0" class="c m">défaut 0</text><text x="565.0" y="142.0" class="c m">polyphénols ≥ 210</text><text x="565.0" y="182.0" class="c m">itération 1</text><path d="M623.0,83.0 L633.0,83.0" class="lo" marker-end="url(#mko)"/><rect x="634" y="8" width="114" height="150" rx="10" class="b"/><text x="691.0" y="32.0" class="c h">M6</text><text x="691.0" y="50.0" class="c">Export</text><line x1="646" y1="60" x2="736" y2="60" class="sep"/><text x="691.0" y="82.0" class="c m">Huile en commun</text><text x="691.0" y="102.0" class="c m">départ de Radès</text><text x="691.0" y="122.0" class="c m">vers US, IT, ES</text><text x="691.0" y="142.0" class="c m">14 410 TND/t</text><text x="691.0" y="182.0" class="c m">nov. à oct.</text><line x1="10" y1="168" x2="750" y2="168" class="l d"/></svg></div><figcaption>Verger V010 (zone Z06, chemlali conventionnel, maturité jours 1 à 4). M6 ne suit plus les lots : l'huile d'un même grade est mise en commun, puis vendue au prix moyen réalisé.</figcaption>
+<p>Contre-exemple instructif : le lot <code>H03-L1-CHEM_BIO-t6-a2</code> est bio, mais ses olives ont attendu 24 h. Son défaut vaut 1, ce qui lui interdit l'EVOO bio : il finit en VO. C'est le mécanisme de M5.7 sur un cas concret.</p>
+<h3>Comment utiliser cette plateforme</h3>
+<ol class="steps">
+<li><b>Architecture</b> d'abord : c'est la clé de tout le reste (un module = lire la base, résoudre, écrire la base).</li>
+<li><b>Le socle</b> (données, base, classe commune) : le code partagé par les six modules.</li>
+<li><b>Les modules M1 à M6</b> dans l'ordre de la chaîne, chacun avec ses ensembles, variables, objectif, contraintes et le code correspondant.</li>
+<li><b>Orchestration, scénarios, interface, tests</b> : comment le tout s'enchaîne et se vérifie.</li>
+<li><b>Choix justifiés</b> et <b>questions du jury</b> pour la soutenance, puis <b>déploiement</b>.</li>
+</ol>
+<div class="note">Chaque chapitre se termine par des questions. Essaie de répondre avant d'ouvrir la réponse, puis coche « J'ai compris ce chapitre ». Ta progression reste dans ce navigateur.</div>
+<h3>Le projet en chiffres</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Élément</th><th>Valeur</th></tr></thead><tbody>
+<tr><td>Langage et solveur</td><td>Python 3.12, gurobipy 14 (licence pip restreinte)</td></tr>
+<tr><td>Code</td><td>≈ 5 000 lignes : <code>core/</code>, <code>modules/</code>, <code>pages/</code>, <code>generator/</code>, <code>tests/</code></td></tr>
+<tr><td>Tests</td><td>47 tests pytest, tous verts</td></tr>
+<tr><td>Scénarios</td><td>9 (S0 référence + 8 chocs), tous résolus</td></tr>
+<tr><td>Interface</td><td>Streamlit : accueil + 9 pages</td></tr>
+<tr><td>Écarts à la spécification</td><td>34, tous documentés dans <code>docs/simplifications.md</code></td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ================= ARCHITECTURE ================= -->
+<section class="ch" id="c-architecture" data-k="architecture" data-g="Commencer" data-t="Architecture">
+<h2>Une architecture en couches, reliée par la base</h2>
+<p class="lead">La règle fondatrice : <b>un module ne lit que la base SQLite et n'écrit que dans ses propres tables</b>. Aucun module n'importe un autre module ; aucun objet Python ne passe de l'un à l'autre.</p>
+<div class="layers">
+<div class="layer"><b>Données de base</b><span><code>data/params.json</code>, <code>data/grades.json</code>, <code>data/small/*.csv|xlsx|json</code> ; jamais modifiées par le programme.</span></div>
+<div class="arr">↓ chargées et validées par <code>core/io.py</code>, modifiées par les deltas de <code>scenarios/Sx.json</code></div>
+<div class="layer"><b>Préparation du scénario</b><span><code>core/scenario.py</code> : applique les deltas sur une copie et écrit les tables <code>in_*</code> et <code>in_params</code>.</span></div>
+<div class="arr">↓</div>
+<div class="layer k"><b>Base SQLite</b><span><code>db/zitouna_small.sqlite</code> (<code>core/db.py</code>) : tables d'entrée <code>in_*</code>, tables de sortie des modules, <code>runs</code>, <code>kpis</code>. Chaque ligne porte <code>scenario_id</code> et <code>run_id</code>.</span></div>
+<div class="arr">↕ chaque module lit ses entrées et écrit ses sorties</div>
+<div class="layer"><b>Modules M1 à M6</b><span><code>modules/m*_*.py</code>, tous héritent de <code>OptimModule</code> (<code>modules/base.py</code>) et résolvent avec <code>core/solver.py</code>.</span></div>
+<div class="arr">↑ lancés dans l'ordre par</div>
+<div class="layer"><b>Orchestration et KPI</b><span><code>core/orchestrator.py</code> (M1→M4 puis boucle M5⇄M6) et <code>core/kpi.py</code> (KPI globaux).</span></div>
+<div class="arr">↑ lus par</div>
+<div class="layer"><b>Présentation et exports</b><span><code>app.py</code> + <code>pages/</code> (Streamlit), <code>core/figures.py</code>, <code>core/capture.py</code>, <code>core/compare.py</code>, <code>core/report.py</code>.</span></div>
+</div>
+<h3>Qui lit quoi, qui écrit quoi</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Module</th><th>Lit</th><th>Écrit</th></tr></thead><tbody>
+<tr><td>M1 Huileries</td><td><code>in_zones</code>, <code>in_mills</code>, <code>in_mill_levels</code></td><td><code>open_mills</code>, <code>zone_assignment</code></td></tr>
+<tr><td>M2 Récolte</td><td><code>in_orchards</code>, <code>in_teams</code>, <code>in_weather</code>, <code>in_outages</code>, <code>in_trucks</code>, <code>open_mills</code>, <code>zone_assignment</code></td><td><code>harvest_plan</code></td></tr>
+<tr><td>M3 Collecte</td><td><code>harvest_plan</code>, <code>in_orchards</code>, <code>in_zones</code>, <code>in_trucks</code>, <code>open_mills</code></td><td><code>routes</code>, <code>arrivals</code></td></tr>
+<tr><td>M4 Trituration</td><td><code>arrivals</code>, <code>open_mills</code>, <code>in_mills</code>, <code>in_products</code>, <code>in_outages</code></td><td><code>oil_lots</code>, <code>pond_levels</code></td></tr>
+<tr><td>M5 Assemblage</td><td><code>oil_lots</code>, <code>in_grades</code>, <code>grade_prices</code></td><td><code>grade_volumes</code>, <code>blend_duals</code></td></tr>
+<tr><td>M6 Export</td><td><code>grade_volumes</code>, <code>oil_lots</code>, <code>in_markets</code>, <code>in_market_prices</code>, <code>in_ports</code>, <code>in_shipping</code></td><td><code>sales_plan</code>, <code>grade_prices</code> (itération + 1)</td></tr>
+</tbody></table></div>
+<p>Tous les modules lisent aussi <code>in_params</code> (les paramètres effectifs du scénario).</p>
+<h3>Ce qui se passe quand un module tourne</h3>
+<div class="dg" role="img" aria-label="Diagramme de séquence de OptimModule.run : new_run, load, build, solve, save, write_kpis, finish_run."><svg viewBox="0 0 760 440" preserveAspectRatio="xMidYMid meet"><rect x="7" y="6" width="156" height="42" rx="8" class="b"/><text x="85.0" y="23.5" class="c ">Orchestrateur</text><text x="85.0" y="39.5" class="c m mono">ou page Streamlit</text><line x1="85" y1="48" x2="85" y2="388" class="l d"/><rect x="207" y="6" width="156" height="42" rx="8" class="b"/><text x="285.0" y="23.5" class="c ">OptimModule</text><text x="285.0" y="39.5" class="c m mono">modules/base.py</text><line x1="285" y1="48" x2="285" y2="388" class="l d"/><rect x="412" y="6" width="156" height="42" rx="8" class="b"/><text x="490.0" y="23.5" class="c ">Base SQLite</text><text x="490.0" y="39.5" class="c m mono">core/db.py</text><line x1="490" y1="48" x2="490" y2="388" class="l d"/><rect x="602" y="6" width="156" height="42" rx="8" class="b"/><text x="680.0" y="23.5" class="c ">Gurobi</text><text x="680.0" y="39.5" class="c m mono">core/solver.py</text><line x1="680" y1="48" x2="680" y2="388" class="l d"/><path d="M88.0,78.0 L282.0,78.0" class="lo" marker-end="url(#mko)"/><text x="185.0" y="72.0" class="c lbl">run()</text><path d="M288.0,108.0 L487.0,108.0" class="lo" marker-end="url(#mko)"/><text x="387.5" y="102.0" class="c lbl">new_run() : ligne RUNNING</text><path d="M288.0,138.0 L487.0,138.0" class="lo" marker-end="url(#mko)"/><text x="387.5" y="132.0" class="c lbl">load() : lit in_* et l&#x27;amont</text><path d="M487.0,164.0 L288.0,164.0" class="l d" marker-end="url(#mk)"/><text x="387.5" y="158.0" class="c lbl m">DataFrames</text><path d="M285.0,186.0 L330.0,186.0 L330.0,212.0 L289.0,212.0" class="lo" marker-end="url(#mko)"/><text x="338.0" y="204.0" class="lbl">build() : variables, contraintes (Mx.y)</text><path d="M288.0,244.0 L677.0,244.0" class="lo" marker-end="url(#mko)"/><text x="482.5" y="238.0" class="c lbl">solve() : optimize()</text><path d="M677.0,270.0 L288.0,270.0" class="l d" marker-end="url(#mk)"/><text x="482.5" y="264.0" class="c lbl m">statut, objectif, gap (IIS si infaisable)</text><path d="M288.0,300.0 L487.0,300.0" class="lo" marker-end="url(#mko)"/><text x="387.5" y="294.0" class="c lbl">save() : write_df(sorties)</text><path d="M288.0,326.0 L487.0,326.0" class="lo" marker-end="url(#mko)"/><text x="387.5" y="320.0" class="c lbl">write_kpis()</text><path d="M288.0,352.0 L487.0,352.0" class="lo" marker-end="url(#mko)"/><text x="387.5" y="346.0" class="c lbl">finish_run(statut, gap, temps)</text><path d="M282.0,378.0 L88.0,378.0" class="l d" marker-end="url(#mk)"/><text x="185.0" y="372.0" class="c lbl m">SolveResult</text><rect x="120" y="396" width="520" height="36" rx="8" class="rb"/><text x="380.0" y="418.5" class="c ">Erreur à une étape : statut ERROR enregistré, aucune sortie écrite</text></svg></div><figcaption>Le même cycle pour les six modules : il est écrit une seule fois, dans <code>OptimModule.run()</code>. Flèches pleines : appels ; pointillées : retours.</figcaption>
+<h3>Qui importe qui</h3>
+<div class="dg" role="img" aria-label="Graphe des imports : pages et orchestrateur importent les modules ; les modules héritent de base.py, qui utilise db.py et solver.py ; aucun module n&#x27;importe un autre module."><svg viewBox="0 0 760 300" preserveAspectRatio="xMidYMid meet"><rect x="30" y="16" width="230" height="44" rx="8" class="b"/><text x="145.0" y="42.5" class="c mono">app.py, pages/, core/ui.py</text><rect x="500" y="16" width="230" height="44" rx="8" class="b"/><text x="615.0" y="42.5" class="c mono">core/orchestrator.py</text><rect x="139" y="120" width="70" height="40" rx="8" class="b"/><text x="174.0" y="144.5" class="c h">M1</text><rect x="221" y="120" width="70" height="40" rx="8" class="b"/><text x="256.0" y="144.5" class="c h">M2</text><rect x="303" y="120" width="70" height="40" rx="8" class="b"/><text x="338.0" y="144.5" class="c h">M3</text><rect x="385" y="120" width="70" height="40" rx="8" class="b"/><text x="420.0" y="144.5" class="c h">M4</text><rect x="467" y="120" width="70" height="40" rx="8" class="b"/><text x="502.0" y="144.5" class="c h">M5</text><rect x="549" y="120" width="70" height="40" rx="8" class="b"/><text x="584.0" y="144.5" class="c h">M6</text><text x="379.0" y="182.0" class="c m mono">modules/m1_location.py … m6_export.py</text><path d="M145.0,60.0 L180.0,118.0" class="l" marker-end="url(#mk)"/><path d="M615.0,60.0 L580.0,118.0" class="l" marker-end="url(#mk)"/><text x="640.0" y="96.0" class="m">lance M1 → M6</text><path d="M256,118 Q338,66 420,118" class="r d" marker-end="url(#mkr)"/><path d="M332,86 L344,98 M344,86 L332,98" class="r"/><text x="338.0" y="78.0" class="c rt">aucun import entre modules</text><rect x="139" y="210" width="220" height="44" rx="8" class="b"/><text x="249.0" y="228.0" class="c mono">modules/base.py</text><text x="249.0" y="245.0" class="c m">OptimModule</text><rect x="379" y="210" width="110" height="44" rx="8" class="b"/><text x="434.0" y="228.0" class="c mono">core/db.py</text><text x="434.0" y="245.0" class="c m">SQLite</text><rect x="509" y="210" width="110" height="44" rx="8" class="b"/><text x="564.0" y="228.0" class="c mono">core/solver.py</text><text x="564.0" y="245.0" class="c m">Gurobi</text><path d="M250.0,186.0 L250.0,208.0" class="l" marker-end="url(#mk)"/><path d="M359.0,232.0 L377.0,232.0" class="l" marker-end="url(#mk)"/><path d="M330.0,210.0 L330.0,196.0 L564.0,196.0 L564.0,208.0" class="l" marker-end="url(#mk)"/><path d="M40.0,60.0 L40.0,286.0 L434.0,286.0 L434.0,256.0" class="l d" marker-end="url(#mk)"/><text x="52.0" y="280.0" class="m">les pages relisent les résultats dans la base</text></svg></div><figcaption>Les dépendances vont dans un seul sens, vers le bas. Un module ne connaît que la classe commune, la base et le solveur ; il ne connaît pas les autres modules.</figcaption>
+<h3>Six échelles de temps, six tailles</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Module</th><th>Pas de temps</th><th>Horizon</th><th>Modèles résolus</th><th>Variables / contraintes (S0)</th></tr></thead><tbody>
+<tr><td>M1</td><td>la campagne</td><td>une décision</td><td>1</td><td>36 / 55</td></tr>
+<tr><td>M2</td><td>le jour</td><td>10 jours</td><td>1</td><td>480 / 285</td></tr>
+<tr><td>M3</td><td>l'heure (6 h–20 h)</td><td>une journée</td><td>16 (jour × huilerie)</td><td>≤ 52 / ≤ 87 par modèle</td></tr>
+<tr><td>M4</td><td>la demi-journée</td><td>20 + 3 demi-journées</td><td>3 (une par huilerie)</td><td>≤ 1 183 / ≤ 716</td></tr>
+<tr><td>M5</td><td>le lot</td><td>56 lots</td><td>1 par itération</td><td>228 / 118</td></tr>
+<tr><td>M6</td><td>le mois</td><td>12 mois (nov. à oct.)</td><td>1 par itération</td><td>1 464 / 997</td></tr>
+</tbody></table></div>
+<p>C'est l'argument le plus fort pour découper la chaîne : chaque décision a son propre pas de temps. Un modèle unique devrait descendre à l'heure sur douze mois.</p>
+<div class="why"><b>Pourquoi passer par la base ?</b>C'est l'exigence « interconnexion » du sujet (20 % de la note). Concrètement : on peut relancer M4 seul depuis sa page sans refaire M1–M3 ; chaque résultat est traçable (quel run, quel statut, quel gap) ; une erreur s'arrête au module fautif ; et l'interface n'a qu'à lire des tables.</div>
+<h3>L'arborescence</h3>
+<pre><code>app.py                  accueil Streamlit (schéma, KPI globaux, « Tout optimiser »)
+pages/                  1_Huileries … 6_Export, 7_Pipeline, 8_Scenarios, 9_Comparateur
+core/
+  db.py                 schéma SQLite, write_df / read_df idempotents, runs, kpis
+  io.py                 lecture CSV/XLSX/JSON, validation des colonnes, types, bornes, clés
+  scenario.py           deltas JSON → tables in_* ; références @peak, @largest
+  solver.py             paramètres Gurobi, statuts, IIS, erreur de licence
+  geo.py                haversine, graphe routier, Dijkstra, plus court chemin en PLNE
+  orchestrator.py       pipeline M1→M4 puis boucle M5⇄M6
+  kpi.py                KPI globaux à partir des KPI des modules
+  figures.py            toutes les figures Plotly et cartes Folium
+  ui.py                 gabarit commun des pages
+  capture.py compare.py report.py   exports PNG, comparaison, rapport
+modules/   base.py  m1_location.py … m6_export.py
+generator/ make_instance.py      instances small et medium à graine fixe
+data/      params.json  grades.json  small/  medium/  data_dictionary.md
+scenarios/ S0.json … S8.json
+tests/     47 tests pytest
+docs/      spécification, simplifications.md</code></pre>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>M5 a besoin des lots produits par M4. Comment les obtient-il ?</summary><div>Il lit la table <code>oil_lots</code> du scénario dans la base (<code>self.read("oil_lots")</code>). Il n'importe jamais <code>m4_milling.py</code>. Si la table est vide, il lève une <code>ModuleError</code> lisible : « module amont non exécuté ? ».</div></details>
+<details class="q"><summary>Pourquoi chaque ligne porte-t-elle un <code>scenario_id</code> ?</summary><div>Pour stocker les 9 scénarios dans la même base sans les mélanger : chaque lecture et chaque écriture filtre sur le scénario. Le comparateur peut alors mettre S0 et S5 côte à côte.</div></details>
+<details class="q"><summary>Que se passe-t-il si M3 échoue ?</summary><div>Son run est enregistré avec le statut et le message ; l'orchestrateur s'arrête proprement et dit quel module a échoué. M4–M6 ne tournent pas, et l'interface affiche « non calculé » pour leurs KPI.</div></details>
+</div>
+</section>
+
+<!-- ================= DONNEES ================= -->
+<section class="ch" id="c-donnees" data-k="donnees" data-g="Le socle" data-t="Données et générateur">
+<h2>Les données : réelles là où c'est possible, synthétiques et reproductibles ailleurs</h2>
+<p class="lead">Le générateur <code>generator/make_instance.py</code> fabrique deux instances à partir d'une graine fixe (42) : <code>small</code>, qui tient dans la licence gratuite, et <code>medium</code>, qui demande la licence académique.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Table</th><th>small</th><th>Contenu</th></tr></thead><tbody>
+<tr><td><code>zones</code></td><td class="n">6</td><td>délégations (coordonnées réelles approchées), pic journalier d_i, bio</td></tr>
+<tr><td><code>mills</code> / <code>mill_levels</code></td><td class="n">4 / 12</td><td>huileries candidates ; 3 niveaux de capacité chacune avec coût fixe</td></tr>
+<tr><td><code>orchards</code></td><td class="n">12</td><td>vergers : tonnage Q_v, fenêtre de maturité [a_v, b_v], variété, bio</td></tr>
+<tr><td><code>teams</code> / <code>trucks</code></td><td class="n">3 / 2</td><td>équipes (productivité, coût/jour, jours max) ; camions de 20 t</td></tr>
+<tr><td><code>weather</code> / <code>outages</code></td><td class="n">10 / 0</td><td>pluie par jour ; pannes (vide en S0)</td></tr>
+<tr><td><code>products</code></td><td class="n">4</td><td>Chemlali et Chetoui, conventionnel ou bio : rendement, acidité, peroxydes, polyphénols de base</td></tr>
+<tr><td><code>grades</code></td><td class="n">4</td><td>EVOO, VO, EVOO_BIO, LAMPANTE : seuils COI, prix initiaux</td></tr>
+<tr><td><code>markets</code> / <code>market_prices</code></td><td class="n">7 / 336</td><td>IT, ES, US, CA, CN, LOCAL, NEG ; prix et demande par grade et par mois</td></tr>
+<tr><td><code>ports</code> / <code>shipping</code></td><td class="n">3 / 15</td><td>Sfax, Sousse, Radès ; coût par conteneur et frais fixes par port et marché</td></tr>
+</tbody></table></div>
+<h3>Réel ou synthétique</h3>
+<div class="cols">
+<div><h4>Réel (approché)</h4><p>Délégations et ports, seuils du Conseil oléicole international (acidité ≤ 0,8 % pour l'EVOO, peroxydes ≤ 20, défauts sensoriels), rendement de 18 à 22 %, 0,8 à 1,2 m³ de margines par tonne, ordre de grandeur de la campagne 2025-2026.</p></div>
+<div><h4>Synthétique</h4><p>Vergers, coûts, capacités, prix, demandes, météo : générés avec la graine et calibrés pour que S0 soit faisable (capacité ≥ 1,2 × pic, budget suffisant, une huilerie bio accessible depuis chaque zone bio).</p></div>
+</div>
+<h3>Chargement et validation : <code>core/io.py</code></h3>
+<p>Chaque table peut être en CSV, XLSX ou JSON (le chargeur cherche dans cet ordre). <code>INPUT_SCHEMAS</code> décrit pour chaque colonne son type et ses bornes ; <code>validate()</code> vérifie colonnes obligatoires, types, bornes et unicité des clés, et <code>check_references()</code> les clés étrangères. Toute erreur lève une <code>DataValidationError</code> qui dit quelle table, quelle colonne, quelle ligne.</p>
+<div class="dg" role="img" aria-label="Chargement : fichiers de data/small, read_table, validate et check_references, apply_deltas, tables in_* de la base ; une erreur lève DataValidationError."><svg viewBox="0 0 760 220" preserveAspectRatio="xMidYMid meet"><rect x="6" y="60" width="140" height="74" rx="8" class="b"/><text x="76.0" y="84.5" class="c mono">data/small/</text><text x="76.0" y="101.5" class="c m">CSV · XLSX · JSON</text><text x="76.0" y="118.5" class="c m">+ params.json</text><path d="M147.0,97.0 L156.0,97.0" class="lo" marker-end="url(#mko)"/><rect x="158" y="60" width="140" height="74" rx="8" class="b"/><text x="228.0" y="84.5" class="c mono">read_table()</text><text x="228.0" y="101.5" class="c m">détecte le format</text><text x="228.0" y="118.5" class="c m">core/io.py</text><path d="M299.0,97.0 L308.0,97.0" class="lo" marker-end="url(#mko)"/><rect x="310" y="60" width="140" height="74" rx="8" class="b"/><text x="380.0" y="84.5" class="c mono">validate()</text><text x="380.0" y="101.5" class="c m">types, bornes, clés</text><text x="380.0" y="118.5" class="c m mono">check_references()</text><path d="M451.0,97.0 L460.0,97.0" class="lo" marker-end="url(#mko)"/><rect x="462" y="60" width="140" height="74" rx="8" class="b"/><text x="532.0" y="84.5" class="c mono">apply_deltas()</text><text x="532.0" y="101.5" class="c m">sur une copie</text><text x="532.0" y="118.5" class="c m">@peak, @largest</text><path d="M603.0,97.0 L612.0,97.0" class="lo" marker-end="url(#mko)"/><rect x="614" y="60" width="140" height="74" rx="8" class="k"/><text x="684.0" y="84.5" class="c w">tables in_*</text><text x="684.0" y="101.5" class="c w">+ in_params</text><text x="684.0" y="118.5" class="c w">base SQLite</text><text x="532.0" y="26.0" class="c mono">scenarios/S3.json</text><path d="M532.0,32.0 L532.0,58.0" class="l" marker-end="url(#mk)"/><path d="M380.0,134.0 L380.0,166.0" class="r" marker-end="url(#mkr)"/><text x="388.0" y="154.0" class="rt">erreur</text><rect x="250" y="168" width="260" height="44" rx="8" class="rb"/><text x="380.0" y="186.0" class="c mono">DataValidationError</text><text x="380.0" y="203.0" class="c m">quelle table, quelle colonne, quelle ligne</text></svg></div><figcaption>Le chemin de chaque table, du fichier à la base. Une donnée invalide s'arrête à <code>validate()</code> : aucun modèle ne tourne sur des données fausses.</figcaption>
+<pre><code>"products": {
+    "product_p": ("str", None, None), "yield_r": ("float", 0, 1),
+    "acid_base": ("float", 0, None), ...
+}</code></pre>
+<div class="why"><b>Pourquoi trois formats ?</b>Le sujet demande l'import de données externes. Le générateur écrit volontairement <code>market_prices</code> en XLSX et <code>teams</code>, <code>weather</code> en JSON pour prouver que les trois chemins fonctionnent ; un test vérifie que CSV, XLSX et JSON donnent le même tableau.</div>
+<h3>Les paramètres : <code>data/params.json</code></h3>
+<p>Tout ce qui n'est pas une table est un paramètre : coût au t·km, pénalités de maturité, vitesse des camions, β de l'aire de stockage, coefficients de qualité, capacité d'un conteneur, tolérance de la boucle… <code>data/small/instance.json</code> complète ou remplace certaines valeurs (horizon de 10 jours, budget de 30 000 TND, distance maximale de 67,1 km). La règle « rien en dur » impose que le code ne contienne aucune de ces valeurs : il les lit avec <code>self.param("clé")</code>.</p>
+<h3>Tous les paramètres</h3>
+<p>Les 29 premières lignes viennent de <code>data/params.json</code>, les 4 dernières de <code>data/small/instance.json</code>. Un scénario peut modifier n'importe lequel (table <code>params</code>).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Paramètre</th><th>Valeur</th><th>Utilisé par</th><th>Sens</th></tr></thead><tbody><tr><td><code>campaign_start</code></td><td>2026-11-10</td><td>M6, figures</td><td>jour 1 de la campagne ; le mois 1 de M6 est novembre</td></tr><tr><td><code>road_factor / road_knn</code></td><td>1,3 / 4</td><td>geo</td><td>route = vol d&#x27;oiseau × 1,3 ; chaque point relié à 4 voisins</td></tr><tr><td><code>truck_speed_kmh</code></td><td>45</td><td>M3</td><td>vitesse pour les heures d&#x27;arrivée (M3.5)</td></tr><tr><td><code>cost_tkm</code></td><td>0,25 TND</td><td>M1</td><td>coût du transport par tonne et par km</td></tr><tr><td><code>co2_kg_per_km</code></td><td>0,9</td><td>M3</td><td>émissions d&#x27;un camion par km (KPI)</td></tr><tr><td><code>harvest_penalty_early / late</code></td><td>15 / 25 TND/t/j</td><td>M2</td><td>pénalité par jour d&#x27;avance ou de retard sur la maturité</td></tr><tr><td><code>p_short_tnd_t</code></td><td>3 000</td><td>M2</td><td>pénalité par tonne non récoltée (g_v)</td></tr><tr><td><code>m2_window_slack_days</code></td><td>5</td><td>M2</td><td>récolte permise dans [a_v − 5, b_v + 5]</td></tr><tr><td><code>m2_yard_buffer (β)</code></td><td>0,5</td><td>M2</td><td>aire de stockage : flux ≤ (1 + β) × capacité (M2.4)</td></tr><tr><td><code>one_harvest_per_orchard_day</code></td><td>faux</td><td>M2</td><td>active (M2.6) si vrai</td></tr><tr><td><code>trips_per_day</code></td><td>2</td><td>M2, M3</td><td>tournées par camion et par jour</td></tr><tr><td><code>mill_open_h / close_h / noon_h</code></td><td>6 / 20 / 12</td><td>M3</td><td>horaires de l&#x27;huilerie ; midi sépare les deux demi-journées</td></tr><tr><td><code>m3_max_nodes</code></td><td>25</td><td>M3</td><td>au-delà, les vergers voisins sont regroupés</td></tr><tr><td><code>delta_acid_per_day, late_acid_bonus</code></td><td>0,2 / 0,3</td><td>M4</td><td>hausse de l&#x27;acidité par jour d&#x27;attente et pour les olives tardives</td></tr><tr><td><code>perox_per_day</code></td><td>2</td><td>M4</td><td>hausse des peroxydes par jour d&#x27;attente</td></tr><tr><td><code>poly_loss_per_day, late_poly_loss</code></td><td>20 / 50</td><td>M4</td><td>perte de polyphénols</td></tr><tr><td><code>defect_grace_days / defect_per_day</code></td><td>0,5 / 2</td><td>M4</td><td>défaut = 2 × max(0, âge − 0,5 jour)</td></tr><tr><td><code>alpha_margines_m3_t</code></td><td>1,0</td><td>M4</td><td>m³ de margines par tonne triturée (M4.6)</td></tr><tr><td><code>olive_storage_tnd_t_halfday</code></td><td>5</td><td>M4</td><td>coût d&#x27;attente d&#x27;une tonne par demi-journée</td></tr><tr><td><code>age_penalty_tnd_t</code></td><td>0 / 10 / 25 / 50</td><td>M4</td><td>pénalité selon la classe d&#x27;âge</td></tr><tr><td><code>max_age_halfdays</code></td><td>4</td><td>M4</td><td>48 h : au-delà, olive écartée (M4.5)</td></tr><tr><td><code>p_lost_tnd_t</code></td><td>2 000</td><td>M4</td><td>pénalité par tonne écartée</td></tr><tr><td><code>m4_extra_halfdays</code></td><td>3</td><td>M4</td><td>demi-journées ajoutées pour finir le stock (M4.8)</td></tr><tr><td><code>blend_cost_tnd_t</code></td><td>50</td><td>M5</td><td>coût d&#x27;assemblage par tonne</td></tr><tr><td><code>p_dem_tnd_t</code></td><td>20 000</td><td>M5</td><td>pénalité par tonne de demande minimale non servie</td></tr><tr><td><code>storage_cost_tnd_t_month</code></td><td>40</td><td>M6</td><td>stockage en cuve</td></tr><tr><td><code>indexed_markets</code></td><td>NEG : 0,65</td><td>M6</td><td>prix du négociant = 0,65 × moyenne export</td></tr><tr><td><code>container_u_t / n_max_containers</code></td><td>20 / 10</td><td>M6</td><td>capacité d&#x27;un conteneur ; nombre maximal par envoi</td></tr><tr><td><code>loop_tol / loop_max_iter</code></td><td>2 % / 3</td><td>orchestrateur</td><td>arrêt de la boucle M5⇄M6</td></tr><tr><td><code>horizon_days</code></td><td>10</td><td>M2–M4</td><td>instance.json de small</td></tr><tr><td><code>budget_tnd / d_max_km</code></td><td>30 000 / 67,1</td><td>M1</td><td>budget d&#x27;ouverture (M1.6) ; distance maximale (M1.5)</td></tr><tr><td><code>tank_capacity_t / eu_quota_t</code></td><td>25,6 / 21,3</td><td>M6</td><td>cuves (M6.4) ; contingent UE (M6.5)</td></tr><tr><td><code>grade_demand_min_t</code></td><td>EVOO 6,4 ; VO 2,1 ; bio 0,9</td><td>M5</td><td>demande contractuelle minimale (M5.6)</td></tr></tbody></table></div>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>Je régénère l'instance small avec la même graine. Qu'obtiens-je ?</summary><div>Exactement les mêmes fichiers, octet pour octet (même le XLSX, dont les dates internes sont fixées). Un test vérifie que le générateur est déterministe.</div></details>
+<details class="q"><summary>Un fichier importé a une acidité négative. Que se passe-t-il ?</summary><div><code>validate()</code> refuse la table et indique la colonne et la borne violée ; aucun modèle n'est lancé avec des données fausses.</div></details>
+</div>
+</section>
+
+<!-- ================= BASE ================= -->
+<section class="ch" id="c-base" data-k="base" data-g="Le socle" data-t="Base SQLite">
+<h2>La base SQLite : le seul canal entre les modules</h2>
+<p class="lead"><code>core/db.py</code> définit le schéma figé des tables de sortie (<code>OUTPUT_SCHEMA</code>) et deux opérations centrales : <code>write_df</code> et <code>read_df</code>.</p>
+<pre><code>def write_df(self, table, df, scenario_id, run_id=None, where=None):
+    """Remplace les lignes de `table` pour `scenario_id` (et `where` éventuel)."""
+    ...
+    if self._exists(con, table):
+        con.execute(f'DELETE FROM "{table}" WHERE {clause}', params)
+    if len(df):
+        df.to_sql(table, con, if_exists="append", index=False)</code></pre>
+<p><b>Idempotence :</b> écrire deux fois le même résultat ne crée pas de doublon, car on efface d'abord les lignes du scénario (et de l'itération pour M5/M6, via <code>where</code>). On peut donc relancer un module autant de fois qu'on veut.</p>
+<p><b>Contrôle de schéma :</b> une table de sortie doit avoir exactement les colonnes prévues ; sinon <code>ValueError</code> avec les colonnes manquantes ou en trop. Les tables d'entrée <code>in_*</code> sont créées à la volée avec les colonnes des données.</p>
+<h3>Le fil des données d'un module à l'autre</h3>
+<div class="dg" role="img" aria-label="Fil des données : chaque module écrit ses tables de sortie, que le module suivant lit ; M6 renvoie les prix réalisés à M5."><svg viewBox="0 0 760 280" preserveAspectRatio="xMidYMid meet"><rect x="10" y="8" width="104" height="32" rx="8" class="k"/><text x="62.0" y="28.5" class="c w">M1 Huileries</text><rect x="10" y="58" width="104" height="54" rx="8" class="bm"/><text x="62.0" y="81.0" class="c mono">open_mills</text><text x="62.0" y="98.0" class="c m">niveau, capacité</text><rect x="10" y="124" width="104" height="54" rx="8" class="bm"/><text x="62.0" y="147.0" class="c mono">zone_assignment</text><text x="62.0" y="164.0" class="c m">zone → huilerie</text><rect x="137" y="8" width="104" height="32" rx="8" class="k"/><text x="189.0" y="28.5" class="c w">M2 Récolte</text><rect x="137" y="58" width="104" height="54" rx="8" class="bm"/><text x="189.0" y="81.0" class="c mono">harvest_plan</text><text x="189.0" y="98.0" class="c m">verger, jour, t</text><rect x="264" y="8" width="104" height="32" rx="8" class="k"/><text x="316.0" y="28.5" class="c w">M3 Collecte</text><rect x="264" y="58" width="104" height="54" rx="8" class="bm"/><text x="316.0" y="81.0" class="c mono">routes</text><text x="316.0" y="98.0" class="c m">camion, ordre, h</text><rect x="264" y="124" width="104" height="54" rx="8" class="bm"/><text x="316.0" y="147.0" class="c mono">arrivals</text><text x="316.0" y="164.0" class="c m">½ journée, t</text><rect x="391" y="8" width="104" height="32" rx="8" class="k"/><text x="443.0" y="28.5" class="c w">M4 Trituration</text><rect x="391" y="58" width="104" height="54" rx="8" class="bm"/><text x="443.0" y="81.0" class="c mono">oil_lots</text><text x="443.0" y="98.0" class="c m">âge, qualité</text><rect x="391" y="124" width="104" height="54" rx="8" class="bm"/><text x="443.0" y="147.0" class="c mono">pond_levels</text><text x="443.0" y="164.0" class="c m">½ journée, m³</text><rect x="518" y="8" width="104" height="32" rx="8" class="k"/><text x="570.0" y="28.5" class="c w">M5 Assemblage</text><rect x="518" y="58" width="104" height="54" rx="8" class="bm"/><text x="570.0" y="81.0" class="c mono">grade_volumes</text><text x="570.0" y="98.0" class="c m">lot → grade, t</text><rect x="518" y="124" width="104" height="54" rx="8" class="bm"/><text x="570.0" y="147.0" class="c mono">blend_duals</text><text x="570.0" y="164.0" class="c m">contrainte, π</text><rect x="645" y="8" width="104" height="32" rx="8" class="k"/><text x="697.0" y="28.5" class="c w">M6 Export</text><rect x="645" y="58" width="104" height="54" rx="8" class="bm"/><text x="697.0" y="81.0" class="c mono">sales_plan</text><text x="697.0" y="98.0" class="c m">marché, mois, t</text><rect x="645" y="124" width="104" height="54" rx="8" class="g"/><text x="697.0" y="147.0" class="c mono">grade_prices</text><text x="697.0" y="164.0" class="c m">prix réalisés</text><path d="M116.0,85.0 L135.0,85.0" class="lo" marker-end="url(#mko)"/><path d="M116.0,151.0 L135.0,100.0" class="lo" marker-end="url(#mko)"/><path d="M243.0,85.0 L262.0,85.0" class="lo" marker-end="url(#mko)"/><path d="M370.0,151.0 L389.0,92.0" class="lo" marker-end="url(#mko)"/><path d="M497.0,85.0 L516.0,85.0" class="lo" marker-end="url(#mko)"/><path d="M624.0,85.0 L643.0,85.0" class="lo" marker-end="url(#mko)"/><path d="M697.0,180.0 L697.0,200.0 L570.0,200.0 L570.0,182.0" class="lg" marker-end="url(#mkg)"/><text x="633.5" y="216.0" class="c gt">prix réalisés → M5, itération suivante</text><rect x="10" y="230" width="740" height="42" rx="8" class="bm"/><text x="380.0" y="247.0" class="c ">Tables communes : runs · kpis · loop_log · scenarios</text><text x="380.0" y="264.0" class="c m">chaque ligne porte scenario_id et run_id ; M5 et M6 ajoutent iteration</text></svg></div><figcaption>Chaque flèche est une lecture en base. M1 alimente aussi M3 et M4 (<code>open_mills</code>) ; les flèches secondaires sont omises pour la lisibilité.</figcaption>
+<h3>Les colonnes des tables de sortie</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Table</th><th>Écrite par</th><th>Colonnes métier</th></tr></thead><tbody>
+<tr><td><code>open_mills</code></td><td>M1</td><td>mill_id, level_k, cap_t_day, fixed_cost, is_bio, lat, lon</td></tr>
+<tr><td><code>zone_assignment</code></td><td>M1</td><td>zone_id, mill_id, dist_km, transport_cost</td></tr>
+<tr><td><code>harvest_plan</code></td><td>M2</td><td>orchard_id, day, team_id, tons, maturity_class, mill_id</td></tr>
+<tr><td><code>routes</code></td><td>M3</td><td>day, mill_id, truck_id, seq, node_id, arrival_time_h, load_t, km</td></tr>
+<tr><td><code>arrivals</code></td><td>M3</td><td>mill_id, product_p, halfday_t, tons, tons_late</td></tr>
+<tr><td><code>oil_lots</code></td><td>M4</td><td>lot_id, mill_id, line_id, product_p, halfday_t, age_days, olive_t, oil_t, acidity, peroxide, polyphenols, defect, is_bio</td></tr>
+<tr><td><code>pond_levels</code></td><td>M4</td><td>mill_id, halfday_t, level_m3, smax_m3</td></tr>
+<tr><td><code>grade_volumes</code></td><td>M5</td><td>iteration, grade_g, lot_id, volume_t</td></tr>
+<tr><td><code>blend_duals</code></td><td>M5</td><td>iteration, constraint, grade_g, dual_pi</td></tr>
+<tr><td><code>sales_plan</code></td><td>M6</td><td>iteration, grade_g, market_k, month_t, port_p, sold_t, containers, shipped, stock_t</td></tr>
+<tr><td><code>grade_prices</code></td><td>scénario, puis M6</td><td>iteration, grade_g, price_tnd_t, source</td></tr>
+<tr><td><code>loop_log</code></td><td>orchestrateur</td><td>iteration, grade_g, price_tnd_t, volume_t, margin_tnd, max_rel_change</td></tr>
+</tbody></table></div>
+<p>Le lot <code>H01-L1-CHEM_CONV-t2-a0</code> se lit ainsi : huilerie H01, ligne L1, chemlali conventionnel, trituré à la demi-journée 2, olives d'âge 0.</p>
+<h3>Les tables de suivi</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Table</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>runs</code></td><td>une ligne par exécution de module : statut, objectif, gap, temps, nombre de variables et de contraintes, IIS, message</td></tr>
+<tr><td><code>kpis</code></td><td>KPI de chaque module (nom, valeur, unité) et KPI globaux (module « GLOBAL »)</td></tr>
+<tr><td><code>scenarios</code></td><td>nom, description et deltas appliqués</td></tr>
+<tr><td><code>loop_log</code></td><td>prix, volumes et variation à chaque itération M5⇄M6</td></tr>
+</tbody></table></div>
+<div class="why"><b>Pourquoi une base par taille ?</b><code>db/zitouna_small.sqlite</code> et <code>db/zitouna_medium.sqlite</code> : sinon le S0 de small et le S0 de medium auraient le même identifiant et s'écraseraient.</div>
+<div class="why"><b>Pourquoi une migration automatique ?</b>À l'ouverture, <code>init_schema()</code> ajoute les colonnes qui manquent (par exemple <code>defect</code> dans <code>oil_lots</code>) à une base créée par une version antérieure. Sans cela, les 9 scénarios échouaient sur les bases existantes.</div>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>Pourquoi <code>read_df</code> renvoie-t-il un tableau vide plutôt qu'une erreur ?</summary><div>Pour que l'interface puisse afficher « non calculé » quand un module n'a pas tourné. C'est <code>OptimModule.read()</code> qui transforme une table requise vide en erreur claire.</div></details>
+<details class="q"><summary>Où trouver le gap de M3 pour le scénario S2 ?</summary><div>Dans la table <code>runs</code>, ligne du module M3 et du scénario S2 (la plus récente), colonne <code>gap</code>. La page Pipeline l'affiche.</div></details>
+</div>
+</section>
+
+<!-- ================= SOCLE ================= -->
+<section class="ch" id="c-socle" data-k="socle" data-g="Le socle" data-t="Classe commune et solveur">
+<h2>Un seul cycle de vie pour les six modules</h2>
+<p class="lead">Chaque module hérite de <code>OptimModule</code> (<code>modules/base.py</code>) et ne fait qu'écrire cinq méthodes. Le cycle complet est dans <code>run()</code>.</p>
+<pre><code>def run(self):
+    """load → build → solve → save → kpis ; enregistre le run dans `runs`."""
+    self.run_id = self.db.new_run(self.scenario_id, self.name)
+    try:
+        self.load()        # lit les tables d'entrée
+        self.build()       # construit le modèle Gurobi
+        res = self.solve() # résout, interprète le statut
+        if res.ok:
+            self.save()    # écrit les tables de sortie
+            self.db.write_kpis(self.scenario_id, self.name, self.kpis(), self.run_id)
+    except ModuleError as exc:          # entrée manquante, donnée incohérente
+        res = SolveResult("ERROR", message=str(exc))
+    except gp.GurobiError as exc:       # 10010 = taille hors licence
+        msg = solver.SIZE_LIMIT_MSG if exc.errno in solver.SIZE_LIMIT_ERRORS else ...
+    ...
+    self.db.finish_run(self.run_id, status=res.status, obj=res.obj, gap=res.gap, ...)</code></pre>
+<div class="scroll"><table class="stack"><thead><tr><th>Méthode</th><th>Ce qu'elle fait</th></tr></thead><tbody>
+<tr><td><code>load()</code></td><td>lit les tables avec <code>self.read()</code> et prépare <code>self.data</code></td></tr>
+<tr><td><code>build()</code></td><td>crée les variables et les contraintes nommées <code>(Mx.y)</code></td></tr>
+<tr><td><code>solve()</code></td><td>par défaut <code>solver.solve(self.model)</code> ; M3 et M4 utilisent <code>solve_many()</code> pour plusieurs petits modèles</td></tr>
+<tr><td><code>save()</code></td><td>transforme la solution en tableaux et les écrit</td></tr>
+<tr><td><code>kpis()</code></td><td>renvoie <code>{nom: (valeur, unité)}</code></td></tr>
+<tr><td><code>latex()</code></td><td>la formulation mathématique, affichée dans l'onglet Modèle et dans le rapport</td></tr>
+</tbody></table></div>
+<h3>Le solveur : <code>core/solver.py</code></h3>
+<p><code>solve()</code> applique les paramètres (<code>TimeLimit</code> 30 s, <code>MIPGap</code> 10⁻⁴, <code>Threads</code>, <code>Seed</code> 42), résout, puis traduit le statut Gurobi :</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Statut</th><th>Traitement</th></tr></thead><tbody>
+<tr><td>OPTIMAL</td><td>solution acceptée</td></tr>
+<tr><td>TIME_LIMIT avec solution</td><td>acceptée, le gap est enregistré et affiché</td></tr>
+<tr><td>INFEASIBLE</td><td><code>computeIIS()</code> : la liste des contraintes <code>(Mx.y)</code> en conflit est enregistrée et affichée</td></tr>
+<tr><td>autre</td><td>erreur explicite, la chaîne s'arrête</td></tr>
+</tbody></table></div>
+<div class="dg" role="img" aria-label="Traitement des statuts Gurobi : OPTIMAL et TIME_LIMIT avec solution acceptés, INFEASIBLE donne un IIS, autre statut donne une erreur."><svg viewBox="0 0 760 362" preserveAspectRatio="xMidYMid meet"><rect x="280" y="8" width="200" height="38" rx="8" class="b"/><text x="380.0" y="31.5" class="c mono">model.optimize()</text><path d="M380.0,46.0 L380.0,68.0" class="l" marker-end="url(#mk)"/><path d="M380,70 L464,100 L380,130 L296,100 Z" class="g"/><text x="380.0" y="104.5" class="c">statut Gurobi ?</text><path d="M380,130 V146 M95,146 H665" class="l"/><path d="M95.0,146.0 L95.0,176.0" class="l" marker-end="url(#mk)"/><text x="101.0" y="166.0" class="m sm">OPTIMAL</text><rect x="10" y="178" width="170" height="64" rx="8" class="b"/><text x="95.0" y="206.0" class="c ">solution optimale</text><text x="95.0" y="223.0" class="c m">acceptée</text><path d="M285.0,146.0 L285.0,176.0" class="l" marker-end="url(#mk)"/><text x="291.0" y="166.0" class="m sm">TIME_LIMIT</text><rect x="200" y="178" width="170" height="64" rx="8" class="b"/><text x="285.0" y="197.5" class="c ">solution trouvée ?</text><text x="285.0" y="214.5" class="c m">oui : acceptée + gap</text><text x="285.0" y="231.5" class="c m">non : erreur</text><path d="M475.0,146.0 L475.0,176.0" class="l" marker-end="url(#mk)"/><text x="481.0" y="166.0" class="m sm">INFEASIBLE</text><rect x="390" y="178" width="170" height="64" rx="8" class="g"/><text x="475.0" y="197.5" class="c mono">computeIIS()</text><text x="475.0" y="214.5" class="c m">noms (Mx.y)</text><text x="475.0" y="231.5" class="c m">enregistrés et affichés</text><path d="M665.0,146.0 L665.0,176.0" class="l" marker-end="url(#mk)"/><text x="671.0" y="166.0" class="m sm">autre</text><rect x="580" y="178" width="170" height="64" rx="8" class="rb"/><text x="665.0" y="197.5" class="c ">erreur explicite</text><text x="665.0" y="214.5" class="c m">10010 : hors licence</text><text x="665.0" y="231.5" class="c m">→ essayer small</text><path d="M95,242 V262 H285 V242 M475,242 V262 H665 V242" class="l"/><path d="M190.0,262.0 L190.0,282.0" class="l" marker-end="url(#mk)"/><path d="M570.0,262.0 L570.0,282.0" class="r" marker-end="url(#mkr)"/><rect x="60" y="284" width="260" height="44" rx="8" class="b"/><text x="190.0" y="302.0" class="c mono">save() + write_kpis()</text><text x="190.0" y="319.0" class="c m">les sorties sont écrites</text><rect x="440" y="284" width="260" height="44" rx="8" class="rb"/><text x="570.0" y="302.0" class="c ">rien n&#x27;est écrit</text><text x="570.0" y="319.0" class="c m">la chaîne s&#x27;arrête et dit pourquoi</text><text x="380.0" y="352.0" class="c m">Dans tous les cas, finish_run() enregistre statut, objectif, gap, temps, taille et IIS dans runs.</text></svg></div><figcaption>Ce schéma est le contenu de <code>core/solver.py</code> et de la fin de <code>OptimModule.run()</code>. Un test force un modèle infaisable pour vérifier la branche IIS.</figcaption>
+<div class="why"><b>Pourquoi nommer chaque contrainte <code>M4.3[L1,CHEM_CONV,5]</code> ?</b>Quand un scénario est infaisable, l'IIS renvoie des noms : on lit directement « capacité de la ligne L1 à la demi-journée 5 » au lieu de « R1234 ». C'est aussi ce qui relie le code à la formulation écrite.</div>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>Que contient <code>SolveResult.ok</code> ?</summary><div>Vrai si le statut est OPTIMAL ou TIME_LIMIT (avec solution) : la solution est exploitable. Faux sinon, et le module n'écrit pas de résultats.</div></details>
+<details class="q"><summary>Pourquoi <code>solve_many</code> garde-t-il le maximum des variables, pas la somme ?</summary><div>Parce que la licence restreinte limite la taille de chaque modèle, pas leur total. M3 résout 16 petits modèles indépendants : c'est le plus gros qui compte.</div></details>
+</div>
+</section>
+
+<!-- ================= CODE ================= -->
+<section class="ch" id="c-code" data-k="code" data-g="Le socle" data-t="Le code, fichier par fichier">
+<h2>Le code, fichier par fichier</h2>
+<p class="lead">Environ 5 000 lignes de Python. Ce chapitre décrit le rôle de chaque fichier et de chacune de ses fonctions, dans l'ordre où on les rencontre en suivant les données.</p>
+<div class="files">
+<h4>generator/make_instance.py</h4>
+<p>Fabrique les instances <code>small</code> et <code>medium</code> à partir d'une graine.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Fonction</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>generate(size, seed)</code></td><td>tire zones, huileries, vergers, équipes, camions, météo, produits, marchés, prix, ports ; calibre pour que S0 soit faisable (capacité ≥ 1,2 × pic, budget suffisant, une huilerie bio accessible depuis chaque zone bio)</td></tr>
+<tr><td><code>write(data, out)</code></td><td>écrit chaque table dans son format (CSV, XLSX ou JSON) et <code>instance.json</code></td></tr>
+<tr><td><code>_write_xlsx(df, p)</code></td><td>XLSX identique à l'octet près : dates internes et horodatage du zip fixés</td></tr>
+<tr><td><code>main()</code></td><td>ligne de commande <code>--size --seed</code></td></tr>
+</tbody></table></div>
+
+<h4>core/io.py</h4>
+<p>Lecture et validation des données, sans bibliothèque externe de validation.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>INPUT_SCHEMAS</code></td><td>pour chaque table et chaque colonne : type, borne basse, borne haute</td></tr>
+<tr><td><code>DataValidationError</code></td><td>erreur lisible qui liste tous les problèmes trouvés</td></tr>
+<tr><td><code>read_table(source)</code></td><td>lit CSV, XLSX ou JSON (liste d'enregistrements ou <code>{"records": [...]}</code>)</td></tr>
+<tr><td><code>validate(df, table)</code></td><td>colonnes, types, bornes, valeurs manquantes, unicité de la clé ; renvoie une copie typée</td></tr>
+<tr><td><code>find_file</code>, <code>load_table</code></td><td>trouve <code>table.csv|xlsx|json</code> dans le dossier, le lit et le valide</td></tr>
+<tr><td><code>load_params(size)</code></td><td><code>params.json</code> fusionné avec <code>instance.json</code></td></tr>
+<tr><td><code>load_instance(size)</code></td><td>toutes les tables et les paramètres, puis <code>check_references</code></td></tr>
+<tr><td><code>check_references(t)</code></td><td>clés étrangères (un verger pointe vers une zone existante, etc.)</td></tr>
+</tbody></table></div>
+
+<h4>core/scenario.py</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Fonction</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>load_scenario(id)</code></td><td>lit <code>scenarios/Sx.json</code></td></tr>
+<tr><td><code>peak_days(orchards, T, n)</code></td><td>n jours consécutifs centrés sur le pic de maturité des vergers</td></tr>
+<tr><td><code>_resolve(v)</code></td><td><code>@peak:n</code> → liste de jours ; <code>@peak_start:n</code>, <code>@peak_end:n</code> → premier, dernier</td></tr>
+<tr><td><code>apply_deltas(tables, params, deltas)</code></td><td>applique mul, add, set, append, drop sur des copies</td></tr>
+<tr><td><code>resolve_outages(out, open_mills)</code></td><td><code>@largest</code> → la plus grande huilerie ouverte (capacité, puis identifiant) ; appelée par M2 et M4</td></tr>
+<tr><td><code>prepare_scenario(db, id, size)</code></td><td>charge, applique, écrit les <code>in_*</code>, remet les prix initiaux, efface les anciens résultats du scénario</td></tr>
+<tr><td><code>read_params(db, id)</code></td><td>relit <code>in_params</code> en dictionnaire</td></tr>
+</tbody></table></div>
+
+<h4>core/db.py</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>OUTPUT_SCHEMA</code></td><td>colonnes et types figés de chaque table de sortie</td></tr>
+<tr><td><code>db_path(size)</code></td><td><code>db/zitouna_small.sqlite</code> ou <code>_medium</code></td></tr>
+<tr><td><code>DB.init_schema()</code></td><td>crée les tables absentes et ajoute les colonnes manquantes (migration)</td></tr>
+<tr><td><code>DB.write_df</code> / <code>read_df</code></td><td>écriture idempotente et lecture, filtrées par scénario (et <code>where</code>)</td></tr>
+<tr><td><code>DB.new_run</code> / <code>finish_run</code> / <code>last_run</code></td><td>cycle de vie d'une ligne de <code>runs</code></td></tr>
+<tr><td><code>DB.write_kpis</code></td><td>remplace les KPI d'un module pour un scénario</td></tr>
+<tr><td><code>DB.delete_scenario</code></td><td>efface les lignes d'un scénario dans une table</td></tr>
+</tbody></table></div>
+
+<h4>core/solver.py</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>SolveResult</code></td><td>statut, objectif, gap, temps, taille, IIS, message ; <code>ok</code> vrai si la solution est exploitable</td></tr>
+<tr><td><code>apply_params(model, gurobi)</code></td><td>TimeLimit, MIPGap, Threads, Seed</td></tr>
+<tr><td><code>solve(model)</code></td><td>résout et traduit le statut (schéma du chapitre précédent)</td></tr>
+<tr><td><code>_iis_names</code>, <code>iis_summary</code></td><td>calcule l'IIS et regroupe par numéro : <code>{'M4.7': 3, ...}</code></td></tr>
+<tr><td><code>SIZE_LIMIT_ERRORS</code>, <code>SIZE_LIMIT_MSG</code></td><td>erreur 10010 → message qui propose <code>--size small</code></td></tr>
+</tbody></table></div>
+
+<h4>core/geo.py</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Fonction</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>haversine_km</code>, <code>road_km</code></td><td>distance orthodromique ; × 1,3 pour la route</td></tr>
+<tr><td><code>build_road_graph(points, k=4)</code></td><td>graphe creux des plus proches voisins + arbre couvrant minimal</td></tr>
+<tr><td><code>dijkstra_matrix(G, nodes)</code></td><td>distances et chemins par Dijkstra (networkx)</td></tr>
+<tr><td><code>shortest_path_milp(G, s, t)</code></td><td>le même plus court chemin écrit en PLNE de flot ; un test vérifie l'égalité avec Dijkstra</td></tr>
+</tbody></table></div>
+
+<h4>modules/base.py</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>ModuleError</code></td><td>erreur métier lisible (entrée amont absente, donnée incohérente)</td></tr>
+<tr><td><code>read(table, required=True)</code></td><td>lit une table du scénario ; erreur claire si elle est vide et requise</td></tr>
+<tr><td><code>param(key)</code></td><td>un paramètre de <code>in_params</code> ; erreur claire s'il manque</td></tr>
+<tr><td><code>new_model()</code></td><td>modèle Gurobi nommé, journal capturé</td></tr>
+<tr><td><code>solve()</code>, <code>solve_many(models)</code></td><td>un modèle, ou plusieurs indépendants (M3, M4) avec agrégation des statuts et de la taille maximale</td></tr>
+<tr><td><code>run()</code></td><td>load → build → solve → save → kpis, avec enregistrement dans <code>runs</code></td></tr>
+<tr><td><code>cli()</code></td><td>ligne de commande commune <code>python -m modules.mX_... --scenario S0</code></td></tr>
+</tbody></table></div>
+
+<h4>modules/m1_location.py … m6_export.py</h4>
+<p>Chaque fichier contient une classe (<code>M1Location</code>, <code>M2Harvest</code>, <code>M3Routing</code>, <code>M4Milling</code>, <code>M5Blending</code>, <code>M6Export</code>) avec <code>load</code>, <code>build</code>, <code>save</code>, <code>kpis</code> et <code>latex</code>. Quelques fonctions propres :</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Fonction</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>m2_harvest.maturity_class(t, a, b)</code></td><td>« early », « optimal » ou « late » selon le jour et la fenêtre</td></tr>
+<tr><td><code>M3Routing._customers</code></td><td>nœuds d'une instance : scission si plus de 20 t, regroupement au-delà de 25 nœuds</td></tr>
+<tr><td><code>M3Routing.solve</code></td><td><code>solve_many</code> sur les 16 modèles (jour, huilerie)</td></tr>
+<tr><td><code>M4Milling._down(mill, t)</code></td><td>l'huilerie est-elle en panne à la demi-journée t ?</td></tr>
+<tr><td><code>M5Blending.solve</code></td><td>vérifie <code>IsMIP == 0</code>, puis lit les duals <code>Pi</code></td></tr>
+<tr><td><code>m6_export.halfday_to_month</code></td><td>demi-journée de trituration → mois de campagne (1 = novembre)</td></tr>
+<tr><td><code>m6_export.indexed_prices</code></td><td>prix du négociant = φ × moyenne des prix d'export du grade et du mois</td></tr>
+</tbody></table></div>
+
+<h4>core/orchestrator.py et core/kpi.py</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>run_pipeline(db, id, size, gurobi)</code></td><td>prépare, lance M1→M4, puis la boucle M5⇄M6, puis les KPI globaux ; renvoie un <code>PipelineResult</code></td></tr>
+<tr><td><code>PipelineResult.steps_df</code></td><td>tableau des étapes (module, statut, temps) pour l'interface</td></tr>
+<tr><td><code>list_scenarios()</code>, <code>main()</code></td><td><code>--scenario</code> ou <code>--all-scenarios</code></td></tr>
+<tr><td><code>compute_global(db, id)</code></td><td>marge totale, part d'EVOO, logistique par tonne… à partir des KPI des modules</td></tr>
+<tr><td><code>PER_MODULE</code>, <code>RADAR</code></td><td>KPI choisis pour la propagation et le radar du comparateur</td></tr>
+<tr><td><code>comparison_table</code>, <code>read_global</code></td><td>tableau multi-scénarios ; KPI globaux (None = non calculé)</td></tr>
+</tbody></table></div>
+
+<h4>core/figures.py, core/ui.py, app.py, pages/</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Élément</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>figures.cat_colors</code></td><td>une couleur par entité, dans un ordre fixe (jamais selon le rang)</td></tr>
+<tr><td><code>figures.pipeline_diagram</code>, <code>network_map</code>, <code>network_geo</code></td><td>schéma coloré par statut ; carte Folium ; carte Plotly pour l'export PNG</td></tr>
+<tr><td><code>figures.m1_…</code> à <code>m6_…</code></td><td>17 figures (Gantt, bassins, qualité, duals, stocks, ventes, conteneurs…)</td></tr>
+<tr><td><code>figures.loop_convergence</code>, <code>radar</code>, <code>propagation</code></td><td>figures de la boucle et du comparateur</td></tr>
+<tr><td><code>ui.sidebar</code></td><td>scénario, taille, paramètres Gurobi ; renvoie le contexte</td></tr>
+<tr><td><code>ui.module_page(cls, params_spec, tabs)</code></td><td>gabarit des six pages : données, paramètres, bouton, onglets</td></tr>
+<tr><td><code>ui.data_section</code>, <code>params_section</code></td><td>import d'un fichier validé ; paramètres écrits dans <code>in_params</code></td></tr>
+<tr><td><code>ui.show_status</code>, <code>show_iis</code>, <code>kpi_cards</code></td><td>statut et gap ; contraintes de l'IIS ; cartes KPI (« non calculé » si absent)</td></tr>
+<tr><td><code>ui.export_tab</code>, <code>xlsx_bytes</code></td><td>téléchargement des tables (XLSX) et des figures</td></tr>
+<tr><td><code>app.py</code></td><td>accueil : schéma, « Tout optimiser » avec progression, KPI globaux</td></tr>
+<tr><td><code>pages/1_…6_*.py</code></td><td>une trentaine de lignes chacune : <code>module_page</code> + les figures du module</td></tr>
+<tr><td><code>pages/7_Pipeline</code>, <code>8_Scenarios</code>, <code>9_Comparateur</code></td><td>runs et IIS ; création de scénarios par curseurs ; comparaison</td></tr>
+</tbody></table></div>
+
+<h4>core/capture.py, core/compare.py, core/report.py</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Fonction</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>capture.export_all(db, sc, out)</code></td><td>PNG de toutes les figures d'un scénario et cartes HTML</td></tr>
+<tr><td><code>compare.build(db, ref)</code></td><td>KPI par scénario et écarts en % par rapport à la référence</td></tr>
+<tr><td><code>report.computed</code></td><td>scénarios dont la marge a été calculée</td></tr>
+<tr><td><code>report.formulations_tex</code></td><td>document LaTeX qui réunit les <code>latex()</code> des six modules</td></tr>
+<tr><td><code>report.build_report</code></td><td>figures, XLSX, JSON et LaTeX dans <code>exports/report/</code></td></tr>
+</tbody></table></div>
+</div>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>Je veux ajouter un 7ᵉ module. Que dois-je écrire ?</summary><div>Une classe qui hérite de <code>OptimModule</code> avec <code>load</code>, <code>build</code>, <code>save</code>, <code>kpis</code>, <code>latex</code> ; ses tables de sortie dans <code>OUTPUT_SCHEMA</code> ; son appel dans <code>run_pipeline</code> ; une page de 30 lignes avec <code>module_page</code> ; un test d'invariants. Le cycle de vie, les statuts et l'IIS sont déjà gérés.</div></details>
+<details class="q"><summary>Où est le code qui transforme une erreur de licence en message clair ?</summary><div>Dans <code>OptimModule.run()</code> : il attrape <code>gp.GurobiError</code> et, si le numéro est dans <code>solver.SIZE_LIMIT_ERRORS</code> (10010), il enregistre <code>solver.SIZE_LIMIT_MSG</code>.</div></details>
+</div>
+</section>
+
+<!-- ================= M1 ================= -->
+<section class="ch" id="c-m1" data-k="m1" data-g="Les six modèles" data-t="M1 Huileries">
+<h2>M1 · Quelles huileries ouvrir, à quel niveau</h2>
+<p><span class="tag">PLNE</span> <span class="tag">CFLP multi-niveaux</span> <span class="tag">36 variables sur small</span></p>
+<p class="lead">Problème de localisation avec capacités : chaque zone de production doit être affectée à une seule huilerie ouverte, assez proche, assez grande, dans un budget.</p>
+<h3>Formulation</h3>
+<p><b>Ensembles :</b> zones I, huileries candidates J, niveaux K. <b>Données :</b> pic journalier d_i, coût fixe f_jk et capacité Cap_jk du niveau, distance route dist_ij, distance max D_max, budget B.</p>
+<p><b>Variables :</b> <code>y[j,k]</code> = 1 si l'huilerie j ouvre au niveau k ; <code>x[i,j]</code> = 1 si la zone i est affectée à j.</p>
+<p><b>Objectif :</b> min Σ f_jk·y_jk + Σ c_ij·d_i·x_ij, avec c_ij = coût t·km × dist_ij × nombre de jours (pour que coût fixe et transport soient tous deux en TND par campagne).</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Contrainte</th><th>Sens</th></tr></thead><tbody>
+<tr><td><code>M1.1</code></td><td>chaque zone affectée à exactement une huilerie</td></tr>
+<tr><td><code>M1.2</code></td><td>charge des zones ≤ capacité du niveau ouvert</td></tr>
+<tr><td><code>M1.3</code></td><td>au plus un niveau par huilerie</td></tr>
+<tr><td><code>M1.4</code></td><td>affectation seulement à une huilerie ouverte</td></tr>
+<tr><td><code>M1.5</code></td><td>fraîcheur : pas d'affectation au-delà de D_max</td></tr>
+<tr><td><code>M1.6</code></td><td>budget d'ouverture</td></tr>
+<tr><td><code>M1.7</code></td><td>une zone bio ne va qu'à une huilerie bio</td></tr>
+</tbody></table></div>
+<pre><code>y = m.addVars(JK, vtype=GRB.BINARY, name="y")        # y[j,k]
+x = m.addVars(I, Jl, vtype=GRB.BINARY, name="x")      # x[i,j]
+for j in Jl:
+    # (M1.2) capacité de l'huilerie selon le niveau ouvert
+    m.addConstr(gp.quicksum(d[i] * x[i, j] for i in I)
+                &lt;= gp.quicksum(cap[j, k] * y[j, k] for (jj, k) in JK if jj == j),
+                name=f"M1.2[{j}]")</code></pre>
+<h3>Résultat sur S0</h3>
+<div class="nums"><div><b>3 sur 4</b><span>huileries ouvertes</span></div><div><b>56 t/j</b><span>capacité totale</span></div><div><b>23 200</b><span>TND de coûts fixes</span></div><div><b>22,6 km</b><span>distance moyenne</span></div></div>
+<p>H01 (niveau 3, 27 t/j, bio), H03 (niveau 2, 18 t/j, bio) et H04 (niveau 1, 11 t/j). Ce que M1 transmet : <code>open_mills</code> (capacités) et <code>zone_assignment</code>, qui fixent pour M2 à M4 quelle huilerie reçoit quels vergers.</p>
+<h3>La solution sur la carte</h3>
+<div class="legend" id="lg-m1"></div><div class="duo"><div class="chart" id="ch-m1map"></div><div><div class="chart" id="ch-m1use"></div><p>Charge des zones affectées comparée à la capacité du niveau ouvert. Le taux moyen (76,9 %) est un KPI de M1.</p><p>H02 (Msaken) reste fermée : ouvrir H03 au niveau 2 coûte moins cher et couvre aussi la zone Z02, à 24 km.</p></div></div><figcaption>Positions réelles approchées (latitude, longitude), sans fond de carte. Cercles : zones, taille selon le pic d_i, couleur de l'huilerie affectée. Carrés : huileries. Survole pour les détails.</figcaption>
+<div class="why"><b>Pourquoi des niveaux plutôt qu'une capacité continue ?</b>Une huilerie s'équipe par lignes entières : la capacité est modulaire. Les binaires y_jk rendent le coût fixe exact (11 300 TND pour le niveau 3 de H01) au lieu d'un coût proportionnel irréaliste.</div>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>Pourquoi multiplier le coût de transport par le nombre de jours ?</summary><div>d_i est en tonnes par jour alors que f_jk couvre toute la campagne. Sans ce facteur, on additionnerait des TND/jour et des TND/campagne.</div></details>
+<details class="q"><summary>En S1 (sécheresse), M1 passe les trois huileries au niveau 1. Par quel chemin le choc arrive-t-il à M1 ?</summary><div>S1 multiplie aussi <code>zones.peak_t_day</code> par 0,65. Moins de charge, donc des capacités plus petites suffisent : coût fixe −28 %.</div></details>
+</div>
+</section>
+
+<!-- ================= M2 ================= -->
+<section class="ch" id="c-m2" data-k="m2" data-g="Les six modèles" data-t="M2 Récolte">
+<h2>M2 · Qui récolte quel verger, quel jour</h2>
+<p><span class="tag">PLNE</span> <span class="tag">planification multi-période</span> <span class="tag">480 variables sur small</span></p>
+<p class="lead">Affecter les équipes aux vergers jour par jour, en récoltant dans la fenêtre de maturité, jamais sous la pluie, sans dépasser ce que l'huilerie et les camions peuvent absorber.</p>
+<h3>Formulation</h3>
+<p><b>Variables :</b> <code>z[e,v,t]</code> = 1 si l'équipe e travaille au verger v le jour t ; <code>h[v,t]</code> tonnes récoltées ; <code>g[v]</code> tonnes non récoltées (pénalisées).</p>
+<p><b>Objectif :</b> min Σ coût_e·z + Σ p_vt·h + P_short·Σ g. La pénalité p_vt vaut 0 dans la fenêtre [a_v, b_v] et croît de 15 TND/t par jour d'avance, 25 TND/t par jour de retard.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Contrainte</th><th>Sens</th></tr></thead><tbody>
+<tr><td><code>M2.1</code></td><td>Σ_t h_vt + g_v = Q_v : tout le verger est récolté, ou l'écart est payé</td></tr>
+<tr><td><code>M2.1b</code></td><td>h_vt ≤ Σ_e prod_e·z_evt : on ne récolte que ce que les équipes présentes peuvent cueillir</td></tr>
+<tr><td><code>M2.2</code></td><td>une équipe sur au plus un verger par jour</td></tr>
+<tr><td><code>M2.3</code></td><td>pas de récolte les jours de pluie</td></tr>
+<tr><td><code>M2.4</code></td><td>flux vers une huilerie ≤ (1 + β) × capacité du jour (β = 0,5 : aire de stockage)</td></tr>
+<tr><td><code>M2.4b</code></td><td>sur deux jours consécutifs, pas plus que deux jours de trituration</td></tr>
+<tr><td><code>M2.5</code></td><td>jours travaillés ≤ maximum de l'équipe</td></tr>
+<tr><td><code>M2.6</code></td><td>option : une seule équipe par verger et par jour</td></tr>
+<tr><td><code>M2.7</code></td><td>flux journalier ≤ capacité de la flotte (camions × tournées)</td></tr>
+</tbody></table></div>
+<pre><code># (M2.4) flux journalier ≤ capacité de l'huilerie (M1, pannes) × (1 + β)
+m.addConstr(gp.quicksum(h[v, t] for v in vs) &lt;= (1 + beta) * cap[mm, t],
+            name=f"M2.4[{mm},{t}]")
+# (M2.4b) sur deux jours consécutifs, pas plus que deux jours de trituration
+m.addConstr(gp.quicksum(h[v, tt] for v in Vl for tt in (t, t + 1)
+                        if mv[v] == mm and (v, tt) in h)
+            &lt;= cap[mm, t] + cap[mm, t + 1], name=f"M2.4b[{mm},{t}]")</code></pre>
+<h3>Résultat sur S0</h3>
+<div class="nums"><div><b>213,1 t</b><span>récoltées, rien de perdu</span></div><div><b>100 %</b><span>à maturité optimale</span></div><div><b>23</b><span>jours-équipe</span></div><div><b>15 658</b><span>TND de main-d'œuvre</span></div></div>
+<h3>Le planning des équipes</h3>
+<div class="chart" id="ch-m2gantt"></div><figcaption>Une case = une équipe sur un verger pendant un jour, colorée selon l'huilerie de destination. Le jour 3 est pluvieux : (M2.3) interdit toute récolte. Le jour 10 est libre, car tout est déjà récolté.</figcaption>
+<h3>La pénalité de maturité</h3>
+<div class="chart" id="ch-m2pen"></div><figcaption>Exemple du verger V003 (maturité jours 5 à 8, 24,9 t) : la pénalité p_vt est nulle dans la fenêtre, puis croît de 15 TND/t par jour d'avance et de 25 TND/t par jour de retard. M2 l'a récolté les jours 7 et 8, dans la fenêtre.</figcaption>
+<div class="why"><b>Pourquoi h est une variable et pas Σ prod·z ?</b>Avec h = Σ prod_e·z_evt (lecture littérale de la spécification), une équipe « récolterait » 12 t sur un verger qui n'en a plus que 3. (M2.1b) borne la récolte par la productivité sans l'imposer.</div>
+<div class="why"><b>Pourquoi l'aire de stockage (β) ?</b>C'est ton choix d'« option b ». Sans elle, M2 calait la récolte exactement sur la capacité et les olives n'attendaient jamais : l'arbitrage maturité contre fraîcheur n'existait pas. Avec β = 0,5, M2 peut récolter au bon moment au prix d'une attente à l'huilerie ; (M2.4b) garantit que l'excédent est trituré le lendemain.</div>
+<div class="why"><b>Pourquoi limiter aux jours [a_v − 5, b_v + 5] ?</b>Au-delà, la pénalité rend la récolte non rentable de toute façon ; supprimer ces z_evt réduit fortement la taille du modèle sur medium (30 jours).</div>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>Comment M2 connaît-il la capacité d'une huilerie en panne (S3) ?</summary><div>Il lit <code>in_outages</code>, remplace <code>@largest</code> par la plus grande huilerie ouverte par M1 (<code>resolve_outages</code>), et met cap = 0 les jours de panne.</div></details>
+<details class="q"><summary>Pourquoi (M2.7) est-elle dans M2 alors que les camions sont l'affaire de M3 ?</summary><div>Sans elle, M2 pourrait planifier plus d'olives que la flotte ne peut collecter, et M3 deviendrait infaisable. C'est un couplage anticipé, documenté (écart n° 10).</div></details>
+</div>
+</section>
+
+<!-- ================= M3 ================= -->
+<section class="ch" id="c-m3" data-k="m3" data-g="Les six modèles" data-t="M3 Collecte">
+<h2>M3 · Les tournées des camions</h2>
+<p><span class="tag">PLNE</span> <span class="tag">CVRPTW + MTZ</span> <span class="tag">16 modèles, 52 variables au plus</span></p>
+<p class="lead">Chaque jour, chaque huilerie envoie ses camions chercher les olives récoltées par M2, en respectant la capacité de 20 t, les heures d'ouverture des vergers et la fermeture de l'huilerie.</p>
+<h3>Les distances : <code>core/geo.py</code></h3>
+<p>On construit un graphe routier creux : chaque point (délégation, huilerie, verger) est relié à ses 4 plus proches voisins, avec une longueur = distance à vol d'oiseau (haversine) × 1,3 ; un arbre couvrant minimal garantit que tout est connecté. Les distances entre points sont alors les plus courts chemins (Dijkstra de networkx).</p>
+<div class="dg" role="img" aria-label="Construction des distances : graphe des plus proches voisins, puis plus court chemin de H01 à V001 par Dijkstra."><svg viewBox="0 0 760 240" preserveAspectRatio="xMidYMid meet"><text x="10.0" y="24.0" class="">1. Graphe creux : chaque point relié à ses 4 plus proches voisins</text><line x1="40" y1="160" x2="110" y2="80" class="l"/><line x1="40" y1="160" x2="175" y2="150" class="l"/><line x1="40" y1="160" x2="150" y2="215" class="l"/><line x1="110" y1="80" x2="175" y2="150" class="l"/><line x1="110" y1="80" x2="245" y2="70" class="l"/><line x1="175" y1="150" x2="245" y2="70" class="l"/><line x1="175" y1="150" x2="290" y2="170" class="l"/><line x1="175" y1="150" x2="150" y2="215" class="l"/><line x1="245" y1="70" x2="290" y2="170" class="l"/><line x1="245" y1="70" x2="318" y2="105" class="l"/><line x1="290" y1="170" x2="318" y2="105" class="l"/><line x1="150" y1="215" x2="290" y2="170" class="l"/><rect x="32" y="152" width="16" height="16" rx="3" class="k"/><text x="28.0" y="165.0" class="e">H01</text><circle cx="110" cy="80" r="7" class="nd"/><circle cx="175" cy="150" r="7" class="nd"/><circle cx="245" cy="70" r="7" class="nd"/><circle cx="290" cy="170" r="7" class="nd"/><circle cx="318" cy="105" r="7" class="nd ndg"/><text x="318.0" y="91.0" class="c">V001</text><circle cx="150" cy="215" r="7" class="nd"/><text x="112.0" y="128.0" class="m sm lbl">longueur = haversine × 1,3</text><line x1="378" y1="10" x2="378" y2="232" class="l d"/><text x="396.0" y="24.0" class="">2. Distance = plus court chemin (Dijkstra)</text><line x1="440" y1="160" x2="510" y2="80" class="l faint"/><line x1="440" y1="160" x2="575" y2="150" class="lg"/><line x1="440" y1="160" x2="550" y2="215" class="l faint"/><line x1="510" y1="80" x2="575" y2="150" class="l faint"/><line x1="510" y1="80" x2="645" y2="70" class="l faint"/><line x1="575" y1="150" x2="645" y2="70" class="l faint"/><line x1="575" y1="150" x2="690" y2="170" class="lg"/><line x1="575" y1="150" x2="550" y2="215" class="l faint"/><line x1="645" y1="70" x2="690" y2="170" class="l faint"/><line x1="645" y1="70" x2="718" y2="105" class="l faint"/><line x1="690" y1="170" x2="718" y2="105" class="lg"/><line x1="550" y1="215" x2="690" y2="170" class="l faint"/><rect x="432" y="152" width="16" height="16" rx="3" class="k"/><text x="428.0" y="165.0" class="e">H01</text><circle cx="510" cy="80" r="7" class="nd"/><circle cx="575" cy="150" r="7" class="nd"/><circle cx="645" cy="70" r="7" class="nd"/><circle cx="690" cy="170" r="7" class="nd"/><circle cx="718" cy="105" r="7" class="nd ndg"/><text x="718.0" y="91.0" class="c">V001</text><circle cx="550" cy="215" r="7" class="nd"/><text x="560.0" y="232.0" class="c m sm">+ arbre couvrant minimal : graphe connexe</text></svg></div><figcaption>Schéma de principe (points fictifs). Dans le code : <code>build_road_graph</code> puis <code>dijkstra_matrix</code>, sur les vraies coordonnées des huileries et des vergers.</figcaption>
+<h3>Formulation (un modèle par jour et par huilerie)</h3>
+<p><b>Véhicules :</b> chaque camion peut faire 2 tournées par jour ; le véhicule <code>"K1_2"</code> est la 2ᵉ tournée du camion K1. <b>Variables :</b> <code>x[i,j,v]</code> arc emprunté, <code>s[j,v]</code> heure d'arrivée, <code>u[j,v]</code> charge, <code>used[v]</code>, <code>st[v]</code> départ, <code>rt[v]</code> retour.</p>
+<p><b>Objectif :</b> min coût kilométrique × distance parcourue + coût fixe des camions utilisés.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Contrainte</th><th>Sens</th></tr></thead><tbody>
+<tr><td><code>M3.1</code></td><td>chaque verger visité exactement une fois</td></tr>
+<tr><td><code>M3.2</code></td><td>conservation du flot (on repart d'où on arrive)</td></tr>
+<tr><td><code>M3.3</code></td><td>un véhicule part du dépôt s'il est utilisé</td></tr>
+<tr><td><code>M3.4</code></td><td>MTZ sur la charge : u_j ≥ u_i + q_j − C(1 − x_ij) ; élimine les sous-tours</td></tr>
+<tr><td><code>M3.5</code></td><td>propagation des heures d'arrivée (grand M)</td></tr>
+<tr><td><code>M3.6</code></td><td>fenêtre de temps du verger</td></tr>
+<tr><td><code>M3.7</code></td><td>retour avant la fermeture de l'huilerie</td></tr>
+<tr><td><code>M3.8</code></td><td>symétrie : camions utilisés dans l'ordre</td></tr>
+<tr><td><code>M3.9</code></td><td>les tournées d'un camion s'enchaînent : départ de la 2ᵉ après le retour de la 1ʳᵉ</td></tr>
+</tbody></table></div>
+<pre><code># (M3.4) MTZ sur la charge (élimine les sous-tours)
+m.addConstr(u[j, v] &gt;= u[i, v] + q[j] - C * (1 - x[i, j, v]),
+            name=f"M3.4[{i},{j},{vn}]")
+# (M3.9) tournées d'un même camion enchaînées dans la journée
+m.addConstr(st[f"{k}_{r + 1}"] &gt;= rt[f"{k}_{r}"], name=f"M3.9b[{k},{r}]")</code></pre>
+<h3>Pourquoi MTZ empêche les sous-tours</h3>
+<div class="dg" role="img" aria-label="Contraintes MTZ : sur une tournée valide la charge croît ; un sous-tour sans dépôt mène à une contradiction."><svg viewBox="0 0 760 244" preserveAspectRatio="xMidYMid meet"><text x="10.0" y="24.0" class="">Tournée valide : la charge u croît le long du trajet</text><rect x="42" y="182" width="18" height="18" rx="3" class="k"/><text x="51.0" y="222.0" class="c m">dépôt : u = 0</text><circle cx="150" cy="80" r="9" class="nd"/><circle cx="300" cy="130" r="9" class="nd"/><path d="M60.0,184.0 L142.0,88.0" class="lo" marker-end="url(#mko)"/><path d="M159.0,83.0 L291.0,126.0" class="lo" marker-end="url(#mko)"/><path d="M292.0,138.0 L62.0,190.0" class="lo" marker-end="url(#mko)"/><text x="150.0" y="60.0" class="c">A : q = 7 t → u = 7</text><text x="300.0" y="112.0" class="c">B : q = 5 t → u = 12</text><line x1="382" y1="10" x2="382" y2="240" class="l d"/><text x="400.0" y="24.0" class="rt">Sous-tour sans dépôt : interdit</text><rect x="420" y="182" width="18" height="18" rx="3" class="k"/><text x="429.0" y="222.0" class="c m">dépôt</text><circle cx="540" cy="100" r="9" class="nd"/><circle cx="690" cy="120" r="9" class="nd"/><path d="M549,94 Q615,50 682,112" class="r" marker-end="url(#mkr)"/><path d="M681,127 Q615,170 549,106" class="r" marker-end="url(#mkr)"/><text x="540.0" y="84.0" class="c">C</text><text x="706.0" y="124.0" class="">E</text><text x="615.0" y="60.0" class="c rt lbl">u_E ≥ u_C + q_E</text><text x="615.0" y="168.0" class="c rt lbl">u_C ≥ u_E + q_C</text><text x="580.0" y="200.0" class="c rt">donc u_C ≥ u_C + q_C + q_E :</text><text x="580.0" y="218.0" class="c rt">impossible, car q &gt; 0</text></svg></div><figcaption>(M3.4) ne s'applique pas aux arcs qui reviennent au dépôt : c'est ce qui permet de fermer une tournée valide, et seulement celles qui passent par le dépôt.</figcaption>
+<p><b>Nœuds :</b> un verger qui a récolté plus de 20 t est scindé en plusieurs nœuds ; au-delà de 25 nœuds, les voisins sont regroupés (jamais déclenché sur small).</p>
+<p><b>Sortie :</b> <code>routes</code> (chaque arc) et <code>arrivals</code> : tonnes arrivées par huilerie, produit et demi-journée, avec la part « tardive ». C'est l'entrée de M4.</p>
+<h3>Résultat sur S0</h3>
+<div class="nums"><div><b>1 071 km</b><span>parcourus</span></div><div><b>19</b><span>tournées</span></div><div><b>56 %</b><span>remplissage moyen</span></div><div><b>0,96 t</b><span>de CO₂</span></div></div>
+<h3>Les distances jour par jour</h3>
+<div class="chart" id="ch-m3km"></div><figcaption>Kilomètres parcourus chaque jour, par huilerie. H01 collecte loin (zones Z01 et Z03, à 58 et 43 km) : c'est elle qui fait la majorité des kilomètres. Rien le jour 3 (pluie).</figcaption>
+<h3>Une journée de camion : H01, jour 7</h3>
+<div class="dg" role="img" aria-label="Journée du camion K1 de H01 le jour 7 : première tournée vers V001, retour à 9 h 49, deuxième tournée vers V003 à 15 h."><svg viewBox="0 0 760 194" preserveAspectRatio="xMidYMid meet"><text x="8.0" y="72.0" class="">1ʳᵉ tournée</text><text x="8.0" y="132.0" class="">2ᵉ tournée</text><rect x="191.4" y="48" width="411.4" height="36" rx="5" class="win"/><rect x="145.7" y="108" width="365.7" height="36" rx="5" class="win"/><text x="596.9" y="80.0" class="e m sm">fenêtre V001 : 8 h–17 h</text><text x="505.4" y="140.0" class="e m sm">fenêtre V003 : 7 h–15 h</text><rect x="100.0" y="58" width="174.6" height="10" rx="3" class="kbar"/><rect x="274.6" y="118" width="465.4" height="10" rx="3" class="kbar"/><circle cx="191.4" cy="63" r="6" class="dotg"/><text x="200.4" y="56.0" class="sm">V001 à 8 h 00</text><circle cx="511.4" cy="123" r="6" class="dotg"/><text x="520.4" y="142.0" class="sm">V003 à 15 h 00</text><text x="280.6" y="76.0" class="sm m">retour 9 h 49</text><text x="738.0" y="112.0" class="e sm m">retour au plus tard 20 h</text><line x1="274.6" y1="30" x2="274.6" y2="150" class="lg d"/><text x="280.6" y="30.0" class="gt sm">(M3.9) la 2ᵉ tournée part après le retour de la 1ʳᵉ</text><line x1="100.0" y1="166" x2="740.0" y2="166" class="l"/><line x1="100.0" y1="166" x2="100.0" y2="171" class="l"/><text x="100.0" y="186.0" class="c m sm">6 h</text><line x1="191.4" y1="166" x2="191.4" y2="171" class="l"/><text x="191.4" y="186.0" class="c m sm">8 h</text><line x1="282.9" y1="166" x2="282.9" y2="171" class="l"/><text x="282.9" y="186.0" class="c m sm">10 h</text><line x1="374.3" y1="166" x2="374.3" y2="171" class="l"/><text x="374.3" y="186.0" class="c m sm">12 h</text><line x1="465.7" y1="166" x2="465.7" y2="171" class="l"/><text x="465.7" y="186.0" class="c m sm">14 h</text><line x1="557.1" y1="166" x2="557.1" y2="171" class="l"/><text x="557.1" y="186.0" class="c m sm">16 h</text><line x1="648.6" y1="166" x2="648.6" y2="171" class="l"/><text x="648.6" y="186.0" class="c m sm">18 h</text><line x1="740.0" y1="166" x2="740.0" y2="171" class="l"/><text x="740.0" y="186.0" class="c m sm">20 h</text></svg></div><figcaption>Le camion K1 de H01 fait deux tournées. Les heures d'arrivée ne sont que contraintes, pas minimisées : Gurobi renvoie une heure admissible dans la fenêtre (ici 15 h 00, la fermeture de V003), et le retour « au plus tard 20 h ».</figcaption>
+<div class="why"><b>Pourquoi MTZ et pas les coupes de sous-tours (DFJ) ?</b>MTZ ajoute un nombre polynomial de contraintes, se pose une fois sans callback, et suffit pour 25 nœuds au plus. Les coupes DFJ sont plus serrées mais demandent des contraintes paresseuses : plus de code pour aucun gain à cette taille.</div>
+<div class="why"><b>Pourquoi découper par (jour, huilerie) ?</b>Les tournées d'un jour et d'une huilerie sont indépendantes des autres. Un seul gros VRP dépasserait la licence et serait bien plus lent ; le découpage donne la même solution.</div>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>Pourquoi les identifiants de véhicule sont-ils des textes <code>"K1_2"</code> ?</summary><div>Gurobi n'accepte pas bien un tuple comme élément d'indice dans <code>addVars</code> ; le texte évite l'erreur et reste lisible dans les noms de contraintes.</div></details>
+<details class="q"><summary>Que garantit (M3.8) ?</summary><div>Rien sur la solution : elle supprime des solutions symétriques (K2 utilisé avant K1) pour que le branch-and-bound n'explore pas des copies de la même solution.</div></details>
+</div>
+</section>
+
+<!-- ================= M4 ================= -->
+<section class="ch" id="c-m4" data-k="m4" data-g="Les six modèles" data-t="M4 Trituration">
+<h2>M4 · Triturer vite, sans saturer les bassins</h2>
+<p><span class="tag">PLM</span> <span class="tag">lot-sizing avec vieillissement</span> <span class="tag">1 183 variables au plus</span></p>
+<p class="lead">Chaque huilerie décide, par ligne et par demi-journée, quel produit triturer et quelles olives prendre parmi celles qui attendent, en surveillant leur âge et le niveau des bassins de margines.</p>
+<h3>L'âge des olives</h3>
+<p>Le temps est découpé en demi-journées. Une olive en attente a un âge a' ∈ {0, 1, 2, 3} demi-journées ; à 4 (48 h) elle est perdue. Le stock <code>I[p,t,a]</code> vieillit d'un cran à chaque demi-journée :</p>
+<pre><code># (M4.1) bilan à l'âge 0 : arrivées − trituré = stock
+m.addConstr(I[p, t, 0] == arr[p, t] - qs(p, t, 0), name=f"M4.1[{p},{t}]")
+# (M4.2) vieillissement d'une demi-journée
+m.addConstr(I[p, t, a] == I[p, t - 1, a - 1] - qs(p, t, a), name=f"M4.2[{p},{t},{a}]")
+# (M4.5) rien n'atteint 48 h : le reliquat d'âge max est écarté (pénalisé)
+m.addConstr(I[p, t, Amax - 1] == lost[p, t], name=f"M4.5[{p},{t}]")</code></pre>
+<div class="dg" role="img" aria-label="Vieillissement des olives dans M4 : quatre classes d&#x27;âge en demi-journées, trituration par les lignes, olives écartées à 48 h."><svg viewBox="0 0 760 244" preserveAspectRatio="xMidYMid meet"><text x="380.0" y="30.0" class="c m">(M4.1)–(M4.2) : ce qui n&#x27;est pas trituré vieillit d&#x27;une demi-journée</text><rect x="6" y="50" width="116" height="66" rx="8" class="b"/><text x="64.0" y="70.5" class="c ">arrivées</text><text x="64.0" y="87.5" class="c m mono">arr[p,t]</text><text x="64.0" y="104.5" class="c m">(table arrivals)</text><rect x="142" y="50" width="104" height="66" rx="8" class="b"/><text x="194.0" y="70.5" class="c ">âge 0 · 0 h</text><text x="194.0" y="87.5" class="c m">défaut 0</text><text x="194.0" y="104.5" class="c m">+0 TND/t</text><path d="M194.0,117.0 L194.0,148.0" class="lo" marker-end="url(#mko)"/><rect x="262" y="50" width="104" height="66" rx="8" class="b"/><text x="314.0" y="70.5" class="c ">âge 1 · 12 h</text><text x="314.0" y="87.5" class="c m">défaut 0</text><text x="314.0" y="104.5" class="c m">+10 TND/t</text><path d="M314.0,117.0 L314.0,148.0" class="lo" marker-end="url(#mko)"/><rect x="382" y="50" width="104" height="66" rx="8" class="g"/><text x="434.0" y="70.5" class="c ">âge 2 · 24 h</text><text x="434.0" y="87.5" class="c m">défaut 1</text><text x="434.0" y="104.5" class="c m">+25 TND/t</text><path d="M434.0,117.0 L434.0,148.0" class="lo" marker-end="url(#mko)"/><rect x="502" y="50" width="104" height="66" rx="8" class="g"/><text x="554.0" y="70.5" class="c ">âge 3 · 36 h</text><text x="554.0" y="87.5" class="c m">défaut 2</text><text x="554.0" y="104.5" class="c m">+50 TND/t</text><path d="M554.0,117.0 L554.0,148.0" class="lo" marker-end="url(#mko)"/><path d="M123.0,83.0 L140.0,83.0" class="lo" marker-end="url(#mko)"/><path d="M247.0,83.0 L260.0,83.0" class="l" marker-end="url(#mk)"/><path d="M367.0,83.0 L380.0,83.0" class="l" marker-end="url(#mk)"/><path d="M487.0,83.0 L500.0,83.0" class="l" marker-end="url(#mk)"/><path d="M607.0,83.0 L624.0,83.0" class="r" marker-end="url(#mkr)"/><rect x="626" y="50" width="128" height="66" rx="8" class="rb"/><text x="690.0" y="70.5" class="c ">48 h : écartée</text><text x="690.0" y="87.5" class="c m mono">lost (M4.5)</text><text x="690.0" y="104.5" class="c m">2 000 TND/t</text><rect x="142" y="150" width="464" height="46" rx="8" class="b"/><text x="374.0" y="169.0" class="c ">lignes L1 et L2 : trituration ≤ capacité (M4.3)</text><text x="374.0" y="186.0" class="c m">un seul produit par ligne et par demi-journée (M4.4)</text><path d="M607.0,173.0 L648.0,173.0" class="l" marker-end="url(#mk)"/><rect x="650" y="150" width="104" height="46" rx="8" class="bm"/><text x="702.0" y="169.0" class="c ">bassins</text><text x="702.0" y="186.0" class="c m">α m³/t (M4.6)</text><path d="M374.0,197.0 L374.0,214.0" class="lo" marker-end="url(#mko)"/><text x="374.0" y="234.0" class="c">lot d&#x27;huile : défaut, acidité, peroxydes, polyphénols calculés selon l&#x27;âge</text></svg></div><figcaption>Chaque demi-journée, une tonne d'olives est soit triturée (elle devient un lot), soit vieillit d'une classe. Les classes 2 et 3 (en or) donnent un défaut sensoriel : l'huile ne peut plus être EVOO.</figcaption>
+<div class="scroll"><table class="stack"><thead><tr><th>Contrainte</th><th>Sens</th></tr></thead><tbody>
+<tr><td><code>M4.1 / M4.2</code></td><td>bilan des stocks par âge</td></tr>
+<tr><td><code>M4.3</code></td><td>trituration d'une ligne ≤ sa capacité, et seulement si elle est lancée sur ce produit (w = 1)</td></tr>
+<tr><td><code>M4.4</code></td><td>un seul produit par ligne et par demi-journée</td></tr>
+<tr><td><code>M4.5</code></td><td>règle des 48 h ; le reste est « écarté » à 2 000 TND/t</td></tr>
+<tr><td><code>M4.6</code></td><td>bassins : S_t = S_t−1 + α·trituré − évaporation</td></tr>
+<tr><td><code>M4.7</code></td><td>S_t ≤ S_max</td></tr>
+<tr><td><code>M4.8</code></td><td>plus aucune olive en stock en fin d'horizon</td></tr>
+<tr><td><code>M4.9</code></td><td>coût de lancement quand une ligne change de produit</td></tr>
+</tbody></table></div>
+<h3>La qualité de chaque lot</h3>
+<p>Après résolution, <code>save()</code> fabrique un lot d'huile par (ligne, produit, demi-journée, âge) et calcule sa qualité à partir de l'âge :</p>
+<pre><code>"acidity":     acid_base + 0,2·âge(jours) + 0,3·part_tardive
+"peroxide":    perox_base + 2·âge
+"polyphenols": poly_base − 20·âge − 50·part_tardive
+"defect":      2 × max(0, âge − 0,5 jour)    # olives « chômées » au-delà de 12 h</code></pre>
+<h3>Résultat sur S0</h3>
+<div class="nums"><div><b>43,5 t</b><span>d'huile</span></div><div><b>56</b><span>lots</span></div><div><b>6,2 h</b><span>d'attente moyenne</span></div><div><b>88 %</b><span>remplissage max des bassins</span></div></div>
+<h3>Les bassins de margines</h3>
+<div class="chart" id="ch-m4pond"></div><figcaption>Niveau des bassins par demi-journée (S0). H01 monte jusqu'à 83 m³ sur 94 : c'est le remplissage maximal de 88 % affiché par le KPI. L'évaporation est une variable bornée par 2 m³ par demi-journée : le modèle ne l'utilise que si elle sert, d'où les paliers.</figcaption>
+<h3>Âge des olives et huile produite</h3>
+<div class="chart" id="ch-m4age"></div><figcaption>Huile produite selon l'attente des olives avant trituration (S0). Les 3,5 t triturées après 24 h ont un défaut de 1 : ce sont exactement les 3,5 t que M5 classe en VO.</figcaption>
+<div class="why"><b>Pourquoi des demi-journées ?</b>Des classes d'âge en jours seraient trop grossières : une olive arrivée le matin et triturée le soir aurait le même âge qu'une olive arrivée la veille. Avec a' en demi-journées, la règle des 48 h est appliquée exactement.</div>
+<div class="why"><b>Pourquoi écarter plutôt qu'interdire ?</b>Avec « stock à 48 h = 0 » strict, S6 (bassins réduits de 40 %) devenait infaisable. Écarter les olives à 2 000 TND/t garde un modèle faisable et transforme le choc en KPI : 22,6 t écartées en S6.</div>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>Pourquoi un modèle par huilerie ?</summary><div>Dans M4, les huileries ne partagent rien : leurs arrivées sont fixées par M3. Résoudre séparément donne la même solution qu'un modèle global, en restant sous 2 000 variables.</div></details>
+<details class="q"><summary>Pourquoi l'évaporation est-elle une variable bornée et pas une constante ?</summary><div>Avec une évaporation fixe, S_t deviendrait négatif les jours sans production. On ne peut pas évaporer plus que ce qu'il y a.</div></details>
+</div>
+</section>
+
+<!-- ================= M5 ================= -->
+<section class="ch" id="c-m5" data-k="m5" data-g="Les six modèles" data-t="M5 Assemblage">
+<h2>M5 · Classer les lots en grades, et ce que vaut la qualité</h2>
+<p><span class="tag">PL</span> <span class="tag">problème de mélange</span> <span class="tag">228 variables</span></p>
+<p class="lead">Répartir l'huile des lots entre les grades (EVOO, VO, EVOO bio, lampante) pour maximiser la valeur, en respectant les seuils de qualité en moyenne pondérée.</p>
+<h3>Formulation</h3>
+<p><b>Variables :</b> <code>y[l,g]</code> tonnes du lot l mises dans le grade g ; <code>e[g]</code> demande minimale non servie.</p>
+<p><b>Objectif :</b> max Σ prix_g·Σ_l y_lg − 50·Σ y − 20 000·Σ e. Les prix viennent de <code>grade_prices</code> : prix initiaux à l'itération 0, puis prix réalisés par M6.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Contrainte</th><th>Sens</th></tr></thead><tbody>
+<tr><td><code>M5.1</code></td><td>on n'utilise pas plus que le volume du lot</td></tr>
+<tr><td><code>M5.2</code></td><td>acidité moyenne du grade ≤ seuil</td></tr>
+<tr><td><code>M5.3</code></td><td>peroxydes ≤ seuil</td></tr>
+<tr><td><code>M5.4</code></td><td>polyphénols ≥ minimum</td></tr>
+<tr><td><code>M5.5</code></td><td>le grade bio ne reçoit que des lots bio</td></tr>
+<tr><td><code>M5.6</code></td><td>demande contractuelle minimale</td></tr>
+<tr><td><code>M5.7</code></td><td>défaut sensoriel moyen ≤ seuil (0 pour l'EVOO)</td></tr>
+</tbody></table></div>
+<p><b>La linéarisation :</b> « moyenne pondérée ≤ seuil » s'écrit Σ a_l·y_lg / Σ y_lg ≤ amax, non linéaire. En multipliant par Σ y_lg (positif), on obtient Σ (a_l − amax)·y_lg ≤ 0, linéaire :</p>
+<pre><code># (M5.2) acidité moyenne ≤ amax_g (linéarisée)
+self.qc["acidity", gg] = m.addConstr(
+    gp.quicksum((acid[l] - g.at[gg, "acid_max"]) * y[l, gg] for l in lots) &lt;= 0,
+    name=f"M5.2[{gg}]")</code></pre>
+<h3>Les valeurs duales</h3>
+<p>Parce que M5 est un PL continu, Gurobi donne pour chaque contrainte de qualité un dual π (<code>cons.Pi</code>), enregistré dans <code>blend_duals</code>. π dit combien la marge gagnerait si on relâchait d'une unité la contrainte de ce grade.</p>
+<div class="nums"><div><b>92,0 %</b><span>d'EVOO (bio compris)</span></div><div><b>3,5 t</b><span>déclassées en VO</span></div><div><b>π = 4 084</b><span>TND : dual de (M5.7) pour l'EVOO</span></div><div><b>π = 0</b><span>pour l'acidité : jamais saturée</span></div></div>
+<h3>Ce que M5 fait des lots</h3>
+<div class="dg" role="img" aria-label="Flux des lots vers les grades sur S0 : 40 t de lots frais vont en EVOO et EVOO bio, 3,5 t de lots de 24 heures vont en VO."><svg viewBox="0 0 760 265" preserveAspectRatio="xMidYMid meet"><path d="M162,16.0 C380,16.0 380,16.0 598,16.0 L598,151.4 C380,151.4 380,151.4 162,151.4 Z" class="f1 rib"/><path d="M162,151.4 C380,151.4 380,163.4 598,163.4 L598,204.0 C380,204.0 380,192.1 162,192.1 Z" class="f2 rib"/><path d="M162,208.1 C380,208.1 380,216.0 598,216.0 L598,231.4 C380,231.4 380,223.4 162,223.4 Z" class="f3 rib"/><rect x="150" y="16" width="12" height="176.1" class="nk"/><rect x="150" y="208.1" width="12" height="15.4" class="nk"/><rect x="598" y="16.0" width="12" height="135.4" class="f1"/><rect x="598" y="163.4" width="12" height="40.7" class="f2"/><rect x="598" y="216.0" width="12" height="15.4" class="f3"/><text x="142.0" y="100.0" class="e">lots de défaut 0</text><text x="142.0" y="117.0" class="e m">(≤ 12 h) : 40,0 t</text><text x="142.0" y="221.4" class="e">défaut 1 (24 h) : 3,5 t</text><text x="618.0" y="88.7" class="">EVOO : 30,8 t</text><text x="618.0" y="188.7" class="">EVOO bio : 9,2 t</text><text x="618.0" y="229.4" class="">VO : 3,5 t</text><text x="380.0" y="255.4" class="c">(M5.7) défaut moyen ≤ 0 en EVOO : les lots de 24 h ne peuvent aller qu&#x27;en VO</text></svg></div><figcaption>Largeur des bandes proportionnelle aux tonnes (S0, itération 1). Le défaut, et non l'acidité, décide du grade.</figcaption>
+<h3>Les duals de (M5.7), lus comme des prix</h3>
+<div class="chart" id="ch-m5dual"></div><figcaption>Duals de (M5.7) à l'itération finale de S0. Toutes les autres contraintes de qualité ont un dual nul : elles ne sont pas saturées.</figcaption>
+<div class="scroll"><table><thead><tr><th>Grade</th><th class="n">Prix réalisé</th><th class="n">Prix du VO</th><th class="n">Écart</th><th class="n">Dual π de (M5.7)</th></tr></thead><tbody>
+<tr><td>EVOO</td><td class="n">14 410</td><td class="n">10 326</td><td class="n">4 084</td><td class="n">4 084</td></tr>
+<tr><td>EVOO bio</td><td class="n">18 275</td><td class="n">10 326</td><td class="n">7 949</td><td class="n">7 949</td></tr>
+</tbody></table></div>
+<p><b>Lecture :</b> le dual égale exactement l'écart de prix avec le VO. Relâcher le seuil d'une unité de défaut permettrait de faire passer une tonne de lot de défaut 1 du VO vers l'EVOO, ce qui rapporte l'écart de prix. C'est la preuve que le PL est cohérent, et une phrase forte pour le jury.</p>
+<div class="why"><b>Pourquoi un PL et pas un PLNE ?</b>Pour avoir les duals : un PLNE n'en a pas. Le code vérifie <code>IsMIP == 0</code> et refuse de continuer sinon.</div>
+<div class="why"><b>Pourquoi le défaut sensoriel (M5.7) ?</b>Sur small, l'acidité reste sous 0,8 % tant que l'olive est triturée en moins de 48 h : (M5.2) n'était jamais active et la qualité ne transmettait aucun choc. Or la norme COI exige une médiane des défauts nulle pour l'EVOO, et une olive qui attend plus de 12 h en tas fermente. Avec M5.7, la pluie (S2) et la panne (S3) font baisser la part d'EVOO : 84,9 % et 86,2 % au lieu de 92,0 %.</div>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>Comment expliquer au jury π = 4 084 TND sur (M5.7) pour l'EVOO ?</summary><div>Si on tolérait une unité de défaut × tonne de plus dans l'EVOO, la marge augmenterait de 4 084 TND : c'est à peu près ce que rapporte une tonne d'EVOO de plus qu'une tonne de VO. Autrement dit, chaque olive qui attend trop coûte cet écart de prix.</div></details>
+<details class="q"><summary>Pourquoi le dual d'acidité est-il nul ?</summary><div>La contrainte n'est pas saturée : relâcher le seuil ne rapporterait rien. C'est un résultat d'analyse, pas un bug.</div></details>
+</div>
+</section>
+
+<!-- ================= M6 ================= -->
+<section class="ch" id="c-m6" data-k="m6" data-g="Les six modèles" data-t="M6 Export">
+<h2>M6 · Stocker, vendre, remplir des conteneurs</h2>
+<p><span class="tag">PLM</span> <span class="tag">conteneurs entiers</span> <span class="tag">1 464 variables</span></p>
+<p class="lead">Répartir l'huile de chaque grade entre 7 marchés et 12 mois (novembre à octobre), en conteneurs entiers de 20 t par port, sous la capacité des cuves et le contingent UE.</p>
+<h3>Formulation</h3>
+<p><b>Variables :</b> <code>v[g,k,t]</code> ventes, <code>f[g,p,k,t]</code> flux par port, <code>n[p,k,t]</code> nombre de conteneurs (entier), <code>b[p,k,t]</code> expédition (binaire), <code>I[g,t]</code> stock.</p>
+<p><b>Objectif :</b> max chiffre d'affaires − stockage − conteneurs − frais fixes d'expédition.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Contrainte</th><th>Sens</th></tr></thead><tbody>
+<tr><td><code>M6.1</code></td><td>bilan de stock mensuel (la production de M5 arrive au mois de trituration)</td></tr>
+<tr><td><code>M6.2a</code></td><td>les ventes export passent par un port</td></tr>
+<tr><td><code>M6.2</code></td><td>flux ≤ 20 t × nombre de conteneurs</td></tr>
+<tr><td><code>M6.3</code></td><td>des conteneurs seulement si l'expédition est planifiée</td></tr>
+<tr><td><code>M6.4</code></td><td>capacité des cuves</td></tr>
+<tr><td><code>M6.5</code></td><td>contingent UE à droit réduit</td></tr>
+<tr><td><code>M6.6</code></td><td>demande maximale de chaque marché</td></tr>
+</tbody></table></div>
+<pre><code># (M6.2) conteneurs entiers de capacité U
+m.addConstr(f.sum("*", p, k, t) &lt;= U * n[p, k, t], name=f"M6.2[{p},{k},{t}]")
+# (M6.3) conteneurs seulement si l'expédition est planifiée
+m.addConstr(n[p, k, t] &lt;= Nmax * b[p, k, t], name=f"M6.3[{p},{k},{t}]")</code></pre>
+<h3>Le négociant, indexé sur l'export</h3>
+<p>Le marché NEG (négociant en vrac) absorbe ce que les cuves ne peuvent pas garder. Son prix n'est pas fixe : p_NEG = 0,65 × moyenne des prix d'export du même grade et du même mois (<code>indexed_prices</code>). Un choc sur les prix d'export se répercute donc sur lui.</p>
+<h3>Résultat sur S0</h3>
+<div class="nums"><div><b>648 495</b><span>TND de chiffre d'affaires</span></div><div><b>95,6 %</b><span>exporté</span></div><div><b>9</b><span>conteneurs</span></div><div><b>14 903</b><span>TND/t de prix moyen</span></div></div>
+<h3>Ventes mois par mois</h3>
+<div class="chart" id="ch-m6sales"></div><figcaption>Tonnes vendues par mois et par marché (S0, itération finale). Le mois 1 est novembre, celui de la récolte.</figcaption>
+<div class="chart" id="ch-m6stock"></div><figcaption>Stock d'huile (EVOO et EVOO bio) en fin de mois. En novembre, il touche la capacité des cuves (25,6 t) : (M6.4) est saturée, ce qui oblige à vendre 17,9 t tout de suite.</figcaption>
+<h3>Ports et conteneurs</h3>
+<div class="dg" role="img" aria-label="Ventes de S0 : 41,6 t exportées par Radès en 9 conteneurs vers les États-Unis, l&#x27;Italie et l&#x27;Espagne, 1,9 t vendues localement."><svg viewBox="0 0 760 204" preserveAspectRatio="xMidYMid meet"><rect x="10" y="50" width="170" height="60" rx="8" class="b"/><text x="95.0" y="76.0" class="c ">huile à vendre</text><text x="95.0" y="93.0" class="c m">43,5 t, 3 grades</text><path d="M181.0,80.0 L258.0,80.0" class="lo" marker-end="url(#mko)"/><text x="220.0" y="72.0" class="c m sm">41,6 t</text><rect x="260" y="50" width="170" height="60" rx="8" class="k"/><text x="345.0" y="76.0" class="c w">Radès (RDS)</text><text x="345.0" y="93.0" class="c w">9 conteneurs de 20 t</text><rect x="530" y="10" width="222" height="40" rx="8" class="bm"/><text x="641.0" y="34.5" class="c ">États-Unis : 23,3 t · 5 conteneurs</text><path d="M431.0,80.0 L528.0,30.0" class="lo" marker-end="url(#mko)"/><rect x="530" y="62" width="222" height="40" rx="8" class="bm"/><text x="641.0" y="86.5" class="c ">Italie : 15,6 t · 3 conteneurs</text><path d="M431.0,80.0 L528.0,82.0" class="lo" marker-end="url(#mko)"/><rect x="530" y="114" width="222" height="40" rx="8" class="bm"/><text x="641.0" y="138.5" class="c ">Espagne : 2,7 t · 1 conteneur</text><path d="M431.0,80.0 L528.0,134.0" class="lo" marker-end="url(#mko)"/><path d="M95.0,111.0 L95.0,150.0" class="l" marker-end="url(#mk)"/><rect x="10" y="152" width="170" height="44" rx="8" class="bm"/><text x="95.0" y="170.0" class="c ">marché local : 1,9 t</text><text x="95.0" y="187.0" class="c m">sans port ni conteneur</text><text x="530.0" y="184.0" class="m sm">conteneur le moins cher partout</text></svg></div><figcaption>Tous les envois partent de Radès (RDS), dont le coût par conteneur est le plus bas vers chaque marché (par exemple 3 220 TND vers l'Italie, contre 3 500 depuis Sfax).</figcaption>
+<div class="why"><b>Pourquoi n entier et b binaire ?</b>On paie un conteneur entier même à moitié plein, et une expédition a des frais fixes. Avec n continu, le modèle enverrait 3 t à 3/20 du prix d'un conteneur : faux.</div>
+<div class="why"><b>Pourquoi indexer le négociant ?</b>Avec un prix fixe, S5 (export −25 %) faisait passer toute l'huile au négociant : plus aucun export. Un négociant revend lui-même à l'export, donc son prix suit. Après correction, S5 exporte encore 12,1 t (27,7 % des ventes, contre 95,6 % en S0), vend 30,1 t sur le marché local et seulement 1,3 t au négociant ; la marge baisse de 21,7 %.</div>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>Que renvoie M6 à M5 ?</summary><div>Le prix moyen réellement obtenu pour chaque grade, Σ p·v / Σ v, écrit dans <code>grade_prices</code> à l'itération suivante. Si un grade n'est pas vendu, il garde son prix précédent.</div></details>
+<details class="q"><summary>Pourquoi le flux est-il détaillé par port ?</summary><div>Le coût d'un conteneur et les frais fixes dépendent du couple (port, marché) : Radès est moins cher que Sousse vers les mêmes destinations.</div></details>
+</div>
+</section>
+
+<!-- ================= BOUCLE ================= -->
+<section class="ch" id="c-boucle" data-k="boucle" data-g="Le fonctionnement" data-t="Orchestration et boucle">
+<h2>L'orchestrateur et la boucle des prix</h2>
+<p class="lead"><code>core/orchestrator.py</code> ne fait que lancer les modules dans l'ordre. Toute l'information passe par la base.</p>
+<ol class="steps">
+<li><code>prepare_scenario</code> : charge les données, applique les deltas, écrit les tables <code>in_*</code>, remet les prix à l'itération 0, efface les anciens résultats du scénario.</li>
+<li>M1, M2, M3, M4 dans l'ordre ; au premier échec, arrêt avec le nom du module et le message.</li>
+<li>Boucle : M5 classe les lots avec les prix de l'itération k, M6 vend et écrit les prix réalisés à k + 1.</li>
+<li>Si la variation maximale des prix est sous 2 %, ou après 3 itérations, on s'arrête.</li>
+<li><code>kpi.compute_global</code> calcule et enregistre les KPI globaux.</li>
+</ol>
+<div class="dg" role="img" aria-label="Orchestration : prepare_scenario, M1 à M4, puis boucle M5 et M6 jusqu&#x27;à un écart de prix inférieur à 2 % ou 3 itérations, puis KPI globaux."><svg viewBox="0 0 760 314" preserveAspectRatio="xMidYMid meet"><rect x="10" y="16" width="150" height="40" rx="8" class="b"/><text x="85.0" y="40.5" class="c mono">prepare_scenario</text><rect x="180" y="16" width="90" height="40" rx="8" class="b"/><text x="225.0" y="40.5" class="c h">M1</text><rect x="290" y="16" width="90" height="40" rx="8" class="b"/><text x="335.0" y="40.5" class="c h">M2</text><rect x="400" y="16" width="90" height="40" rx="8" class="b"/><text x="445.0" y="40.5" class="c h">M3</text><rect x="510" y="16" width="90" height="40" rx="8" class="b"/><text x="555.0" y="40.5" class="c h">M4</text><path d="M161.0,36.0 L178.0,36.0" class="lo" marker-end="url(#mko)"/><path d="M271.0,36.0 L288.0,36.0" class="lo" marker-end="url(#mko)"/><path d="M381.0,36.0 L398.0,36.0" class="lo" marker-end="url(#mko)"/><path d="M491.0,36.0 L508.0,36.0" class="lo" marker-end="url(#mko)"/><text x="612.0" y="32.0" class="rt sm">au 1ᵉʳ échec :</text><text x="612.0" y="48.0" class="rt sm">arrêt et message</text><path d="M555.0,57.0 L555.0,92.0 L140.0,92.0 L140.0,128.0" class="lo" marker-end="url(#mko)"/><text x="350.0" y="86.0" class="c m lbl">itération k = 0 : prix initiaux</text><rect x="60" y="130" width="160" height="50" rx="8" class="b"/><text x="140.0" y="151.0" class="c ">M5 · classer</text><text x="140.0" y="168.0" class="c m">prix de l&#x27;itération k</text><rect x="290" y="130" width="160" height="50" rx="8" class="b"/><text x="370.0" y="151.0" class="c ">M6 · vendre</text><text x="370.0" y="168.0" class="c m">écrit les prix à k + 1</text><path d="M221.0,155.0 L288.0,155.0" class="lo" marker-end="url(#mko)"/><path d="M600,117 L692,155 L600,193 L508,155 Z" class="g"/><text x="600.0" y="151.0" class="c">écart de prix &lt; 2 %</text><text x="600.0" y="168.0" class="c">ou k + 1 = 3 ?</text><path d="M451.0,155.0 L506.0,155.0" class="lo" marker-end="url(#mko)"/><path d="M600.0,193.0 L600.0,228.0 L140.0,228.0 L140.0,182.0" class="lg" marker-end="url(#mkg)"/><text x="370.0" y="246.0" class="c gt">non : k ← k + 1, M5 relit les prix réalisés</text><path d="M692.0,155.0 L735.0,155.0 L735.0,260.0" class="lo" marker-end="url(#mko)"/><text x="712.0" y="147.0" class="c">oui</text><rect x="440" y="262" width="310" height="44" rx="8" class="k"/><text x="595.0" y="280.0" class="c w">compute_global() : KPI globaux</text><text x="595.0" y="297.0" class="c w">marge, part d&#x27;EVOO, logistique, CO₂</text></svg></div><figcaption>Au premier module en échec, l'orchestrateur s'arrête et renvoie le nom du module et le message. Le garde-fou de 3 itérations évite une boucle infinie si les prix oscillent.</figcaption>
+<h3>La boucle sur S0</h3>
+<div class="scroll"><table><thead><tr><th>Itération</th><th class="n">EVOO</th><th class="n">EVOO bio</th><th class="n">VO</th><th class="n">Variation max</th></tr></thead><tbody>
+<tr><td>0 (prix initiaux)</td><td class="n">13 000</td><td class="n">16 000</td><td class="n">9 500</td><td class="n">14,2 %</td></tr>
+<tr><td>1 (prix réalisés)</td><td class="n">14 410</td><td class="n">18 275</td><td class="n">10 326</td><td class="n">0,0 %</td></tr>
+</tbody></table></div>
+<p>Convergence en 2 itérations : avec les prix réalisés, M5 et M6 prennent les mêmes décisions, donc les prix ne bougent plus.</p>
+<h3>La marge totale</h3>
+<pre><code>marge totale = marge commerciale M6        565 821
+             − coûts fixes M1               23 200
+             − équipes M2                   15 658
+             − collecte M3                   3 685
+             − trituration M4               11 192
+             − assemblage M5                 2 176
+             = 509 910 TND</code></pre>
+<div class="chart" id="ch-wf"></div><figcaption>Du chiffre d'affaires à la marge totale (S0, TND). La logistique d'export (9 conteneurs et frais fixes) est déjà déduite dans la marge commerciale de M6 ; les autres coûts viennent des KPI de M1 à M5.</figcaption>
+<div class="why"><b>Pourquoi ne pas soustraire les pénalités ?</b>Les pénalités (maturité, âge, demande non servie, olives écartées) servent à orienter les modèles ; ce ne sont pas des décaissements. La marge totale ne compte que des coûts réels, pour rester comparable d'un scénario à l'autre.</div>
+<div class="why"><b>Pourquoi une boucle et pas un seul modèle M5+M6 ?</b>Le sujet décrit deux décisions distinctes (classer, puis vendre). La boucle fait remonter l'information de M6 vers M5 par les prix, sans fusionner les modèles ; c'est un point fixe simple, avec un garde-fou de 3 itérations.</div>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>La chaîne donne-t-elle l'optimum global ?</summary><div>Non : chaque module optimise son propre objectif à partir des décisions amont. C'est une décomposition séquentielle, assumée et documentée ; seule la boucle M5⇄M6 remonte de l'information.</div></details>
+<details class="q"><summary>Où voir la convergence dans l'interface ?</summary><div>Page Pipeline : le graphique de convergence et le journal <code>loop_log</code>.</div></details>
+</div>
+</section>
+
+<!-- ================= SCENARIOS ================= -->
+<section class="ch" id="c-scenarios" data-k="scenarios" data-g="Le fonctionnement" data-t="Scénarios">
+<h2>Les scénarios : des chocs écrits comme des deltas</h2>
+<p class="lead">Un scénario ne copie jamais les données : c'est une liste de modifications appliquées à une copie en mémoire. Les fichiers de <code>data/</code> ne changent pas.</p>
+<pre><code>{"id": "S3", "name": "Panne de la plus grande huilerie",
+ "deltas": [{"table": "outages", "op": "append",
+             "rows": [{"mill_id": "@largest",
+                       "day_start": "@peak_start:5", "day_end": "@peak_end:5"}]}]}</code></pre>
+<div class="scroll"><table class="stack"><thead><tr><th>Opération</th><th>Effet</th></tr></thead><tbody>
+<tr><td><code>mul</code> / <code>add</code> / <code>set</code></td><td>modifie une colonne (ou un paramètre), avec un filtre optionnel</td></tr>
+<tr><td><code>append</code></td><td>ajoute des lignes (une panne, un camion)</td></tr>
+<tr><td><code>drop</code></td><td>supprime des lignes (deux équipes en S8)</td></tr>
+<tr><td><code>@peak:n</code></td><td>n jours centrés sur le pic de maturité, calculé sur les données</td></tr>
+<tr><td><code>@largest</code></td><td>la plus grande huilerie ouverte par M1, résolue par M2 et M4</td></tr>
+</tbody></table></div>
+<div class="dg" role="img" aria-label="Application d&#x27;un scénario : fichier JSON, load_scenario, apply_deltas, résolution de @peak, tables in_*, puis @largest résolu après M1."><svg viewBox="0 0 760 204" preserveAspectRatio="xMidYMid meet"><rect x="6" y="40" width="136" height="70" rx="8" class="b"/><text x="74.0" y="62.5" class="c mono">S3.json</text><text x="74.0" y="79.5" class="c m">liste de deltas</text><text x="74.0" y="96.5" class="c m">@largest, @peak</text><path d="M143.0,75.0 L157.0,75.0" class="lo" marker-end="url(#mko)"/><rect x="159" y="40" width="136" height="70" rx="8" class="b"/><text x="227.0" y="71.0" class="c mono">load_scenario()</text><text x="227.0" y="88.0" class="c m">lit le fichier</text><path d="M296.0,75.0 L310.0,75.0" class="lo" marker-end="url(#mko)"/><rect x="312" y="40" width="136" height="70" rx="8" class="b"/><text x="380.0" y="62.5" class="c mono">apply_deltas()</text><text x="380.0" y="79.5" class="c m">mul, add, set,</text><text x="380.0" y="96.5" class="c m">append, drop</text><path d="M449.0,75.0 L463.0,75.0" class="lo" marker-end="url(#mko)"/><rect x="465" y="40" width="136" height="70" rx="8" class="b"/><text x="533.0" y="62.5" class="c mono">peak_days()</text><text x="533.0" y="79.5" class="c m">@peak → jours réels</text><text x="533.0" y="96.5" class="c m">selon les vergers</text><path d="M602.0,75.0 L616.0,75.0" class="lo" marker-end="url(#mko)"/><rect x="618" y="40" width="136" height="70" rx="8" class="k"/><text x="686.0" y="71.0" class="c w">tables in_*</text><text x="686.0" y="88.0" class="c w">du scénario</text><path d="M686.0,111.0 L686.0,140.0" class="lo" marker-end="url(#mko)"/><rect x="400" y="142" width="354" height="44" rx="8" class="g"/><text x="577.0" y="160.0" class="c mono">M2 et M4 : resolve_outages()</text><text x="577.0" y="177.0" class="c m">@largest → la plus grande huilerie ouverte par M1</text><text x="10.0" y="160.0" class="m">Les fichiers de data/ ne sont</text><text x="10.0" y="178.0" class="m">jamais modifiés : on travaille</text><text x="10.0" y="196.0" class="m">sur une copie en mémoire.</text><text x="380.0" y="24.0" class="c">Exemple S3 : panne de la plus grande huilerie pendant 5 jours au pic</text></svg></div><figcaption><code>@peak</code> se résout dès la préparation, car il ne dépend que des données. <code>@largest</code> dépend de la décision de M1 : il est résolu plus tard, par M2 et M4.</figcaption>
+<div class="why"><b>Pourquoi des références dynamiques ?</b>« Pluie au pic » et « panne de la plus grande huilerie » dépendent des données et de la décision de M1. Écrire « jours 4 à 6 » ou « H01 » serait faux dès qu'on change d'instance ; <code>@peak</code> et <code>@largest</code> restent justes sur small comme sur medium.</div>
+<h3>Résultats des 9 scénarios (small)</h3>
+<div class="scroll"><table><thead><tr><th>Scénario</th><th class="n">Marge (TND)</th><th class="n">vs S0</th><th class="n">EVOO</th><th class="n">Logistique/t</th></tr></thead><tbody id="sctab"></tbody></table></div>
+<h3>La propagation des chocs, module par module</h3>
+<div class="chart" id="ch-heat"></div><figcaption>Écart par rapport à S0 pour un indicateur de chaque module (en %, sauf la part d'EVOO, en points). Rouge : baisse ; bleu : hausse. On lit dans quel module chaque choc entre, et jusqu'où il descend.</figcaption>
+<h3>Chaque scénario en détail</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Scénario</th><th>Deltas</th><th>Entre par</th><th>Ce qui se passe</th></tr></thead><tbody>
+<tr><td>S1 Sécheresse</td><td><code>orchards.q_t × 0,65</code>, <code>zones.peak_t_day × 0,65</code></td><td>M1, M2</td><td>les trois huileries restent ouvertes mais passent au niveau 1 (33 t/j au total au lieu de 56 ; coût fixe −28 %) ; 35 % d'olives en moins ; les olives attendent plus (11,9 h en moyenne contre 6,2 h) : EVOO 70,8 %</td></tr>
+<tr><td>S2 Pluie au pic</td><td><code>weather.rain = 1</code> sur <code>@peak:3</code></td><td>M2</td><td>la récolte se reporte : 66 % à maturité optimale au lieu de 100 %, embouteillage à l'huilerie, EVOO 84,9 %</td></tr>
+<tr><td>S3 Panne</td><td><code>outages</code> + <code>@largest</code> sur <code>@peak_start:5</code>–<code>@peak_end:5</code></td><td>M2, M4</td><td>H01 à l'arrêt 5 jours : récolte décalée, 0,7 t écartées, EVOO 86,2 %, −10 % de km</td></tr>
+<tr><td>S4 Gasoil +30 %</td><td><code>params.cost_tkm × 1,3</code>, <code>trucks.cost_km × 1,3</code></td><td>M1, M3</td><td>mêmes décisions, collecte +385 TND : marge −0,1 %</td></tr>
+<tr><td>S5 Prix export −25 %</td><td><code>market_prices.price_tnd_t × 0,75</code> pour IT, ES, US, CA, CN</td><td>M6</td><td>l'huile bascule vers le marché local (30,1 t) ; prix réalisé de l'EVOO 10 597 TND/t au lieu de 14 410 ; marge −21,7 %</td></tr>
+<tr><td>S6 Bassins −40 %</td><td><code>mills.smax_m3 × 0,6</code></td><td>M4</td><td>bassins à 100 %, 22,6 t d'olives écartées, 4,3 t d'huile en moins : marge −12,4 %</td></tr>
+<tr><td>S7 Bio +50 %</td><td><code>market_prices.demand_t × 1,5</code> (EVOO_BIO), demande minimale bio × 1,5</td><td>M5, M6</td><td>plus de débouchés pour le bio : marge +0,8 %</td></tr>
+<tr><td>S8 Budget réalloué</td><td><code>teams</code> : drop E02, E03 ; <code>trucks</code> : append K+1, K+2</td><td>M2, M3</td><td>une seule équipe : 95 t récoltées sur 213 ; les camions en plus ne servent à rien, la cueillette est le goulot : marge −57,1 %</td></tr>
+</tbody></table></div>
+<p>À retenir pour le jury :</p>
+<ul>
+<li><b>S1 sécheresse</b> traverse toute la chaîne : M1 garde les trois huileries mais les passe au niveau 1 (−28 % de coût fixe), M2 récolte 35 % de moins, la congestion fait chuter l'EVOO à 70,8 %.</li>
+<li><b>S2 pluie</b> et <b>S3 panne</b> passent par la qualité : les olives attendent, deviennent « chômées », l'EVOO baisse.</li>
+<li><b>S5 prix export</b> ne touche que M6, mais c'est le plus coûteux après S1 et S8.</li>
+<li><b>S6 bassins</b> force M4 à écarter 22,6 t d'olives.</li>
+<li><b>S7 bio</b> améliore la marge (+0,8 %) : la demande bio supplémentaire est rentable.</li>
+</ul>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>Comment créer un 10ᵉ scénario sans écrire de code ?</summary><div>Page Scénarios de l'interface : partir d'un scénario, bouger les curseurs (rendement, prix, gasoil, bassins, bio, pluie, panne, équipes, camions), enregistrer. Ou écrire un fichier <code>scenarios/S9.json</code> avec ses deltas.</div></details>
+<details class="q"><summary>Pourquoi S4 (gasoil +30 %) ne change-t-il presque rien ?</summary><div>La collecte coûte 3 685 TND sur une marge de 510 000 : +30 % sur ce poste fait −0,1 %. Le transport n'est pas le levier décisif de cette chaîne, ce qui est en soi un résultat.</div></details>
+</div>
+</section>
+
+<!-- ================= INTERFACE ================= -->
+<section class="ch" id="c-interface" data-k="interface" data-g="Le fonctionnement" data-t="Interface et exports">
+<h2>L'interface Streamlit et les exports</h2>
+<p class="lead">L'interface ne calcule rien elle-même : elle lance les modules ou l'orchestrateur, puis lit la base. Un KPI absent s'affiche « non calculé ».</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Page</th><th>Contenu</th></tr></thead><tbody>
+<tr><td>Accueil (<code>app.py</code>)</td><td>schéma du pipeline coloré par statut, bouton « Tout optimiser » avec barre de progression, KPI globaux</td></tr>
+<tr><td>1 à 6 (modules)</td><td>données (avec import de fichier validé), paramètres, bouton « Optimiser Mx », onglets Résultats, Carte, Graphiques, Modèle (formulation LaTeX), Export</td></tr>
+<tr><td>7 Pipeline</td><td>statut, gap et temps de chaque run, IIS en cas d'infaisabilité, convergence de la boucle</td></tr>
+<tr><td>8 Scénarios</td><td>liste des scénarios, création par 9 curseurs, exécution</td></tr>
+<tr><td>9 Comparateur</td><td>tableau des KPI, écarts à S0, propagation par module, radar</td></tr>
+</tbody></table></div>
+<div class="dg" role="img" aria-label="Anatomie d&#x27;une page module : barre latérale, statut, données, paramètres, bouton Optimiser, onglets Résultats, Carte, Graphiques, Modèle, Export."><svg viewBox="0 0 760 296" preserveAspectRatio="xMidYMid meet"><rect x="4" y="4" width="752" height="262" rx="10" class="bm"/><line x1="4" y1="30" x2="756" y2="30" class="sep"/><circle cx="18" cy="17" r="4" class="nk"/><circle cx="32" cy="17" r="4" class="nk"/><circle cx="46" cy="17" r="4" class="nk"/><text x="70.0" y="22.0" class="m sm mono">localhost:8501/Trituration</text><rect x="4" y="30" width="180" height="236" class="pn"/><text x="18.0" y="56.0" class="">Barre latérale</text><text x="18.0" y="82.0" class="m">scénario : S0 … S8</text><text x="18.0" y="104.0" class="m">taille : small</text><text x="18.0" y="126.0" class="m">limite de temps, gap</text><text x="18.0" y="148.0" class="m">threads, graine</text><text x="18.0" y="170.0" class="m">pages 1 à 9</text><text x="200.0" y="58.0" class="h">M4 · Trituration</text><rect x="520" y="40" width="222" height="28" rx="8" class="g"/><text x="631.0" y="58.5" class="c sm">OPTIMAL · gap 0 % · 0,1 s</text><rect x="200" y="80" width="166" height="52" rx="8" class="b"/><text x="283.0" y="102.0" class="c ">(1) Données</text><text x="283.0" y="119.0" class="c m">base ou import validé</text><rect x="376" y="80" width="166" height="52" rx="8" class="b"/><text x="459.0" y="102.0" class="c ">(2) Paramètres</text><text x="459.0" y="119.0" class="c m">écrits dans in_params</text><rect x="552" y="80" width="190" height="52" rx="8" class="k"/><text x="647.0" y="102.0" class="c w">Optimiser M4</text><text x="647.0" y="119.0" class="c w mono">M4Milling(…).run()</text><rect x="200" y="146" width="101" height="28" rx="8" class="k"/><text x="250.5" y="164.5" class="c w sm">Résultats</text><rect x="309" y="146" width="101" height="28" rx="8" class="bm"/><text x="359.5" y="164.5" class="c sm">Carte</text><rect x="418" y="146" width="101" height="28" rx="8" class="bm"/><text x="468.5" y="164.5" class="c sm">Graphiques</text><rect x="527" y="146" width="101" height="28" rx="8" class="bm"/><text x="577.5" y="164.5" class="c sm">Modèle</text><rect x="636" y="146" width="101" height="28" rx="8" class="bm"/><text x="686.5" y="164.5" class="c sm">Export</text><rect x="200" y="184" width="542" height="72" rx="8" class="bm"/><text x="471.0" y="216.0" class="c ">cartes KPI, tableaux, figures Plotly ou cartes Folium</text><text x="471.0" y="233.0" class="c m">tout est relu dans la base (core/figures.py, core/ui.py)</text><text x="380.0" y="288.0" class="c m">Clic sur Optimiser → le module écrit dans la base → la page se recharge et relit les tables.</text></svg></div><figcaption>Toutes les pages modules ont cette structure, produite par <code>ui.module_page</code>. L'onglet Modèle affiche la formulation LaTeX renvoyée par <code>latex()</code>.</figcaption>
+<p><b>Le gabarit commun :</b> les six pages modules appellent <code>ui.module_page(cls, params_spec, tabs)</code> ; seule la partie spécifique (figures) change. C'est pourquoi les pages font une trentaine de lignes chacune.</p>
+<p><b>Les figures :</b> toutes dans <code>core/figures.py</code>, partagées par l'interface et les exports, pour qu'un PNG du rapport soit identique à ce qu'on voit à l'écran. Palette validée pour les daltoniens : olive, or, bleu, brique.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Commande</th><th>Produit</th></tr></thead><tbody>
+<tr><td><code>python -m core.capture --scenario S0</code></td><td>17 PNG et 2 cartes HTML dans <code>exports/figures/S0/</code></td></tr>
+<tr><td><code>python -m core.compare</code></td><td><code>comparaison_scenarios.xlsx</code>, <code>propagation.png</code>, <code>radar.png</code></td></tr>
+<tr><td><code>python -m core.report</code></td><td><code>exports/report/</code> : figures, XLSX, JSON, <code>formulations.tex</code></td></tr>
+</tbody></table></div>
+<div class="why"><b>Pourquoi Streamlit, Plotly et Folium ?</b>Streamlit fait une application web en Python pur, sans HTML ni JavaScript à maintenir : adapté à une équipe d'étudiants et à 5 jours de délai. Plotly donne des graphiques interactifs exportables en PNG (kaleido) ; Folium affiche les tournées sur une vraie carte.</div>
+<div class="quiz"><h3>Vérifie-toi</h3>
+<details class="q"><summary>Je change un paramètre dans la page M4. Les modules suivants le voient-ils ?</summary><div>Oui : le paramètre est écrit dans <code>in_params</code> du scénario, que M5 et M6 lisent. Recharger les données du scénario rétablit les valeurs de <code>data/</code>.</div></details>
+<details class="q"><summary>La carte s'affiche sans fond. Pourquoi ?</summary><div>Les tuiles OpenStreetMap se chargent depuis Internet. Sans connexion, la carte n'a pas de fond, mais les tournées restent tracées.</div></details>
+</div>
+</section>
+
+<!-- ================= TESTS ================= -->
+<section class="ch" id="c-tests" data-k="tests" data-g="Le fonctionnement" data-t="Tests">
+<h2>47 tests : on vérifie des règles métier, pas des chiffres</h2>
+<p class="lead">Un test ne dit pas « la marge vaut 509 910 » (elle changerait au moindre réglage) ; il vérifie que la solution respecte les règles : aucune olive de plus de 48 h, aucune récolte sous la pluie, aucun bassin au-dessus de S_max…</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Fichier</th><th>Ce qu'il vérifie</th></tr></thead><tbody>
+<tr><td><code>test_io.py</code></td><td>générateur déterministe ; CSV, XLSX, JSON équivalents ; erreurs lisibles (colonne manquante, type, borne, doublon, clé étrangère) ; écriture idempotente</td></tr>
+<tr><td><code>test_solver.py</code></td><td>OPTIMAL reconnu ; INFEASIBLE donne un IIS avec des noms <code>(Mx.y)</code></td></tr>
+<tr><td><code>test_geo.py</code></td><td>graphe connexe et creux ; plus court chemin en PLNE = Dijkstra ; haversine</td></tr>
+<tr><td><code>test_m1.py</code> … <code>test_m6.py</code></td><td>les contraintes de chaque module sur la solution réelle de S0 (ex. M2 : pas de récolte sous la pluie, (1 + β)·capacité, deux jours)</td></tr>
+<tr><td><code>test_license_size.py</code></td><td>chaque modèle small ≤ 2 000 variables et ≤ 2 000 contraintes</td></tr>
+<tr><td><code>test_pipeline.py</code></td><td>chaîne S0 complète, boucle en ≤ 3 itérations, KPI globaux, reproductibilité, arrêt propre avec IIS</td></tr>
+<tr><td><code>test_scenarios.py</code></td><td>les 9 fichiers valides ; S1 baisse la marge ; S2 pas de récolte au pic ; S3 huilerie arrêtée dans M2 et M4 ; S6 bassins plafonnés ; S2/S3 qualité en baisse ; S5 export maintenu</td></tr>
+<tr><td><code>test_ui.py</code></td><td>chaque page Streamlit s'exécute sans erreur ; le bouton « Optimiser » fonctionne</td></tr>
+<tr><td><code>test_report.py</code></td><td>formulations LaTeX complètes ; rapport sans chiffre inventé</td></tr>
+</tbody></table></div>
+<div class="dg" role="img" aria-label="Pyramide des 47 tests : 13 unitaires, 8 de modules, 13 d&#x27;intégration, 13 d&#x27;interface et de rapport."><svg viewBox="0 0 760 246" preserveAspectRatio="xMidYMid meet"><text x="380.0" y="22.0" class="c m">47 tests : du plus ciblé (en bas) au plus large (en haut)</text><rect x="200.0" y="36" width="360" height="46" rx="8" class="k"/><text x="380.0" y="63.5" class="c w">Interface et rapport : ui (11), report (2) → 13</text><rect x="140.0" y="88" width="480" height="46" rx="8" class="b"/><text x="380.0" y="115.5" class="c ">Intégration : pipeline (5), scénarios (8) → 13</text><rect x="80.0" y="140" width="600" height="46" rx="8" class="b"/><text x="380.0" y="167.5" class="c ">Modules : m1 à m6 (7), taille de licence (1) → 8</text><rect x="20.0" y="192" width="720" height="46" rx="8" class="b"/><text x="380.0" y="219.5" class="c ">Unitaires : io (8), geo (3), solver (2) → 13</text></svg></div><figcaption>Les tests de modules et d'intégration résolvent de vrais modèles avec Gurobi ; les tests d'interface exécutent les pages Streamlit sans navigateur (<code>streamlit.testing</code>).</figcaption>
+<pre><code>.venv\Scripts\python -m pytest -q
+...............................................          [100%]
+47 passed</code></pre>
+<div class="why"><b>Pourquoi un test de taille de licence ?</b>Si une modification fait passer un modèle small à 2 100 variables, toute la démo casse sur un poste sans licence académique. Le test le détecte avant.</div>
+</section>
+
+<!-- ================= CHOIX ================= -->
+<section class="ch" id="c-choix" data-k="choix" data-g="Pour la soutenance" data-t="Choix justifiés">
+<h2>Chaque choix, ce qu'il remplace, et pourquoi</h2>
+<p class="lead">Le registre complet (34 écarts : quoi, pourquoi, impact) est dans <code>docs/simplifications.md</code>. Voici les décisions à savoir défendre.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Choix</th><th>Alternative écartée</th><th>Pourquoi</th><th>Ce que ça coûte</th></tr></thead><tbody id="dectab"></tbody></table></div>
+</section>
+
+<!-- ================= JURY ================= -->
+<section class="ch" id="c-jury" data-k="jury" data-g="Pour la soutenance" data-t="Questions du jury">
+<h2>Les questions probables, et quoi répondre</h2>
+<p class="lead">Lis la question, réponds à voix haute, puis ouvre la réponse.</p>
+<div id="juryq"></div>
+</section>
+
+<!-- ================= DEPLOIEMENT ================= -->
+<section class="ch" id="c-deploiement" data-k="deploiement" data-g="Pour la soutenance" data-t="Déploiement">
+<h2>Déployer la solution, du poste au jury</h2>
+<p class="lead">Quatre cas : installer sur un poste, préparer la démo du jury, partager sur le réseau local, mettre en ligne.</p>
+<div class="dg" role="img" aria-label="Trois façons de déployer : poste local, réseau local, Streamlit Community Cloud."><svg viewBox="0 0 760 300" preserveAspectRatio="xMidYMid meet"><rect x="6" y="6" width="244" height="288" rx="10" class="pn"/><text x="128.0" y="32.0" class="c h">Poste local</text><rect x="20" y="48" width="216" height="44" rx="8" class="b"/><text x="128.0" y="66.0" class="c ">navigateur</text><text x="128.0" y="83.0" class="c m mono">http://localhost:8501</text><path d="M128.0,93.0 L128.0,106.0" class="lo" marker-end="url(#mko)"/><rect x="20" y="108" width="216" height="44" rx="8" class="b"/><text x="128.0" y="134.5" class="c ">Streamlit : app.py + pages/</text><path d="M128.0,153.0 L128.0,166.0" class="lo" marker-end="url(#mko)"/><rect x="20" y="168" width="216" height="44" rx="8" class="b"/><text x="128.0" y="194.5" class="c ">modules M1–M6 + gurobipy</text><path d="M128.0,213.0 L128.0,226.0" class="lo" marker-end="url(#mko)"/><rect x="20" y="228" width="216" height="44" rx="8" class="k"/><text x="128.0" y="254.5" class="c w mono">db/zitouna_small.sqlite</text><rect x="258" y="6" width="244" height="288" rx="10" class="pn"/><text x="380.0" y="32.0" class="c h">Réseau local (même wifi)</text><rect x="272" y="48" width="216" height="44" rx="8" class="b"/><text x="380.0" y="74.5" class="c ">téléphone, PC du jury</text><path d="M380.0,93.0 L380.0,106.0" class="lo" marker-end="url(#mko)"/><rect x="272" y="108" width="216" height="44" rx="8" class="b"/><text x="380.0" y="134.5" class="c mono">http://192.168.x.x:8501</text><path d="M380.0,153.0 L380.0,166.0" class="lo" marker-end="url(#mko)"/><rect x="272" y="168" width="216" height="44" rx="8" class="b"/><text x="380.0" y="186.0" class="c ">ton PC lance Streamlit</text><text x="380.0" y="203.0" class="c m mono">--server.address 0.0.0.0</text><rect x="272" y="228" width="216" height="44" rx="8" class="g"/><text x="380.0" y="254.5" class="c ">pare-feu Windows : autoriser</text><rect x="510" y="6" width="244" height="288" rx="10" class="pn"/><text x="632.0" y="32.0" class="c h">En ligne</text><rect x="524" y="48" width="216" height="44" rx="8" class="b"/><text x="632.0" y="66.0" class="c ">dépôt GitHub</text><text x="632.0" y="83.0" class="c m">seulement avec ton accord</text><path d="M632.0,93.0 L632.0,106.0" class="lo" marker-end="url(#mko)"/><rect x="524" y="108" width="216" height="44" rx="8" class="b"/><text x="632.0" y="134.5" class="c ">Streamlit Community Cloud</text><path d="M632.0,153.0 L632.0,166.0" class="lo" marker-end="url(#mko)"/><rect x="524" y="168" width="216" height="44" rx="8" class="b"/><text x="632.0" y="194.5" class="c mono">https://….streamlit.app</text><rect x="524" y="228" width="216" height="44" rx="8" class="rb"/><text x="632.0" y="246.0" class="c ">base vide au redémarrage</text><text x="632.0" y="263.0" class="c m">« Tout optimiser » à relancer</text></svg></div><figcaption>Le code est le même dans les trois cas. Seuls changent l'adresse et la machine qui exécute Streamlit et Gurobi.</figcaption>
+<h3>1. Installer sur un poste Windows</h3>
+<ol class="steps">
+<li>Installer Python 3.12 (python.org, cocher « Add to PATH »), Git, et Google Chrome (utilisé pour l'export PNG).</li>
+<li>Récupérer le dossier du projet (copie ou <code>git clone</code>), puis ouvrir un terminal dedans.</li>
+<li>Créer l'environnement et installer les dépendances :
+<pre><code>py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt</code></pre></li>
+<li>Vérifier Gurobi : <code>.venv\Scripts\python -c "import gurobipy as gp; gp.Model()"</code> doit afficher « Restricted license » (ou « Academic license »).</li>
+<li>Lancer les tests : <code>.venv\Scripts\python -m pytest -q</code> → 47 passed.</li>
+<li>Calculer les 9 scénarios : <code>.venv\Scripts\python -m core.orchestrator --all-scenarios --size small</code>.</li>
+<li>Ouvrir l'interface : <code>.venv\Scripts\python -m streamlit run app.py</code>, puis <a href="http://localhost:8501">http://localhost:8501</a>.</li>
+</ol>
+<div class="note">Les données de <code>data/small</code> sont déjà dans le projet : inutile de régénérer. La base <code>db/</code> n'est pas versionnée ; elle se recrée au premier calcul.</div>
+<h3>2. Préparer la démo du jury</h3>
+<ol class="steps">
+<li>La veille : <code>git status</code> propre, <code>pytest -q</code> vert, les 9 scénarios calculés, <code>python -m core.report</code> lancé (les PNG servent de secours si l'écran ou le réseau lâche).</li>
+<li>Le jour J : brancher le chargeur, désactiver la mise en veille, ouvrir l'interface avant d'entrer, zoom du navigateur à 110–125 % pour le projecteur.</li>
+<li>Avoir une connexion pour le fond des cartes (OpenStreetMap) ; tout le reste fonctionne hors ligne.</li>
+<li>Parcours conseillé (5 minutes) : Accueil et « Tout optimiser » → M1 carte → M3 tournées → M4 bassins et qualité → M5 duals → Scénarios (curseur prix −25 %) → Comparateur S0, S2, S5.</li>
+</ol>
+<h3>3. Partager sur le réseau local</h3>
+<p>Pour qu'un coéquipier ou le jury ouvre l'interface depuis un autre appareil sur le même wifi :</p>
+<pre><code>.venv\Scripts\python -m streamlit run app.py --server.address 0.0.0.0</code></pre>
+<p>Utiliser l'adresse « Network URL » affichée (du type <code>http://192.168.x.x:8501</code>) et accepter l'invite du pare-feu Windows. Le PC qui lance la commande doit rester allumé.</p>
+<h3>4. Mettre en ligne (Streamlit Community Cloud)</h3>
+<ol class="steps">
+<li>Mettre le projet sur un dépôt GitHub (privé possible). Je ne pousse rien sans ton accord : dis-le-moi et je prépare le dépôt.</li>
+<li>Sur share.streamlit.io, se connecter avec GitHub, « Create app », choisir le dépôt, la branche <code>main</code> et le fichier <code>app.py</code>.</li>
+<li>Dans « Advanced settings », choisir Python 3.12. Les dépendances de <code>requirements.txt</code> s'installent seules.</li>
+<li>Au premier lancement, la base est vide : cliquer « Tout optimiser » (ou lancer les scénarios depuis la page Scénarios).</li>
+</ol>
+<div class="note">En ligne, la licence pip restreinte suffit pour small. Limites : <code>medium</code> ne tournera pas sans licence académique ; l'export PNG demande Chromium sur le serveur et n'a pas été testé dans cette configuration ; la base est remise à zéro quand l'application redémarre. Les graphiques interactifs, eux, fonctionnent.</div>
+<h3>5. Le jour où la licence académique arrive</h3>
+<ol class="steps">
+<li>Depuis le réseau de l'INSAT : <code>grbgetkey &lt;clé&gt;</code> (la licence fonctionne ensuite partout).</li>
+<li><code>.venv\Scripts\python -m core.orchestrator --all-scenarios --size medium --time-limit 600</code></li>
+<li>Noter les temps ; tout modèle au-delà de 60 s est à simplifier et à documenter dans <code>docs/simplifications.md</code>.</li>
+</ol>
+<h3>Dépannage</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Symptôme</th><th>Cause</th><th>Solution</th></tr></thead><tbody>
+<tr><td><code>ModuleNotFoundError: gurobipy</code></td><td>Python du système au lieu de celui du venv</td><td>lancer avec <code>.venv\Scripts\python</code></td></tr>
+<tr><td>« Model too large for size-limited license »</td><td>instance medium avec la licence restreinte</td><td>revenir à <code>--size small</code>, ou installer la licence académique</td></tr>
+<tr><td>« Port 8501 is already in use »</td><td>une autre interface tourne déjà</td><td>fermer l'autre terminal, ou <code>--server.port 8502</code></td></tr>
+<tr><td>l'export PNG échoue</td><td>Chrome introuvable pour kaleido</td><td>installer Chrome, ou <code>python -m core.report --no-png</code></td></tr>
+<tr><td>KPI « non calculé »</td><td>le scénario n'a pas encore tourné</td><td>« Tout optimiser », ou l'orchestrateur en ligne de commande</td></tr>
+<tr><td>M4 : « module amont non exécuté ? »</td><td>M3 n'a pas tourné pour ce scénario</td><td>lancer la chaîne depuis M1, ou l'orchestrateur</td></tr>
+<tr><td>carte sans fond</td><td>pas d'accès à Internet (tuiles OpenStreetMap)</td><td>sans effet sur les calculs ; se connecter pour la démo</td></tr>
+<tr><td>une base créée par une ancienne version</td><td>colonnes manquantes</td><td>rien à faire : <code>init_schema()</code> les ajoute à l'ouverture</td></tr>
+</tbody></table></div>
+<h3>Maintenance courante</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Besoin</th><th>Commande ou fichier</th></tr></thead><tbody>
+<tr><td>Régénérer une instance</td><td><code>python -m generator.make_instance --size small --seed 42</code></td></tr>
+<tr><td>Ajouter un scénario</td><td><code>scenarios/S9.json</code> ou page Scénarios</td></tr>
+<tr><td>Changer un paramètre pour tous</td><td><code>data/params.json</code> (puis relancer)</td></tr>
+<tr><td>Lancer un module seul</td><td><code>python -m modules.m4_milling --scenario S0</code></td></tr>
+<tr><td>Comparer les scénarios</td><td><code>python -m core.compare</code></td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ================= GLOSSAIRE ================= -->
+<section class="ch" id="c-glossaire" data-k="glossaire" data-g="Pour la soutenance" data-t="Glossaire">
+<h2>Glossaire</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Terme</th><th>Sens dans le projet</th></tr></thead><tbody id="glo"></tbody></table></div>
+</section>
+
+<div class="pn" id="pn"></div>
+<button class="done-btn" id="done" type="button">J'ai compris ce chapitre</button>
+</main>
+</div>
+
+<script>
+{
+const SC=[["S0 Référence",509910,null,92.0,1985],["S1 Sécheresse",325141,-36.2,70.8,1961],["S2 Pluie au pic",502413,-1.5,84.9,1782],["S3 Panne plus grande huilerie",506501,-0.7,86.2,2002],["S4 Gasoil +30 %",509525,-0.1,92.0,1994],["S5 Prix export −25 %",399178,-21.7,92.0,607],["S6 Bassins −40 %",446753,-12.4,91.2,2115],["S7 Demande bio +50 %",514157,0.8,92.0,1767],["S8 Moins d'équipes, plus de camions",218956,-57.1,89.1,2145]];
+const DEC=[
+["Six modèles enchaînés","un modèle intégré unique","demandé par le sujet ; chaque modèle reste lisible, testable et sous 2 000 variables","pas d'optimum global de la chaîne"],
+["SQLite comme seul canal","passer des objets Python d'un module à l'autre","règle d'interconnexion ; modules relançables seuls ; tout résultat est traçable","un peu d'écriture et de lecture disque"],
+["Une base par taille","une base unique","small et medium ne s'écrasent pas sous le même identifiant de scénario","aucun"],
+["M1 à niveaux modulaires y[j,k]","capacité continue","coût fixe exact par palier, comme l'achat de lignes","quelques binaires de plus"],
+["M2 : h variable bornée (M2.1b)","h = Σ prod·z","pas de sur-récolte quand le verger est presque vide","une contrainte par (verger, jour)"],
+["M2 : aire de stockage β = 0,5 et (M2.4b)","flux plafonné à la capacité du jour","crée l'arbitrage maturité contre fraîcheur (ton option b)","les olives peuvent attendre jusqu'au lendemain"],
+["M2 : fenêtre ± 5 jours","tous les jours de l'horizon","taille du modèle divisée sur medium","aucun : hors fenêtre la pénalité rend la récolte non rentable"],
+["M3 : un VRP par (jour, huilerie)","un grand VRP","problèmes indépendants ; même solution, bien plus rapide","aucun"],
+["M3 : MTZ","coupes DFJ paresseuses","compact, sans callback, suffisant pour ≤ 25 nœuds","relaxation plus faible, sans effet à cette taille"],
+["M3 : deux tournées par camion (M3.9)","une tournée","deux camions par huilerie ne suffisaient pas","véhicule = (camion, tournée)"],
+["M3 : Dijkstra sur graphe creux","distance à vol d'oiseau","distances routières plausibles ; utilise networkx comme prévu","graphe synthétique, pas le vrai réseau"],
+["M4 : âge en demi-journées","âge en jours","règle des 48 h appliquée exactement","plus de variables"],
+["M4 : olives écartées pénalisées","stock à 48 h strictement nul","faisabilité quand les bassins saturent (S6) ; devient un KPI","2 000 TND/t de coût virtuel"],
+["M4 : un modèle par huilerie","un modèle global","huileries indépendantes dans M4 ; même solution","aucun"],
+["M5 en PL continu","PLNE","seul un PL donne des duals interprétables","aucun"],
+["M5 : défaut sensoriel (M5.7)","acidité seule","norme COI ; seul critère qui transmet les chocs de congestion à la qualité","critère ajouté à la spécification"],
+["M6 : conteneurs entiers et frais fixes","flux continus","on paie un conteneur entier","PLM au lieu de PL"],
+["M6 : négociant indexé","prix fixe","sinon une baisse d'export faisait tout basculer vers le négociant","paramètre φ = 0,65 à justifier"],
+["Boucle M5⇄M6 sur les prix","M5 et M6 fusionnés","décisions distinctes ; point fixe simple, 3 itérations max","pas de garantie théorique de convergence"],
+["Marge = coûts réels","marge nette des pénalités","les pénalités pilotent, elles ne se paient pas","deux notions de coût à expliquer"],
+["Scénarios en deltas JSON","copies complètes des données","une seule source de données ; chocs lisibles","un petit langage à apprendre"],
+["Tests d'invariants métier","tests sur valeurs exactes","robustes aux réglages, vérifient le sens","ne détectent pas une petite dérive de valeur"],
+["Python 3.12","3.11 de la spécification","décision de l'équipe ; toutes les dépendances le supportent","écart déclaré"],
+["Graine 42 et Seed Gurobi","aléatoire libre","résultats reproductibles","Threads peut changer l'optimum choisi en cas d'égalité"]];
+const JQ=[
+["Pourquoi six modèles au lieu d'un seul ?","Chaque maillon a sa propre échelle de temps et son propre type de décision (stratégique pour M1, quotidienne pour M3, mensuelle pour M6). Un modèle unique serait énorme, hors licence et illisible. Le prix à payer : pas d'optimum global, compensé en partie par la boucle M5⇄M6."],
+["Comment les modules communiquent-ils ?","Uniquement par la base SQLite : chacun lit des tables, écrit les siennes. Démonstration : on peut relancer M4 seul depuis sa page."],
+["Comment évitez-vous les sous-tours dans M3 ?","Par les contraintes MTZ sur la charge (M3.4) : la charge croît strictement le long d'une tournée, ce qui interdit un cycle qui ne passe pas par le dépôt."],
+["Que signifie le dual de (M5.7) ?","Le gain de marge si on tolérait une unité de défaut de plus dans un grade. Pour l'EVOO il vaut 4 084 TND sur S0 : c'est le coût d'une olive qui attend trop."],
+["Pourquoi le dual d'acidité est-il nul ?","La contrainte n'est jamais saturée sur small : triturées en moins de 48 h, les olives restent sous 0,8 %. C'est pour cela que nous avons ajouté le critère sensoriel de la norme COI."],
+["Que se passe-t-il si un scénario est infaisable ?","Le module calcule un IIS, enregistre les contraintes en conflit avec leurs noms (Mx.y), l'interface les affiche, et la chaîne s'arrête proprement. Un test le vérifie."],
+["Pourquoi l'instance small seulement ?","La licence gratuite limite chaque modèle à 2 000 variables ; M2 sur medium en a 8 780. Medium est prêt et testé jusqu'à M1 ; il demande la licence académique."],
+["Vos données sont-elles réelles ?","Les lieux, les ports, les seuils COI et les ordres de grandeur oui ; le reste est synthétique, généré avec une graine et documenté colonne par colonne dans data_dictionary.md."],
+["Comment un choc se propage-t-il ?","Exemple S3 : la panne réduit la capacité dans M2, la récolte se reporte, les olives attendent dans M4, deviennent chômées, M5 en déclasse en VO, M6 vend moins cher : −0,7 % de marge, −5,8 points d'EVOO."],
+["Comment garantissez-vous que les chiffres sont justes ?","Tout chiffre affiché vient d'une résolution enregistrée ; 47 tests vérifient les règles métier sur les solutions réelles ; la marge se recompose exactement à partir des coûts de chaque module."],
+["Pourquoi le prix du négociant est-il indexé ?","Un négociant revend à l'export : quand l'export baisse, il paie moins. Avec un prix fixe, S5 abandonnait tout l'export, ce qui n'a pas de sens économique."],
+["Pourquoi le dual de (M5.7) vaut-il exactement 4 084 ?","C'est l'écart entre le prix réalisé de l'EVOO (14 410) et celui du VO (10 326). Tolérer une unité de défaut de plus permettrait de passer une tonne de lot de défaut 1 du VO vers l'EVOO. Pour le bio : 18 275 − 10 326 = 7 949."],
+["Pourquoi vendre 41 % de l'huile dès novembre ?","Les cuves ne contiennent que 25,6 t, et 43,5 t sont produites en novembre : (M6.4) est saturée. Le reste est vendu quand les prix sont les meilleurs (juin, juillet, septembre, octobre)."],
+["Que montre S8 ?","Avec une seule équipe au lieu de trois, on ne récolte que 95 t sur 213. Les deux camions ajoutés ne servent à rien : le goulot de cette chaîne est la cueillette, pas le transport (S4 le confirme)."],
+["Quelle est la limite principale ?","La décomposition séquentielle, et les données synthétiques. Avec plus de temps : une boucle de rétroaction plus large (M4 vers M2), et des données réelles d'une coopérative."]];
+const GLO=[["PL / PLNE / PLM","programme linéaire continu / en nombres entiers / mixte"],["CFLP","Capacitated Facility Location Problem : localisation avec capacités (M1)"],["CVRPTW","tournées de véhicules avec capacité et fenêtres de temps (M3)"],["MTZ","Miller-Tucker-Zemlin : contraintes d'ordre qui empêchent les sous-tours"],["Lot-sizing","planification de lots de production avec coûts de lancement (M4)"],["Dual π","variation de l'objectif quand on relâche une contrainte d'une unité"],["IIS","ensemble minimal de contraintes incompatibles d'un modèle infaisable"],["Gap MIP","écart relatif entre la meilleure solution et la meilleure borne"],["EVOO / VO","huile d'olive vierge extra / vierge"],["Lampante","huile impropre à la consommation en l'état, destinée au raffinage"],["COI","Conseil oléicole international, auteur des normes de qualité"],["Margines","eaux de végétation rejetées par la trituration, stockées en bassins"],["Olives chômées","olives qui ont fermenté en attendant : défaut sensoriel"],["Trituration","extraction de l'huile à l'huilerie"],["Delta","modification d'une donnée décrite dans un fichier de scénario"],["Idempotent","qu'on peut répéter sans changer le résultat"],["TND","dinar tunisien"],["Grand M","constante qui désactive une contrainte quand un binaire vaut 0 (M3.5)"],["Point fixe","état où M5 et M6 reprennent les mêmes décisions : les prix ne bougent plus"],["Haversine","distance sur la sphère terrestre entre deux coordonnées"],["kNN","k plus proches voisins : chaque point est relié aux k points les plus proches"],["Symétrie","solutions équivalentes (camions échangés) que (M3.8) élimine"],["Gantt","diagramme qui place des tâches sur un axe du temps"]];
+const fr=n=>n.toLocaleString("fr-FR");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("sctab").innerHTML=SC.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${fr(r[1])}</td><td class="n">${r[2]==null?"—":(r[2]>0?"+":"")+r[2].toLocaleString("fr-FR",{minimumFractionDigits:1})+" %"}</td><td class="n">${r[3].toLocaleString("fr-FR",{minimumFractionDigits:1})} %</td><td class="n">${fr(r[4])}</td></tr>`).join("");
+document.getElementById("dectab").innerHTML=DEC.map(r=>`<tr>${r.map((c,i)=>i?`<td>${esc(c)}</td>`:`<td><b>${esc(c)}</b></td>`).join("")}</tr>`).join("");
+document.getElementById("juryq").innerHTML=JQ.map(q=>`<details class="q"><summary>${esc(q[0])}</summary><div>${esc(q[1])}</div></details>`).join("");
+document.getElementById("glo").innerHTML=GLO.map(g=>`<tr><td><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`).join("");
+
+/* navigation */
+const secs=[...document.querySelectorAll("section.ch")].map(s=>(s.k=s.dataset.k,s));
+const nav=document.getElementById("navlist");
+let html="",grp="";
+for(const s of secs){if(s.dataset.g!==grp){grp=s.dataset.g;html+=`<div class="grp">${esc(grp)}</div>`}html+=`<a href="#${s.k}" data-id="${s.k}">${esc(s.dataset.t)}<i class="ck" aria-hidden="true"></i></a>`}
+nav.innerHTML=html;
+let done={};try{done=JSON.parse(localStorage.getItem("zit-done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("zit-done",JSON.stringify(done))}catch(e){}};
+const btn=document.getElementById("done");
+function refresh(cur){
+  const n=secs.filter(s=>done[s.k]).length;
+  document.getElementById("pbar").style.width=(100*n/secs.length)+"%";
+  document.getElementById("ptxt").textContent=`${n} sur ${secs.length} chapitres compris`;
+  for(const a of nav.querySelectorAll("a")){a.classList.toggle("on",a.dataset.id===cur);a.classList.toggle("done",!!done[a.dataset.id])}
+  btn.classList.toggle("is",!!done[cur]);btn.textContent=done[cur]?"Compris ✓ (cliquer pour annuler)":"J'ai compris ce chapitre";
+}
+function show(){
+  let id=location.hash.slice(1);if(!secs.some(s=>s.k===id))id="accueil";
+  secs.forEach(s=>s.classList.toggle("on",s.k===id));
+  const i=secs.findIndex(s=>s.k===id),p=secs[i-1],nx=secs[i+1];
+  document.getElementById("pn").innerHTML=(p?`<a href="#${p.k}">← ${esc(p.dataset.t)}</a>`:"<span></span>")+(nx?`<a href="#${nx.k}">${esc(nx.dataset.t)} →</a>`:"");
+  btn.dataset.id=id;refresh(id);
+  if(id==="accueil")drawChain();
+  const a=nav.querySelector(`a[data-id="${id}"]`);if(a&&window.innerWidth<=900)a.scrollIntoView({block:"nearest",inline:"center"});
+  window.scrollTo(0,0);
+}
+btn.addEventListener("click",()=>{const id=btn.dataset.id;done[id]=!done[id];save();refresh(id)});
+window.addEventListener("hashchange",show);
+
+/* recherche */
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const texts=Object.fromEntries(secs.map(s=>[s.k,norm(s.textContent)]));
+document.getElementById("q").addEventListener("input",e=>{
+  const q=norm(e.target.value.trim());let k=0;
+  for(const a of nav.querySelectorAll("a")){const hit=!q||texts[a.dataset.id].includes(q);a.classList.toggle("hide",!hit);if(hit)k++}
+  document.getElementById("hits").textContent=q?`${k} chapitre${k>1?"s":""} trouvé${k>1?"s":""}`:"";
+});
+
+/* boutons copier */
+for(const pre of document.querySelectorAll("pre")){const b=document.createElement("button");b.className="cp";b.type="button";b.textContent="Copier";b.addEventListener("click",()=>{navigator.clipboard.writeText(pre.querySelector("code").textContent).then(()=>{b.textContent="Copié";setTimeout(()=>b.textContent="Copier",1400)}).catch(()=>{b.textContent="Copie refusée"})});pre.appendChild(b)}
+
+/* schéma de la chaîne */
+const ST=[["m1","M1","Huileries","PLNE"],["m2","M2","Récolte","PLNE"],["m3","M3","Collecte","PLNE"],["m4","M4","Trituration","PLM"],["m5","M5","Assemblage","PL"],["m6","M6","Export","PLM"]];
+const box=document.getElementById("chain"),svg=box.querySelector("svg");
+function drawChain(){
+  const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+  const cs=getComputedStyle(document.body),ol=cs.getPropertyValue("--olive").trim()||"#4E7A2E";
+  let s=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--gold)"/></marker></defs>`;
+  const T=(x,y,t,o="")=>`<text x="${x}" y="${y}" class="svgt" ${o}>${t}</text>`;
+  if(W>=640){
+    const pad=12,gap=Math.max(10,W*.02),bw=(W-2*pad-5*gap)/6,bh=96,by=34,dy=H-82,dh=56;
+    s+=T(pad,20,"Du verger au conteneur",'font-size="14" fill="var(--mute)"');
+    ST.forEach((st,i)=>{const x=pad+i*(bw+gap),cx=x+bw/2;
+      if(i<5)s+=`<line x1="${x+bw+2}" y1="${by+bh/2}" x2="${x+bw+gap-2}" y2="${by+bh/2}" stroke="currentColor" stroke-width="2" marker-end="url(#ah)" color="var(--mute)"/>`;
+      s+=`<a href="#${st[0]}"><rect x="${x}" y="${by}" width="${bw}" height="${bh}" rx="10" fill="${i%2?"var(--panel)":"var(--panel)"}" stroke="${ol}" stroke-width="2"/><text x="${cx}" y="${by+30}" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="20" fill="${ol}">${st[1]}</text>${T(cx,by+54,st[2],'text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)"')}${T(cx,by+76,st[3],'text-anchor="middle" font-size="13" fill="var(--mute)"')}</a>`;
+      s+=`<line x1="${cx-10}" y1="${by+bh+4}" x2="${cx-10}" y2="${dy-4}" stroke="${ol}" stroke-width="2" marker-end="url(#ah)" color="${ol}"/>`;
+      if(i>0)s+=`<line x1="${cx+10}" y1="${dy-4}" x2="${cx+10}" y2="${by+bh+4}" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ah)" color="var(--mute)"/>`;
+    });
+    const x5=pad+4*(bw+gap)+bw/2,x6=pad+5*(bw+gap)+bw/2;
+    s+=`<path d="M${x6} ${by-2} C ${x6} ${by-22}, ${x5} ${by-22}, ${x5+6} ${by-4}" fill="none" stroke="var(--gold)" stroke-width="2.5" marker-end="url(#ag)"/>`;
+    s+=T((x5+x6)/2,by-20,"prix réalisés",'text-anchor="middle" font-size="13" font-weight="700" fill="var(--gold)" paint-order="stroke" stroke="var(--bg)" stroke-width="4"');
+    s+=`<rect x="${pad}" y="${dy}" width="${W-2*pad}" height="${dh}" rx="10" fill="${ol}"/>`;
+    s+=T(W/2,dy+24,"Base SQLite commune",'text-anchor="middle" font-family="Archivo" font-weight="800" font-size="17" fill="#fff"');
+    s+=T(W/2,dy+44,"tables in_* · résultats des modules · runs · kpis",'text-anchor="middle" font-size="13.5" fill="#f1f5e8"');
+    const my=(by+bh+dy)/2;
+    s+=T(pad+bw/2-16,my,"écrit",'text-anchor="end" font-size="13" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4"');
+    s+=T(pad+(bw+gap)+bw/2+16,my,"lit",'font-size="13" fill="var(--mute)" paint-order="stroke" stroke="var(--bg)" stroke-width="4"');
+  }else{
+    const pad=8,dbw=74,bx=pad,bw=W-2*pad-dbw-34,gap=10,bh=(H-30-5*gap)/6,dbx=W-pad-dbw;
+    ST.forEach((st,i)=>{const y=24+i*(bh+gap),cy=y+bh/2;
+      if(i<5)s+=`<line x1="${bx+28}" y1="${y+bh+1}" x2="${bx+28}" y2="${y+bh+gap-1}" stroke="var(--mute)" stroke-width="2"/>`;
+      s+=`<a href="#${st[0]}"><rect x="${bx}" y="${y}" width="${bw}" height="${bh}" rx="9" fill="var(--panel)" stroke="${ol}" stroke-width="2"/><text x="${bx+12}" y="${cy+7}" font-family="Archivo" font-weight="800" font-size="19" fill="${ol}">${st[1]}</text>${T(bx+52,cy-2,st[2],'font-size="14" font-weight="700" fill="var(--ink)"')}${T(bx+52,cy+15,st[3],'font-size="13" fill="var(--mute)"')}</a>`;
+      s+=`<line x1="${bx+bw+3}" y1="${cy-5}" x2="${dbx-3}" y2="${cy-5}" stroke="${ol}" stroke-width="2" marker-end="url(#ah)" color="${ol}"/>`;
+      if(i>0)s+=`<line x1="${dbx-3}" y1="${cy+5}" x2="${bx+bw+3}" y2="${cy+5}" stroke="var(--mute)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ah)" color="var(--mute)"/>`;
+    });
+    const y5=24+4*(bh+gap)+bh/2,y6=24+5*(bh+gap)+bh/2;
+    s+=`<path d="M${bx+bw-30} ${y6-bh/2-1} L${bx+bw-30} ${y5+bh/2+1}" stroke="var(--gold)" stroke-width="2.5" marker-end="url(#ag)"/>`;
+    s+=T(bx+bw-36,(y5+y6)/2+4,"prix",'text-anchor="end" font-size="13" font-weight="700" fill="var(--gold)" paint-order="stroke" stroke="var(--bg)" stroke-width="4"');
+    s+=`<rect x="${dbx}" y="24" width="${dbw}" height="${H-30}" rx="10" fill="${ol}"/>`;
+    s+=`<text x="${dbx+dbw/2}" y="${24+(H-30)/2}" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="15" fill="#fff" transform="rotate(-90 ${dbx+dbw/2} ${24+(H-30)/2})">Base SQLite commune</text>`;
+    s+=T(pad,16,"Du verger au conteneur",'font-size="13" fill="var(--mute)"');
+  }
+  svg.innerHTML=s;
+}
+const roChain=new ResizeObserver(drawChain);roChain.observe(box);
+const mq=window.matchMedia("(max-width:639px)");
+function fitBox(){box.style.minHeight=box.clientWidth<640?"520px":"260px"}
+const roBox=new ResizeObserver(fitBox);roBox.observe(box);
+show();
+}
+</script>
+<script>
+/* ===== Graphiques de données : valeurs lues dans db/zitouna_small.sqlite (S0 et scénarios) ===== */
+{
+const $=id=>document.getElementById(id);
+const nf=(v,d=0)=>Number(v).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sg=(v,d=1)=>(v>0.049?"+":v<-0.049?"−":"")+nf(Math.abs(v),d);
+
+/* info-bulle commune : tout élément portant data-tip="titre|ligne|ligne" */
+const tip=document.createElement("div");tip.className="tip";document.body.appendChild(tip);
+function onTip(e){const t=e.target.closest&&e.target.closest("[data-tip]");
+  if(!t){tip.style.opacity=0;return}
+  const [h,...r]=t.dataset.tip.split("|");tip.innerHTML=`<b>${E(h)}</b>${r.map(x=>"<br>"+E(x)).join("")}`;tip.style.opacity=1;
+  const w=tip.offsetWidth,hh=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;
+  if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+hh>innerHeight-8)y=e.clientY-hh-14;
+  tip.style.transform=`translate(${Math.max(4,x)}px,${Math.max(4,y)}px)`}
+document.addEventListener("pointermove",onTip);document.addEventListener("pointerdown",onTip);
+addEventListener("scroll",()=>{tip.style.opacity=0},{passive:true});
+
+/* dessin à la largeur réelle, redessiné si la largeur change (y compris à l'affichage du chapitre) */
+function chart(id,draw,minW=0){const el=$(id);if(!el)return;
+  new ResizeObserver(()=>{const cw=el.clientWidth;if(!cw)return;const W=Math.max(cw,minW);if(el._w===W)return;el._w=W;el.innerHTML=draw(W)}).observe(el)}
+function ticks(max,n=4){if(max<=0)return[0,1];const raw=max/n,p=10**Math.floor(Math.log10(raw));
+  const s=[1,2,2.5,5,10].map(m=>m*p).find(m=>m>=raw);const out=[];for(let v=0;v<max-1e-9;v+=s)out.push(+v.toFixed(6));out.push(+(out.length*s).toFixed(6));return out}
+const leg=items=>`<div class="legend">${items.map(([n,c])=>`<span><i class="${c}"></i>${E(n)}</span>`).join("")}</div>`;
+const svgO=(W,H,label)=>`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${E(label)}">`;
+function topR(x,y,w,h,r=4){r=Math.max(0,Math.min(r,h,w/2));return `M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`}
+function rightR(x,y,w,h,r=4){r=Math.max(0,Math.min(r,w,h/2));return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`}
+const grid=(L,R,W,y,tk,f=nf)=>tk.map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" class="grid"/><text x="${L-6}" y="${y(t)+4}" class="ax e">${f(t)}</text>`).join("");
+
+/* barres verticales empilées */
+function vbars(W,o){const H=o.H||290,L=46,R=12,T=14,B=30,iw=W-L-R,ih=H-T-B,n=o.cats.length;
+  const tot=o.cats.map((_,i)=>o.series.reduce((s,se)=>s+(se.vals[i]||0),0));
+  const tk=ticks(Math.max(...tot,o.hline?o.hline.v:0));const ym=tk.at(-1);
+  const y=v=>T+ih-ih*v/ym,bw=iw/n,w=Math.min(bw*.62,46);
+  let s=svgO(W,H,o.label)+grid(L,R,W,y,tk);
+  o.cats.forEach((c,i)=>{const x=L+i*bw+(bw-w)/2;let acc=0;
+    const segs=o.series.map(se=>[se,se.vals[i]||0]).filter(a=>a[1]>0);
+    segs.forEach(([se,v],k)=>{const y0=y(acc),y1=y(acc+v);const h=Math.max(.8,y0-y1-(k?2:0));
+      s+=k===segs.length-1?`<path d="${topR(x,y1,w,h)}" class="f${se.c}"/>`:`<rect x="${x}" y="${y1}" width="${w}" height="${h}" class="f${se.c}"/>`;acc+=v});
+    s+=`<text x="${L+i*bw+bw/2}" y="${H-B+18}" class="ax c">${E(c)}</text>`;
+    const head=(o.tipCat?o.tipCat(i):c)+" · "+(tot[i]?nf(tot[i],1)+" "+o.unit:"rien");
+    s+=`<rect x="${L+i*bw}" y="${T}" width="${bw}" height="${ih}" class="hit" data-tip="${E([head,...segs.map(([se,v])=>`${se.name} : ${nf(v,1)} ${o.unit}`)].join("|"))}"/>`});
+  if(o.hline)s+=`<line x1="${L}" x2="${W-R}" y1="${y(o.hline.v)}" y2="${y(o.hline.v)}" class="ref"/><text x="${W-R}" y="${y(o.hline.v)-6}" class="ax e refT">${E(o.hline.label)}</text>`;
+  return s+`<line x1="${L}" x2="${W-R}" y1="${T+ih}" y2="${T+ih}" class="base"/></svg>`}
+
+/* courbes */
+function lines(W,o){const H=o.H||270,L=46,R=14,T=16,B=30,iw=W-L-R,ih=H-T-B,n=o.xs.length;
+  const tk=ticks(Math.max(...o.series.flatMap(s=>s.vals),o.hline?o.hline.v:0));const ym=tk.at(-1);
+  const x=i=>L+iw*i/(n-1),y=v=>T+ih-ih*v/ym;let s=svgO(W,H,o.label);
+  for(const b of o.bands||[])s+=`<rect x="${x(b.i0)}" y="${T}" width="${x(b.i1)-x(b.i0)}" height="${ih}" class="band"/><text x="${(x(b.i0)+x(b.i1))/2}" y="${T+14}" class="ax c">${E(b.label)}</text>`;
+  s+=grid(L,R,W,y,tk);
+  const step=Math.max(1,Math.ceil(n/Math.floor(iw/44)));
+  o.xs.forEach((c,i)=>{if(i%step===0)s+=`<text x="${x(i)}" y="${H-B+18}" class="ax c">${E(c)}</text>`});
+  if(o.hline)s+=`<line x1="${L}" x2="${W-R}" y1="${y(o.hline.v)}" y2="${y(o.hline.v)}" class="ref"/><text x="${W-R}" y="${y(o.hline.v)-6}" class="ax e refT">${E(o.hline.label)}</text>`;
+  for(const se of o.series){s+=`<path d="${se.vals.map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+","+y(v).toFixed(1)).join("")}" class="ln s${se.c}"/>`;
+    if(n<=24)se.vals.forEach((v,i)=>{s+=`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5" class="f${se.c} dotr"/>`})}
+  if(o.extra)s+=o.extra(x,y);
+  const hw=iw/(n-1);
+  o.xs.forEach((c,i)=>{s+=`<rect x="${x(i)-hw/2}" y="${T}" width="${hw}" height="${ih}" class="hit" data-tip="${E([o.tipX?o.tipX(i):c,...o.series.map(se=>`${se.name} : ${nf(se.vals[i],1)} ${o.unit}`),...(o.tipMore?o.tipMore(i):[])].join("|"))}"/>`});
+  return s+`<line x1="${L}" x2="${W-R}" y1="${T+ih}" y2="${T+ih}" class="base"/></svg>`}
+
+/* barres horizontales (avec piste de capacité éventuelle) */
+function hbars(W,o){const lab=o.lab||110,R=o.R||150,T=6,rh=40,bh=16,H=T+o.rows.length*rh+6,iw=Math.max(60,W-lab-R);
+  const mx=o.max||Math.max(...o.rows.map(r=>Math.max(r.v,r.track||0)));const x=v=>lab+iw*v/mx;let s=svgO(W,H,o.label);
+  o.rows.forEach((r,i)=>{const yy=T+i*rh+(rh-bh)/2;
+    s+=`<text x="${lab-10}" y="${yy+bh/2+5}" class="ax e lbl2">${E(r.name)}</text>`;
+    if(r.track!=null)s+=`<rect x="${lab}" y="${yy}" width="${x(r.track)-lab}" height="${bh}" rx="4" class="track"/>`;
+    if(r.v>0)s+=`<path d="${rightR(lab,yy,x(r.v)-lab,bh)}" class="f${r.c||1}"/>`;
+    s+=`<text x="${Math.max(x(r.v),r.track!=null?x(r.track):0)+8}" y="${yy+bh/2+5}" class="ax">${E(r.label)}</text>`;
+    s+=`<rect x="0" y="${T+i*rh}" width="${W}" height="${rh}" class="hit" data-tip="${E(r.tip||r.name+"|"+r.label)}"/>`});
+  return s+`<line x1="${lab}" x2="${lab}" y1="${T}" y2="${H-6}" class="base"/></svg>`}
+
+/* ---------------- M1 : carte et capacités ---------------- */
+const MILLS={H01:{n:"Jebeniana",lat:35.058,lon:10.927,c:1,lvl:3,cap:27,fc:11300,bio:1},H02:{n:"Msaken",lat:35.727,lon:10.566,c:0,bio:0},
+  H03:{n:"Jemmal",lat:35.644,lon:10.757,c:2,lvl:2,cap:18,fc:7500,bio:1},H04:{n:"Kairouan Sud",lat:35.638,lon:10.085,c:3,lvl:1,cap:11,fc:4400,bio:0}};
+const ZONES=[["Z01",34.70,10.70,8.3,1,"H01",58.34],["Z02",35.73,10.58,7.9,0,"H03",24.24],["Z03",35.30,10.71,10.0,0,"H01",43.34],
+  ["Z04",35.65,10.08,6.4,0,"H04",1.77],["Z05",35.62,10.76,6.7,1,"H03",3.51],["Z06",35.03,10.91,6.4,0,"H01",4.53]];
+const lgM1=$("lg-m1");if(lgM1)lgM1.innerHTML=leg([["H01 Jebeniana","bg1"],["H03 Jemmal","bg2"],["H04 Kairouan Sud","bg3"],["H02 Msaken (fermée)","hollow"]]).replace(/^<div class="legend">|<\/div>$/g,"");
+chart("ch-m1map",W=>{const kx=91.3,ky=111.2,sc=Math.min((W-80)/(kx*1.0),540/(ky*1.25)),H=Math.round(ky*1.25*sc+36);
+  const ox=(W-kx*sc)/2,P=(lat,lon)=>[ox+(lon-10)*kx*sc,18+(35.85-lat)*ky*sc];let s=svgO(W,H,"Carte des zones et des huileries de S0");
+  for(const [id,lat,lon,pk,bio,m,km] of ZONES){const [x1,y1]=P(lat,lon),M=MILLS[m],[x2,y2]=P(M.lat,M.lon);
+    s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="asg"/>`;
+    if(km>30)s+=`<text x="${(x1+x2)/2+8}" y="${(y1+y2)/2}" class="ax lbl">${nf(km,1)} km</text>`}
+  for(const [id,lat,lon,pk,bio,m,km] of ZONES){const [x,y]=P(lat,lon),r=7+pk*1.1,c=MILLS[m].c;
+    s+=`<circle cx="${x}" cy="${y}" r="${r}" style="fill:color-mix(in oklab,var(--c${c}) 22%,var(--bg))" class="s${c}" stroke-width="2" data-tip="${E(`${id} · pic ${nf(pk,1)} t/j|affectée à ${m} (${nf(km,1)} km)|${bio?"zone bio":"conventionnelle"}`)}"/>`;
+    s+=`<text x="${x-r-5}" y="${y+4}" class="ax e lbl2 lbl">${id}</text>`}
+  for(const [id,M] of Object.entries(MILLS)){const [x,y]=P(M.lat,M.lon);
+    s+=`<rect x="${x-7}" y="${y-7}" width="14" height="14" rx="3" class="${M.c?"f"+M.c:"closed"}" data-tip="${E(M.c?`${id} ${M.n}|ouverte, niveau ${M.lvl} : ${M.cap} t/j|coût fixe ${nf(M.fc)} TND${M.bio?" · bio":""}`:`${id} ${M.n}|fermée : M1 ne l'ouvre pas`)}"/>`;
+    s+=`<text x="${x+11}" y="${y+4}" class="ax lbl2 lbl">${id}${M.c?"":" (fermée)"}</text>`}
+  return s+"</svg>"});
+chart("ch-m1use",W=>hbars(W,{label:"Charge et capacité des huileries ouvertes",lab:56,R:Math.min(170,W*.42),max:27,rows:[
+  {name:"H01",v:24.7,track:27,c:1,label:"24,7 / 27 t/j · 91 %",tip:"H01 Jebeniana|zones Z01, Z03, Z06 : 24,7 t/j|capacité niveau 3 : 27 t/j"},
+  {name:"H03",v:14.6,track:18,c:2,label:"14,6 / 18 t/j · 81 %",tip:"H03 Jemmal|zones Z02, Z05 : 14,6 t/j|capacité niveau 2 : 18 t/j"},
+  {name:"H04",v:6.4,track:11,c:3,label:"6,4 / 11 t/j · 58 %",tip:"H04 Kairouan Sud|zone Z04 : 6,4 t/j|capacité niveau 1 : 11 t/j"}]}));
+
+/* ---------------- M2 : Gantt et pénalité ---------------- */
+const HP=[["E03",1,"V007",0.70,"H03"],["E01",1,"V010",6.81,"H01"],["E02",1,"V010",7.39,"H01"],["E02",2,"V007",12.90,"H03"],["E03",2,"V009",10.70,"H01"],["E01",2,"V012",11.90,"H04"],
+ ["E01",4,"V002",11.90,"H01"],["E02",4,"V008",12.80,"H04"],["E03",4,"V009",7.10,"H01"],["E01",5,"V002",9.80,"H01"],["E03",5,"V005",10.70,"H03"],["E02",5,"V012",5.30,"H04"],
+ ["E01",6,"V001",11.90,"H01"],["E02",6,"V005",5.50,"H03"],["E03",6,"V006",10.70,"H03"],["E03",7,"V001",8.90,"H01"],["E02",7,"V003",12.90,"H01"],["E01",7,"V006",7.00,"H03"],
+ ["E02",8,"V003",12.00,"H01"],["E01",8,"V004",8.21,"H01"],["E03",8,"V004",7.39,"H01"],["E01",9,"V011",10.85,"H03"],["E03",9,"V011",9.75,"H03"]];
+const TEAMS={E01:"11,9 t/j · 668 TND/j",E02:"12,9 t/j · 766 TND/j",E03:"10,7 t/j · 619 TND/j"};
+chart("ch-m2gantt",W=>{const lab=64,T=40,rh=54,H=T+3*rh+8,cw=(W-lab-6)/10;let s=svgO(W,H,"Planning des équipes de S0");
+  s+=`<rect x="${lab+2*cw}" y="${T-4}" width="${cw}" height="${3*rh+4}" fill="url(#hatch)"/><text x="${lab+2.5*cw}" y="${T+3*rh/2}" class="ax c lbl2 lbl">pluie</text>`;
+  for(let d=1;d<=10;d++){s+=`<text x="${lab+(d-.5)*cw}" y="16" class="ax c lbl2">j${d}</text><text x="${lab+(d-.5)*cw}" y="31" class="ax c">${9+d}/11</text>`}
+  ["E01","E02","E03"].forEach((e,i)=>{const y=T+i*rh;s+=`<text x="${lab-10}" y="${y+rh/2+5}" class="ax e lbl2" data-tip="${E(e+"|"+TEAMS[e])}">${e}</text><line x1="${lab}" x2="${W-6}" y1="${y+rh}" y2="${y+rh}" class="grid"/>`});
+  for(const [e,d,v,t,m] of HP){const c=MILLS[m].c,x=lab+(d-1)*cw+2,y=T+["E01","E02","E03"].indexOf(e)*rh+4,w=cw-4,h=rh-8;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" style="fill:color-mix(in oklab,var(--c${c}) 20%,var(--bg))" data-tip="${E(`${e} · jour ${d}|${v} → ${m}|${nf(t,2)} t, maturité optimale`)}"/>`;
+    s+=`<rect x="${x}" y="${y}" width="4" height="${h}" rx="2" class="f${c}" pointer-events="none"/>`;
+    s+=`<text x="${x+w/2+2}" y="${y+h/2-1}" class="ax c lbl2" pointer-events="none">${v}</text><text x="${x+w/2+2}" y="${y+h/2+14}" class="ax c" pointer-events="none">${nf(t,1)} t</text>`}
+  return leg([["vers H01","bg1"],["vers H03","bg2"],["vers H04","bg3"]])+s+"</svg>"},640);
+chart("ch-m2pen",W=>lines(W,{label:"Pénalité de maturité du verger V003",unit:"TND/t",xs:["j1","j2","j3","j4","j5","j6","j7","j8","j9","j10"],
+  series:[{name:"pénalité p_vt",c:1,vals:[60,45,30,15,0,0,0,0,25,50]}],bands:[{i0:4,i1:7,label:"fenêtre de maturité"}],
+  tipMore:i=>i===6?["récolté : 12,9 t (E02)"]:i===7?["récolté : 12,0 t (E02)"]:i===2?["jour de pluie"]:[],
+  extra:(x,y)=>[[6,"12,9 t"],[7,"12,0 t"]].map(([i,t])=>`<circle cx="${x(i)}" cy="${y(0)}" r="7" class="f3 dotr"/><text x="${x(i)}" y="${y(0)-14}" class="ax c lbl2 lbl">${t}</text>`).join("")}));
+
+/* ---------------- M3 : km par jour ---------------- */
+chart("ch-m3km",W=>leg([["H01","bg1"],["H03","bg2"],["H04","bg3"]])+vbars(W,{label:"Kilomètres de collecte par jour",unit:"km",
+  cats:["j1","j2","j3","j4","j5","j6","j7","j8","j9","j10"],tipCat:i=>i===2?"jour 3 (pluie)":"jour "+(i+1),
+  series:[{name:"H01",c:1,vals:[5.1,112.3,0,187.8,77.7,118.7,213.7,104.8,0,0]},{name:"H03",c:2,vals:[8.7,8.7,0,0,46.4,49.3,7.0,0,107.0,0]},{name:"H04",c:3,vals:[0,9.3,0,5.1,9.3,0,0,0,0,0]}]}));
+
+/* ---------------- M4 : bassins et âge ---------------- */
+const HD=Array.from({length:23},(_,i)=>String(i+1));
+chart("ch-m4pond",W=>leg([["H01","bg1"],["H03","bg2"],["H04","bg3"]])+lines(W,{label:"Niveau des bassins de margines",unit:"m³",xs:HD,
+  tipX:i=>`demi-journée ${i+1} (jour ${Math.ceil((i+1)/2)}, ${(i%2)?"après-midi":"matin"})`,hline:{v:94,label:"S_max = 94 m³"},
+  series:[{name:"H01",c:1,vals:[0,11.5,10.2,18.9,16.9,14.9,12.9,24.4,27.9,35.7,33.7,38.5,43.2,54.7,60.0,71.5,80.9,83.0,83.0,83.0,83.0,83.0,83.0]},
+          {name:"H03",c:2,vals:[0,0,0,2.5,5.0,6.9,4.9,2.9,0.9,3.4,5.9,12.9,18.1,20.6,22.8,20.8,27.8,34.8,35.4,33.4,33.4,33.4,33.4]},
+          {name:"H04",c:3,vals:[0,0,0,5.5,11.0,11.9,11.9,17.4,22.9,28.4,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0,30.0]}]}));
+chart("ch-m4age",W=>leg([["défaut 0 : EVOO possible","bg1"],["défaut 1 : VO au mieux","bg3"]])+vbars(W,{label:"Huile produite selon l'attente des olives",unit:"t",H:250,
+  cats:["à l'arrivée","après 12 h","après 24 h"],series:[{name:"défaut 0",c:1,vals:[24.98,15.04,0]},{name:"défaut 1",c:3,vals:[0,0,3.50]}]}));
+
+/* ---------------- M5 : duals ---------------- */
+chart("ch-m5dual",W=>hbars(W,{label:"Duals de la contrainte de défaut (M5.7)",lab:96,R:130,max:7949,rows:[
+  {name:"EVOO",v:4084,c:1,label:"π = 4 084 TND",tip:"EVOO · (M5.7)|π = 4 084,0 TND|= 14 410 − 10 326 (prix EVOO − prix VO)"},
+  {name:"EVOO bio",v:7949,c:1,label:"π = 7 949 TND",tip:"EVOO bio · (M5.7)|π = 7 948,7 TND|= 18 275 − 10 326 (prix bio − prix VO)"},
+  {name:"VO",v:0,c:1,label:"π = 0",tip:"VO · (M5.7)|π = 0 : seuil 3,5 jamais atteint"},
+  {name:"Lampante",v:0,c:1,label:"π = 0",tip:"Lampante · (M5.7)|π = 0 : aucun lot"}]}));
+
+/* ---------------- M6 : ventes et stock ---------------- */
+const MO=["nov.","déc.","janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct."];
+const MOL=["novembre","décembre","janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre"];
+chart("ch-m6sales",W=>leg([["Italie","bg1"],["Espagne","bg2"],["États-Unis","bg3"],["marché local","bg4"]])+vbars(W,{label:"Ventes mensuelles par marché",unit:"t",tipCat:i=>MOL[i],cats:MO,
+  series:[{name:"Italie",c:1,vals:[7.36,0,0,0,0,0,0,0,4.18,0,4.09,0]},{name:"Espagne",c:2,vals:[2.69,0,0,0,0,0,0,0,0,0,0,0]},
+          {name:"États-Unis",c:3,vals:[5.93,3.56,0,0,0,0,0,5.71,0,0,4.56,3.50]},{name:"marché local",c:4,vals:[1.92,0,0,0,0,0,0,0,0,0,0,0]}]}),560);
+chart("ch-m6stock",W=>lines(W,{label:"Stock d'huile en fin de mois",unit:"t",H:230,xs:MO,tipX:i=>MOL[i],hline:{v:25.6,label:"capacité des cuves : 25,6 t"},
+  series:[{name:"stock EVOO + bio",c:2,vals:[25.6,22.04,22.04,22.04,22.04,22.04,22.04,16.33,12.15,12.15,3.50,0]}]}),560);
+
+/* ---------------- boucle : de la recette à la marge ---------------- */
+chart("ch-wf",W=>{const S=[["Chiffre d'affaires M6",648495.38,"start"],["Logistique export M6",82674.80,"neg"],["Coûts fixes M1",23200,"neg"],["Équipes M2",15658,"neg"],
+   ["Collecte M3",3684.81,"neg"],["Trituration M4",11191.95,"neg"],["Assemblage M5",2175.65,"neg"],["Marge totale",509910.17,"total"]];
+  const lab=Math.min(170,W*.36),R=78,T=6,rh=34,bh=18,H=T+S.length*rh+26,iw=W-lab-R,tk=ticks(700000,4),xm=tk.at(-1),x=v=>lab+iw*v/xm;
+  let s=svgO(W,H,"De la recette à la marge totale, S0"),run=0;
+  tk.forEach(t=>{s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T}" y2="${H-22}" class="grid"/><text x="${x(t)}" y="${H-6}" class="ax c">${nf(t/1000)} k</text>`});
+  S.forEach(([n,v,k],i)=>{const yy=T+i*rh+(rh-bh)/2;let a=0,b=v;if(k==="start")run=v;else if(k==="neg"){a=run-v;b=run;run=a}
+    s+=`<text x="${lab-10}" y="${yy+bh/2+5}" class="ax e lbl2">${E(n)}</text>`;
+    s+=k==="neg"?`<rect x="${x(a)}" y="${yy}" width="${Math.max(2,x(b)-x(a))}" height="${bh}" rx="3" class="f4"/>`:`<path d="${rightR(x(0),yy,x(b)-x(0),bh)}" class="f1"/>`;
+    if(i<S.length-1)s+=`<line x1="${x(run)}" x2="${x(run)}" y1="${yy+bh}" y2="${yy+rh}" class="conn"/>`;
+    s+=`<text x="${x(b)+8}" y="${yy+bh/2+5}" class="ax">${k==="neg"?"−":""}${nf(v)}</text>`;
+    s+=`<rect x="0" y="${T+i*rh}" width="${W}" height="${rh}" class="hit" data-tip="${E(n+"|"+(k==="neg"?"− ":"")+nf(v)+" TND|"+(k==="total"?"= marge totale":"reste : "+nf(k==="neg"?a:b)+" TND"))}"/>`});
+  return s+"</svg>"},520);
+
+/* ---------------- scénarios : propagation ---------------- */
+const KS={S0:[23200,213.1,1070.669,43.513,91.968,648495.38,509910.173],S1:[16600,138.515,1036.29,28.283,70.775,419457.776,325141.004],
+  S2:[23200,211.1,1073.995,43.093,84.863,630252.872,502413.035],S3:[23200,213.1,962.265,43.366,86.195,646439.23,506500.899],
+  S4:[23200,213.1,1070.669,43.513,91.968,648495.38,509524.731],S5:[23200,213.1,1070.669,43.513,91.968,477818.299,399177.492],
+  S6:[23200,213.1,1070.669,39.219,91.21,580247.202,446752.675],S7:[23200,213.1,1070.669,43.513,91.968,643259.36,514156.953],
+  S8:[23200,95.2,561.362,19.278,89.107,295243.662,218955.875]};
+const SN={S1:"S1 Sécheresse",S2:"S2 Pluie au pic",S3:"S3 Panne",S4:"S4 Gasoil +30 %",S5:"S5 Prix export",S6:"S6 Bassins −40 %",S7:"S7 Bio +50 %",S8:"S8 Équipes ↔ camions"};
+const COLS=[["Coût fixe","M1"],["Récolte","M2"],["km","M3"],["Huile","M4"],["EVOO","M5 (pts)"],["CA","M6"],["Marge","totale"]];
+chart("ch-heat",W=>{const lab=150,T=44,rh=34,cw=(W-lab-4)/7,H=T+8*rh+4;let s=svgO(W,H,"Propagation des chocs par module");
+  COLS.forEach(([a,b],j)=>{s+=`<text x="${lab+cw*j+cw/2}" y="17" class="ax c lbl2">${a}</text><text x="${lab+cw*j+cw/2}" y="34" class="ax c">${b}</text>`});
+  Object.keys(SN).forEach((k,i)=>{const yy=T+i*rh;s+=`<text x="${lab-10}" y="${yy+rh/2+5}" class="ax e lbl2">${E(SN[k])}</text>`;
+    KS[k].forEach((v,j)=>{const d=j===4?v-KS.S0[j]:100*(v/KS.S0[j]-1),a=Math.abs(d),p=a<0.05?0:Math.round(12+48*Math.min(1,a/60));
+      const fill=p?`color-mix(in oklab,var(${d<0?"--c4":"--c2"}) ${p}%,var(--bg))`:"var(--panel)";
+      s+=`<rect x="${lab+cw*j+1}" y="${yy+1}" width="${cw-2}" height="${rh-2}" rx="4" style="fill:${fill}" data-tip="${E(SN[k]+"|"+COLS[j].join(" ")+" : "+(a<0.05?"inchangé":sg(d)+(j===4?" points":" %"))+" vs S0")}"/>`;
+      s+=`<text x="${lab+cw*j+cw/2}" y="${yy+rh/2+5}" class="ax c cellt">${a<0.05?"0":sg(d)}</text>`})});
+  return s+"</svg>"},680);
+}
+
+</script>
+</body>
+</html>
