@@ -8,3 +8,13 @@ exports/report/*
 !exports/report/.gitkeep
 *.log
 gurobi.lic
+.env
+*.lic
+
+# Démo : environnements, essais, voix et vidéos (jamais publiés)
+demo/.venv/
+demo/.tts/
+demo/essais_voix/
+*.m4a
+*.wav
+*.mp4
